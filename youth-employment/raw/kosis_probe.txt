@@ -1,10 +1,8 @@
-== A_plus_trailing
+== F_official_example
 EXIT KOSIS 오류: {'err': '20', 'errMsg': '필수요청변수값이 누락되었습니다.'}
-== B_plus_nosuffix
+== G_blank_objL2_75
 EXIT KOSIS 오류: {'err': '20', 'errMsg': '필수요청변수값이 누락되었습니다.'}
-== C_all
+== H_all_blank
 EXIT KOSIS 오류: {'err': '20', 'errMsg': '필수요청변수값이 누락되었습니다.'}
-== D_single
-EXIT KOSIS 오류: {'err': '20', 'errMsg': '필수요청변수값이 누락되었습니다.'}
-== E_allobj
+== I_newest_count
 EXIT KOSIS 오류: {'err': '20', 'errMsg': '필수요청변수값이 누락되었습니다.'}
