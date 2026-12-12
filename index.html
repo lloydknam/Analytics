@@ -1,28 +1,56 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Analytics · 실험 분석 페이지</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics · Lloyd's Balcony Lab</title>
 <style>
-  body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;margin:32px auto;max-width:720px;padding:0 16px;color:#111}
-  h1{margin:0 0 4px}
-  p.lead{color:#666;margin:0 0 24px}
-  ul{list-style:none;padding:0;margin:0}
-  li{border-bottom:1px solid #e5e5e5}
-  a{display:block;padding:14px 4px;text-decoration:none;color:#111}
-  a:hover{background:#f7f7f7}
-  strong{display:block;font-size:17px}
-  span{color:#666;font-size:14px}
+:root{--bg:#F1F4F1;--card:#FFFFFF;--line:#D5DED8;--ink:#14201B;--sub:#3F5248;--accent:#1F6B4F}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+main{max-width:900px;margin:0 auto;padding:32px 16px 56px}
+header{margin-bottom:24px}
+h1{margin:0 0 6px;font-size:28px;letter-spacing:-0.01em}
+header p{margin:0;color:var(--sub);font-size:15px}
+.back{display:inline-block;margin-bottom:14px;color:var(--sub);font-size:14px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:560/323;display:flex;align-items:center;justify-content:center}
+.thumb span{font-size:24px;font-weight:900;letter-spacing:.04em;color:#FFFFFF;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+h2{margin:0;font-size:20px}
+.repo{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--sub)}
+.body p{margin:0;font-size:14px;line-height:1.55;color:#26362E}
+a.play{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--accent);color:#FFFFFF;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
-<h1>Analytics</h1>
-<p class="lead">실험 분석 페이지 모음</p>
-<ul>
-  <li><a href="youth-employment/"><strong>청년 고용 히스토리컬 통계</strong><span>2000~2026 시계열 데이터셋과 지표별 뷰어</span></a></li>
-  <li><a href="bondyield-3d/"><strong>국채금리 3D</strong><span>국채 금리 3차원 그래프와 공식 거시지표</span></a></li>
-  <li><a href="showcase/"><strong>쇼케이스</strong><span>실험 페이지들을 카드로 모아 보여주는 사이트</span></a></li>
-</ul>
+<main>
+  <a class="back" href="https://lloydknam.github.io/showcase/">← 쇼케이스로 돌아가기</a>
+  <header>
+    <h1>Analytics</h1>
+    <p>볼 분석 실험을 골라 주세요.</p>
+  </header>
+  <section class="grid">
+    <article class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#E0EFF1 0%,#7FB3BF 60%,#1D5A66 100%)"><span>국채금리 3D</span></div>
+      <div class="body">
+        <h2>국채금리 3D</h2>
+        <div class="repo">Analytics/bondyield-3d</div>
+        <p>주요 10개국 국채금리 상승폭을 성장률·부채비율과 함께 3D로 돌려볼 수 있어요.</p>
+        <a class="play" href="./bondyield-3d/">바로 보기 ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#F6E4CC 0%,#E0A96D 55%,#7A4510 100%)"><span>청년 고용</span></div>
+      <div class="body">
+        <h2>청년 고용 히스토리컬 통계</h2>
+        <div class="repo">Analytics/youth-employment</div>
+        <p>2000~2026년 청년 고용률·실업률·첫 취업 기간·이직률을 시계열로 쌓아 비교해요.</p>
+        <a class="play" href="./youth-employment/">바로 보기 ↗</a>
+      </div>
+    </article>
+  </section>
+</main>
 </body>
 </html>

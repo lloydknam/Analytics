@@ -8,11 +8,10 @@
 |---|---|
 | [youth-employment/](youth-employment/) | 청년 고용 히스토리컬 통계 (CSV 데이터셋, 검사 스크립트, Chart.js 뷰어) |
 | [bondyield-3d/](bondyield-3d/) | 국채금리 3D 그래프 (Plotly). `econ-dashboard/`에 공식 거시지표 수집 결과 포함 |
-| [showcase/](showcase/) | 실험 페이지 쇼케이스 (PWA). 카드에서 각 실험의 독립 Pages 주소로 연결 |
 
 ## 규칙
 
-- 새 실험은 `<실험-이름>/` 폴더로 추가하고, 이 README 표와 루트 `index.html` 목록에 한 줄씩 등록한다.
+- 새 실험은 `<실험-이름>/` 폴더로 추가하고, 이 README 표와 루트 `index.html`(Analytics 메뉴 페이지)에 카드 하나씩 등록한다. 쇼케이스(lloydknam/showcase)의 Analytics 카드는 이 메뉴 페이지로 연결된다.
 - 폴더 안 경로는 모두 상대 경로로 쓴다. 그래야 GitHub Pages에서 `/<폴더>/`로 그대로 열린다.
 - 공식 통계 데이터를 갱신하는 워크플로는 `.github/workflows/`에 둔다. 워크플로 파일은 저장소 루트에만 인식되므로 경로는 저장소 루트 기준으로 쓴다.
 
