@@ -8,6 +8,7 @@
 |---|---|
 | [youth-employment/](youth-employment/) | 청년 고용 히스토리컬 통계 (CSV 데이터셋, 검사 스크립트, Chart.js 뷰어) |
 | [bondyield-3d/](bondyield-3d/) | 국채금리 3D 그래프 (Plotly). `econ-dashboard/`에 공식 거시지표 수집 결과 포함 |
+| [showcase/](showcase/) | 실험 페이지 쇼케이스 (PWA). 카드에서 각 실험의 독립 Pages 주소로 연결 |
 
 ## 규칙
 
