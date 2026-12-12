@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>historical-stats · 히스토리컬 통계 뷰어</title>
+<title>청년 고용 히스토리컬 통계 · Analytics</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;margin:24px auto;max-width:960px;padding:0 16px;color:#111}
@@ -16,7 +16,8 @@
 </style>
 </head>
 <body>
-<h2>historical-stats</h2>
+<h2>청년 고용 히스토리컬 통계</h2>
+<small><a href="../">← Analytics</a></small><br>
 <small>data/ 폴더의 CSV를 읽어 그립니다. 출처 ID는 data/sources.csv 참조.</small>
 <p><label>지표 <select id="metric"></select></label></p>
 <div style="position:relative;height:380px"><canvas id="chart"></canvas></div>
@@ -76,15 +77,16 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       const rows = data.filter(r => r.metric_id === id)
                        .sort((a, b) => a.year - b.year);
       const byGroup = {};
-      rows.forEach(r => { (byGroup[r.group] ??= []).push(r); });
+      // 집단 × 기간별로 선을 나눈다 (연평균과 10월 값을 한 선으로 잇지 않음)
+      rows.forEach(r => { (byGroup[r.group + '|' + r.period] ??= []).push(r); });
 
       const datasets = Object.keys(byGroup).map((g, i) => ({
-        label: groupLabel[g] || g,
+        label: `${groupLabel[g.split('|')[0]] || g.split('|')[0]} · ${g.split('|')[1]}`,
         data: byGroup[g].map(r => ({ x: +r.year, y: +r.value, p: r.period })),
         borderColor: PALETTE[i % PALETTE.length],
         backgroundColor: PALETTE[i % PALETTE.length],
         pointRadius: 5,
-        tension: 0.2,
+        tension: 0,
       }));
 
       chart?.destroy();
@@ -95,7 +97,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
           parsing: false,
           maintainAspectRatio: false,
           scales: {
-            x: { type: 'linear', ticks: { precision: 0 }, title: { display: true, text: '연도' } },
+            x: { type: 'linear', ticks: { precision: 0, callback: v => String(v) }, title: { display: true, text: '연도' } },
             y: { title: { display: true, text: metricById[id].unit } },
           },
           plugins: {
