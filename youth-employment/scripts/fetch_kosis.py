@@ -19,10 +19,16 @@ import pathlib
 import urllib.parse
 import urllib.request
 
-BASE = "https://kosis.kr/openapi/Param/statisticsParameterData.do"
+BASE = "https://kosis.kr/openapi/statisticsData.do"
 ORG_ID = "101"
 TBL_ID = "DT_1DA7002S"
-OUT = pathlib.Path(__file__).resolve().parent.parent / "raw" / "kosis_monthly.csv"
+RAW = pathlib.Path(__file__).resolve().parent.parent / "raw"
+OUT = RAW / "kosis_monthly.csv"
+SAMPLE = RAW / "kosis_sample.json"
+# --meta 결과 확인: 항목 T10 인구, T20 경제활동인구, T30 취업자, T40 실업자, T80 실업률, T90 고용률
+# 연령 코드: 75 = 15~29세, 301 = 30~34세 (원자료 연령계층 코드)
+DEFAULT_ITM = ["T10", "T20", "T30", "T40", "T80", "T90"]
+DEFAULT_OBJ = ["75", "301"]
 
 
 def call(params):
@@ -45,6 +51,7 @@ def meta(kind):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--meta", action="store_true", help="항목·연령 코드 목록 출력")
+    ap.add_argument("--fetch", action="store_true", help="기본 코드(DEFAULT_ITM, DEFAULT_OBJ)로 월별 수집")
     ap.add_argument("--itm", nargs="*", default=[], help="항목 코드 목록")
     ap.add_argument("--obj", nargs="*", default=[], help="연령(OBJ_L1) 코드 목록")
     ap.add_argument("--start", default="201601")
@@ -66,22 +73,23 @@ def main():
                 except Exception as e:  # noqa: BLE001
                     print("ERROR", e)
         return
+    if a.fetch:
+        a.itm, a.obj = DEFAULT_ITM, DEFAULT_OBJ
     if not a.itm:
-        raise SystemExit("--itm 을 지정하세요 (먼저 --meta로 코드 확인).")
+        raise SystemExit("--fetch 또는 --itm 을 지정하세요 (먼저 --meta로 코드 확인).")
 
-    params = {"method": "getList", "itmId": " ".join(a.itm), "prdSe": "M",
-              "startPrdDe": a.start, "endPrdDe": a.end}
-    for i, code in enumerate(a.obj, start=1):
-        params[f"objL{i}"] = code
+    # KOSIS는 여러 코드를 '+'로 구분한다
+    params = {"method": "getList", "itmId": "+".join(a.itm) + "+", "objL1": "+".join(a.obj) + "+",
+              "prdSe": "M", "startPrdDe": a.start, "endPrdDe": a.end}
     rows = call(params)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
+    RAW.mkdir(parents=True, exist_ok=True)
+    SAMPLE.write_text(json.dumps(rows[:3], ensure_ascii=False, indent=1), encoding="utf-8")
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["prd_de", "age", "item", "value", "unit"])
         for r in rows:
             w.writerow([r.get("PRD_DE"), r.get("C1_NM"), r.get("ITM_NM"), r.get("DT"), r.get("UNIT_NM")])
     print(f"{len(rows)}행 저장: {OUT}")
-
 
 if __name__ == "__main__":
     main()
