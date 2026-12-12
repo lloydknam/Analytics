@@ -1,0 +1,22 @@
+group_id,label_ko
+y15_29,15~29세
+y15_29_male,15~29세 남
+y15_29_female,15~29세 여
+y15_29_inactive,15~29세 비경제활동
+y30_34,30~34세
+y30_39,30~39세
+y30_39_male,30대 남
+y30_39_female,30대 여
+y40_49,40~49세
+y50_59,50~59세
+y60_plus,60세 이상
+total_15plus,15세 이상 전체
+school_leavers_all,학교 졸업·중퇴·수료 청년 전체
+school_leavers_male,학교 마친 남성
+school_leavers_female,학교 마친 여성
+school_leavers_hs_or_less,학교 마친 청년 고졸 이하
+school_leavers_college_or_more,학교 마친 청년 대졸 이상
+school_leavers_nonemployed,학교 마친 뒤 무직 청년
+first_job_leavers_all,첫 일자리 퇴직자 전체
+first_job_leavers_male,첫 일자리 퇴직 남성
+first_job_leavers_female,첫 일자리 퇴직 여성

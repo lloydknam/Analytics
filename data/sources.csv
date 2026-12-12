@@ -1,0 +1,8 @@
+source_id,publisher,title,url,note
+S0,secondary,"분석 원고 souleconomist-tv-brief 04 (원자료 S1~S6을 인용한 계산값)",https://seokjinwoo.github.io/souleconomist-tv-brief/briefs/04/,"원고가 계산·역산한 값에만 사용. 원자료가 아님"
+S1,국가데이터처,"경제활동인구조사 연령별 경제활동인구 총괄 (KOSIS DT_1DA7002S)",https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7002S,"연령계층 코드 75, 301, 30, 00. 연평균 2000~2025, 월별 2016·2026"
+S2,국가데이터처,2026년 10월 고용동향,https://www.korea.kr/news/policyNewsView.do?newsId=156788701,
+S3,국가데이터처,2026년 5월 청년층 부가조사,https://www.korea.kr/news/policyNewsView.do?newsId=156771847,"학력별 공표문: https://mods.go.kr/board.es?act=view&bid=210&list_no=446080&mid=a10301020600"
+S4,국가데이터처,2016년 청년층 부가조사,https://mods.go.kr/boardDownload.es?bid=210&list_no=355178&seq=1,"2016년 최초 공표치 기준"
+S5,국가데이터처,2023년 청년층 부가조사 공표본 (2014~2024 첫 취업·근속 시계열),https://mods.go.kr/boardDownload.es?bid=210&list_no=426365&seq=4#page=27,"2016년 소요기간·근속은 이 소급 수치라 최초 공표치와 다름"
+S6,국가데이터처,2024년 일자리이동통계,https://mods.go.kr/boardDownload.es?bid=11113&list_no=445347&seq=1#page=17,"행정자료 기준. 성별 이동률은 KOSIS DT_1JTJ_A001 기반 근삿값"

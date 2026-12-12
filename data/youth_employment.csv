@@ -1,0 +1,64 @@
+year,period,group,metric_id,value,source_id,note
+2000,연평균,y15_29,emp_rate,43.4,S1,
+2013,연평균,y15_29,emp_rate,39.5,S1,2000~2013 최저점
+2015,연평균,y15_29,emp_rate,41.2,S1,
+2022,연평균,y15_29,emp_rate,46.6,S1,
+2025,연평균,y15_29,emp_rate,45.0,S1,
+2015,연평균,y30_34,emp_rate,75.3,S1,
+2025,연평균,y30_34,emp_rate,80.9,S1,
+2015,연평균,y15_29,unemp_rate,9.1,S1,
+2025,연평균,y15_29,unemp_rate,6.1,S1,
+2015,연평균,y30_39,unemp_rate,3.1,S1,
+2025,연평균,y30_39,unemp_rate,2.7,S1,
+2025,연평균,total_15plus,unemp_rate,2.8,S1,
+2016,10월,y15_29,emp_rate,41.9,S1,
+2026,10월,y15_29,emp_rate,42.9,S2,
+2016,10월,y30_34,emp_rate,74.1,S1,
+2026,10월,y30_34,emp_rate,82.0,S2,
+2016,10월,y15_29,unemp_rate,8.5,S1,
+2026,10월,y15_29,unemp_rate,5.2,S2,
+2016,10월,y15_29,ea3_rate,21.1,S1,
+2020,10월,y15_29,ea3_rate,24.4,S1,원문은 연도만 표기. 그림3이 매년 10월 기준이라 10월로 읽음
+2026,10월,y15_29,ea3_rate,15.1,S2,
+2016,1~10월,y15_29,population,934,S1,원문 '같은 기간' 표현. 약 934만명(근사)
+2026,1~10월,y15_29,population,775,S1,원문 '같은 기간' 표현. 약 775만명(근사)
+2026,10월,y15_29,emp_change_total,-585,S0,2016년 10월 대비. 원문 약 58만5천명 감소
+2026,10월,y15_29,emp_change_population_effect,-674,S0,인구 감소 기여. 원문 약 67만4천명
+2026,10월,y15_29,emp_change_rate_effect,88.6,S0,고용률 상승 기여. 원문 약 8만9천명. 합계와 반올림 차이
+2026,10월,y15_29,emp_rate_change_participation,-0.47,S0,2016→2026 10월 고용률 변화 분해 중 참가율 기여
+2026,10월,y15_29,emp_rate_change_unemployment,1.51,S0,분해 중 실업률 기여
+2026,10월,y15_29,emp_rate_change_total,1.04,S0,분해 합계
+2016,5월,school_leavers_all,first_job_months,10.2,S5,2023년 공표본 소급값
+2026,5월,school_leavers_all,first_job_months,11.2,S3,
+2026,5월,school_leavers_hs_or_less,first_job_months,17.1,S3,
+2026,5월,school_leavers_college_or_more,first_job_months,8.5,S3,
+2016,5월,school_leavers_all,first_job_tenure_months,17.6,S5,2023년 공표본 소급값
+2026,5월,school_leavers_all,first_job_tenure_months,18.8,S3,
+2016,5월,school_leavers_all,long_nonemp_share,43.2,S4,
+2026,5월,school_leavers_all,long_nonemp_share,48.6,S3,
+2016,5월,school_leavers_all,postschool_work_exp,87.0,S4,
+2026,5월,school_leavers_all,postschool_work_exp,84.8,S3,
+2016,5월,school_leavers_male,grad_emp_rate,70.8,S4,
+2026,5월,school_leavers_male,grad_emp_rate,68.4,S3,
+2016,5월,school_leavers_female,grad_emp_rate,69.3,S4,
+2026,5월,school_leavers_female,grad_emp_rate,69.5,S3,
+2016,5월,first_job_leavers_all,exit_dissatisfaction_share,48.6,S0,2026년 44.4%에 원문의 10년 전 대비 4.2%p를 더해 역산
+2026,5월,first_job_leavers_all,exit_dissatisfaction_share,44.4,S3,
+2016,5월,first_job_leavers_male,exit_dissatisfaction_share,50.4,S4,
+2026,5월,first_job_leavers_male,exit_dissatisfaction_share,42.2,S3,
+2016,5월,first_job_leavers_female,exit_dissatisfaction_share,47.2,S4,
+2026,5월,first_job_leavers_female,exit_dissatisfaction_share,46.2,S3,
+2016,5월,y15_29_inactive,test_prep_share,13.1,S0,출처 세부 미표기. 5월 조사 기준으로 읽음
+2021,5월,y15_29_inactive,test_prep_share,19.1,S0,기간 내 최고치
+2026,5월,y15_29_inactive,test_prep_share,14.5,S0,
+2016,5월,school_leavers_nonemployed,training_or_exam_main_share,36.6,S0,출처 세부 미표기. 5월 조사 기준으로 읽음
+2026,5월,school_leavers_nonemployed,training_or_exam_main_share,39.3,S0,
+2024,연간,y15_29,mobility_rate,21.4,S6,5개 연령대 중 최고
+2024,연간,y30_39,mobility_rate,15.7,S6,
+2024,연간,y40_49,mobility_rate,12.3,S6,
+2024,연간,y50_59,mobility_rate,13.0,S6,
+2024,연간,y60_plus,mobility_rate,13.5,S6,
+2024,연간,y15_29_male,mobility_rate,21.3,S6,
+2024,연간,y15_29_female,mobility_rate,21.5,S6,
+2024,연간,y30_39_male,mobility_rate,17.1,S6,성별 이동률은 천명 단위 이동자를 등록취업자로 나눈 근삿값
+2024,연간,y30_39_female,mobility_rate,13.7,S6,성별 이동률은 천명 단위 이동자를 등록취업자로 나눈 근삿값
