@@ -98,18 +98,18 @@ def main():
 
 def probe():
     """getList 파라미터 형식 후보를 모두 시도하고 응답 앞부분을 출력."""
-    base = {"method": "getList", "prdSe": "M", "startPrdDe": "201601", "endPrdDe": "202610"}
+    base = {"method": "getList", "prdSe": "M", "startPrdDe": "201801", "endPrdDe": "201812"}
+    blank = {"objL2": "", "objL3": "", "objL4": ""}
     variants = {
-        "A_plus_trailing": {"itmId": "T10+T20+T30+T40+T80+T90+", "objL1": "75+301+"},
-        "B_plus_nosuffix": {"itmId": "T10+T20+T30+T40+T80+T90", "objL1": "75+301"},
-        "C_all": {"itmId": "ALL", "objL1": "ALL"},
-        "D_single": {"itmId": "T90", "objL1": "75"},
-        "E_allobj": {"itmId": "T90+T80+", "objL1": "ALL", "objL2": "ALL"},
+        "F_official_example": {**blank, "itmId": "T90+", "objL1": "ALL"},
+        "G_blank_objL2_75": {**blank, "itmId": "T90+T80+", "objL1": "75+301+"},
+        "H_all_blank": {**blank, "itmId": "ALL", "objL1": "ALL"},
+        "I_newest_count": {**blank, "itmId": "T90+", "objL1": "75+", "newEstPrdCnt": "3"},
     }
     for name, extra in variants.items():
         print("==", name)
         try:
-            print(json.dumps(call({**base, **extra}), ensure_ascii=False)[:300] if False else str(call({**base, **extra}))[:300])
+            print(str(call({**base, **extra}))[:300])
         except SystemExit as e:
             print("EXIT", e)
         except Exception as e:  # noqa: BLE001
