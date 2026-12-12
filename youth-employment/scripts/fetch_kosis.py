@@ -52,8 +52,8 @@ def main():
     a = ap.parse_args()
 
     if a.meta:
-        print(json.dumps(meta("ITM"), ensure_ascii=False, indent=1)[:4000])
-        print(json.dumps(meta("OBJ_L1"), ensure_ascii=False, indent=1)[:4000])
+        print(json.dumps(meta("ITM"), ensure_ascii=False, indent=1))
+        print(json.dumps(meta("OBJ_L1"), ensure_ascii=False, indent=1))
         return
     if not a.itm:
         raise SystemExit("--itm 을 지정하세요 (먼저 --meta로 코드 확인).")

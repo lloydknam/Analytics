@@ -1,0 +1,34 @@
+name: KOSIS 메타 조회 (수동 실험)
+
+on:
+  push:
+    branches: [kosis-run]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kosis-run
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: KOSIS 항목·연령 코드 조회
+        env:
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+        run: |
+          mkdir -p youth-employment/raw
+          python3 youth-employment/scripts/fetch_kosis.py --meta > youth-employment/raw/kosis_meta.txt 2>&1 || true
+          head -c 2000 youth-employment/raw/kosis_meta.txt
+      - name: 결과 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youth-employment/raw/kosis_meta.txt
+          git commit -m "KOSIS 메타 조회 결과 [skip ci]" || echo "no change"
+          git push origin HEAD:kosis-run
