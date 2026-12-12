@@ -23,12 +23,12 @@ jobs:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
         run: |
           mkdir -p youth-employment/raw
-          python3 youth-employment/scripts/fetch_kosis.py --fetch 2>&1 | tee youth-employment/raw/kosis_run.log || true
+          python3 youth-employment/scripts/fetch_kosis.py --probe > youth-employment/raw/kosis_probe.txt 2>&1 || true; head -c 1500 youth-employment/raw/kosis_probe.txt
           head -c 1500 youth-employment/raw/kosis_run.log; head -c 800 youth-employment/raw/kosis_sample.json || true
       - name: 결과 커밋
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add youth-employment/raw
+          git add youth-employment/raw/kosis_probe.txt
           git commit -m "KOSIS 수집 결과 [skip ci]" || echo "no change"
           git push origin HEAD:kosis-run

@@ -51,12 +51,17 @@ def meta(kind):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--meta", action="store_true", help="항목·연령 코드 목록 출력")
+    ap.add_argument("--probe", action="store_true", help="getList 파라미터 형식 후보 점검")
     ap.add_argument("--fetch", action="store_true", help="기본 코드(DEFAULT_ITM, DEFAULT_OBJ)로 월별 수집")
     ap.add_argument("--itm", nargs="*", default=[], help="항목 코드 목록")
     ap.add_argument("--obj", nargs="*", default=[], help="연령(OBJ_L1) 코드 목록")
     ap.add_argument("--start", default="201601")
     ap.add_argument("--end", default="202610")
     a = ap.parse_args()
+
+    if a.probe:
+        probe()
+        return
 
     if a.meta:
         # 엔드포인트 후보를 모두 시도해서 응답을 그대로 출력 (어떤 주소가 맞는지 확인용)
@@ -90,6 +95,26 @@ def main():
         for r in rows:
             w.writerow([r.get("PRD_DE"), r.get("C1_NM"), r.get("ITM_NM"), r.get("DT"), r.get("UNIT_NM")])
     print(f"{len(rows)}행 저장: {OUT}")
+
+def probe():
+    """getList 파라미터 형식 후보를 모두 시도하고 응답 앞부분을 출력."""
+    base = {"method": "getList", "prdSe": "M", "startPrdDe": "201601", "endPrdDe": "202610"}
+    variants = {
+        "A_plus_trailing": {"itmId": "T10+T20+T30+T40+T80+T90+", "objL1": "75+301+"},
+        "B_plus_nosuffix": {"itmId": "T10+T20+T30+T40+T80+T90", "objL1": "75+301"},
+        "C_all": {"itmId": "ALL", "objL1": "ALL"},
+        "D_single": {"itmId": "T90", "objL1": "75"},
+        "E_allobj": {"itmId": "T90+T80+", "objL1": "ALL", "objL2": "ALL"},
+    }
+    for name, extra in variants.items():
+        print("==", name)
+        try:
+            print(json.dumps(call({**base, **extra}), ensure_ascii=False)[:300] if False else str(call({**base, **extra}))[:300])
+        except SystemExit as e:
+            print("EXIT", e)
+        except Exception as e:  # noqa: BLE001
+            print("ERROR", e)
+
 
 if __name__ == "__main__":
     main()
