@@ -19,7 +19,7 @@ import pathlib
 import urllib.parse
 import urllib.request
 
-BASE = "https://kosis.kr/openapi/statisticsData.do"
+BASE = "https://kosis.kr/openapi/Param/statisticsParameterData.do"
 ORG_ID = "101"
 TBL_ID = "DT_1DA7002S"
 RAW = pathlib.Path(__file__).resolve().parent.parent / "raw"
@@ -59,10 +59,6 @@ def main():
     ap.add_argument("--end", default="202610")
     a = ap.parse_args()
 
-    if a.probe:
-        probe()
-        return
-
     if a.meta:
         # 엔드포인트 후보를 모두 시도해서 응답을 그대로 출력 (어떤 주소가 맞는지 확인용)
         for base in ["https://kosis.kr/openapi/statisticsData.do",
@@ -95,26 +91,6 @@ def main():
         for r in rows:
             w.writerow([r.get("PRD_DE"), r.get("C1_NM"), r.get("ITM_NM"), r.get("DT"), r.get("UNIT_NM")])
     print(f"{len(rows)}행 저장: {OUT}")
-
-def probe():
-    """getList 파라미터 형식 후보를 모두 시도하고 응답 앞부분을 출력."""
-    base = {"method": "getList", "prdSe": "M", "startPrdDe": "201801", "endPrdDe": "201812"}
-    blank = {"objL2": "", "objL3": "", "objL4": ""}
-    variants = {
-        "F_official_example": {**blank, "itmId": "T90+", "objL1": "ALL"},
-        "G_blank_objL2_75": {**blank, "itmId": "T90+T80+", "objL1": "75+301+"},
-        "H_all_blank": {**blank, "itmId": "ALL", "objL1": "ALL"},
-        "I_newest_count": {**blank, "itmId": "T90+", "objL1": "75+", "newEstPrdCnt": "3"},
-    }
-    for name, extra in variants.items():
-        print("==", name)
-        try:
-            print(str(call({**base, **extra}))[:300])
-        except SystemExit as e:
-            print("EXIT", e)
-        except Exception as e:  # noqa: BLE001
-            print("ERROR", e)
-
 
 if __name__ == "__main__":
     main()
