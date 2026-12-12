@@ -1,62 +1,20 @@
-# historical-stats
+# Analytics
 
-공식 통계를 시계열로 쌓아 두고, 갭마인더(Gapminder)처럼 시간에 따른 흐름을 보는 개인 프로젝트.
+실험 분석 페이지 모음. 실험마다 최상위 폴더 하나를 쓰고, 각 폴더는 독립적으로 동작한다 (정적 HTML + CSV/JSON, 필요 시 폴더 안 스크립트).
 
-첫 데이터셋은 **청년 고용**(15~29세 고용률·실업률·취업 이행·이동)이며, 국가데이터처(KOSIS 포함) 공표 자료를 출처별로 기록했다.
+## 폴더
 
-## 구조
+| 폴더 | 내용 |
+|---|---|
+| [youth-employment/](youth-employment/) | 청년 고용 히스토리컬 통계 (CSV 데이터셋, 검사 스크립트, Chart.js 뷰어) |
+| [bondyield-3d/](bondyield-3d/) | 국채금리 3D 그래프 (Plotly). `econ-dashboard/`에 공식 거시지표 수집 결과 포함 |
 
-```
-data/
-  youth_employment.csv   관측값 (long format, 한 행 = 한 관측치)
-  metrics.csv            지표 정의 (단위, 계산식)
-  groups.csv             집단 코드와 한글 라벨
-  sources.csv            출처 목록 (ID, 발행기관, URL, 주의사항)
-scripts/
-  validate.py            스키마·참조 무결성·중복 키 검사
-index.html               CSV를 읽어 지표별 시계열을 그리는 뷰어 (GitHub Pages)
-```
+## 규칙
 
-## 데이터 형식
+- 새 실험은 `<실험-이름>/` 폴더로 추가하고, 이 README 표와 루트 `index.html` 목록에 한 줄씩 등록한다.
+- 폴더 안 경로는 모두 상대 경로로 쓴다. 그래야 GitHub Pages에서 `/<폴더>/`로 그대로 열린다.
+- 공식 통계 데이터를 갱신하는 워크플로는 `.github/workflows/`에 둔다. 워크플로 파일은 저장소 루트에만 인식되므로 경로는 저장소 루트 기준으로 쓴다.
 
-`youth_employment.csv`의 한 행은 다음 키로 유일하다.
+## 워크플로
 
-| 열 | 뜻 | 예 |
-|---|---|---|
-| year | 기준 연도 | 2026 |
-| period | 기간 구분 | 연평균 / 10월 / 5월 / 1~10월 / 연간 |
-| group | 집단 코드 (`groups.csv`) | y15_29, school_leavers_male |
-| metric_id | 지표 코드 (`metrics.csv`) | emp_rate, unemp_rate |
-| value | 값 | 42.9 |
-| source_id | 출처 (`sources.csv`) | S2 |
-| note | 주석 (계산값, 근사치, 소급값 등) | 2016년 10월 대비 |
-
-파생값(원문 계산, 역산)은 `source_id`를 `S0`(분석 원고)로 두고 `note`에 계산 방식을 적는다.
-
-## 새 데이터 추가
-
-1. `sources.csv`에 출처 행 추가 (URL 필수)
-2. 지표·집단이 새로우면 `metrics.csv`, `groups.csv`에 추가
-3. `youth_employment.csv`에 행 추가 (또는 다른 주제는 `data/<주제>.csv`로 분리)
-4. `python3 -I scripts/validate.py` 통과 확인
-
-주제가 늘면 `youth_employment.csv` 하나에 몰지 않고 주제별 CSV로 나누고, 뷰어가 여러 파일을 읽도록 확장한다.
-
-## 주의사항
-
-- **2016년 값의 소급 차이**: 첫 취업 소요기간과 근속기간의 2016년 값은 2023년 공표본의 소급 수치라 2016년 최초 공표치와 다르다 (`source_id` S5).
-- **2016년 고용률**: KOSIS 수록값이 당시 보도자료와 차이가 있다.
-- **10월 고용보조지표3**: 원문이 2020년 값을 연도만 표기해, 그림 기준인 10월 값으로 읽었다.
-- **성별 이동률(2024)**: 행정자료 천 명 단위 이동자를 등록취업자로 나눈 근삿값이다.
-- **고용률과 취업자 수는 다르다**: 고용률은 인구 대비 비율, 취업자 수는 인구 규모에 따라 움직인다. 인구가 줄면 고용률이 올라도 취업자는 줄 수 있다.
-
-## 로드맵
-
-1. **축적**: 연도별 공표 자료를 계속 추가 (현재 63행, 2000~2026)
-2. **갭마인더식 보기**: 현재 entity는 연령·성별·학력 집단이다. 지역(시도)이나 국가 단위 데이터가 쌓이면 entity를 지역·국가로 바꾸고, 고용률(x)·실업률(y)·인구(크기), 연도(애니메이션)로 버블차트를 만든다
-3. **흐름 분석**: 구조 변화(인구 감소 vs 고용률 상승)를 분해해 보여주는 뷰어
-4. **주제 확장**: 인구·출생·교육 등 다른 역사 통계
-
-## 실행
-
-로컬에서 `index.html`을 여는 것보다 GitHub Pages 또는 간단한 정적 서버(`python3 -m http.server`)로 여는 것이 CSV 로드에 안전하다. 차트는 Chart.js(jsDelivr CDN)를 쓴다.
+- `refresh-official-macro.yml`: 6시간마다 FRED·ECOS 공식 지표를 `bondyield-3d/econ-dashboard/data/official-macro.json`에 갱신. 저장소 설정에 `FRED_API_KEY`, `ECOS_API_KEY` 시크릿과 `ECOS_SERIES_JSON` 변수가 필요하다.
