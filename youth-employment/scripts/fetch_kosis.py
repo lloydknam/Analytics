@@ -52,8 +52,19 @@ def main():
     a = ap.parse_args()
 
     if a.meta:
-        print(json.dumps(meta("ITM"), ensure_ascii=False, indent=1))
-        print(json.dumps(meta("OBJ_L1"), ensure_ascii=False, indent=1))
+        # 엔드포인트 후보를 모두 시도해서 응답을 그대로 출력 (어떤 주소가 맞는지 확인용)
+        for base in ["https://kosis.kr/openapi/statisticsData.do",
+                     "https://kosis.kr/openapi/Param/statisticsParameterData.do"]:
+            for kind in ["ITM", "OBJ_L1"]:
+                q = {"method": "getMeta", "type": kind, "apiKey": os.environ.get("KOSIS_API_KEY", ""),
+                     "orgId": ORG_ID, "tblId": TBL_ID, "format": "json", "jsonVD": "Y"}
+                url = base + "?" + urllib.parse.urlencode(q)
+                print("==", base.split("/")[-1], kind)
+                try:
+                    with urllib.request.urlopen(url, timeout=60) as r:
+                        print(r.read().decode("utf-8")[:6000])
+                except Exception as e:  # noqa: BLE001
+                    print("ERROR", e)
         return
     if not a.itm:
         raise SystemExit("--itm 을 지정하세요 (먼저 --meta로 코드 확인).")
