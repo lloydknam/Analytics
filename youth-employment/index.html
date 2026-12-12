@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>historical-stats · 히스토리컬 통계 뷰어</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;margin:24px auto;max-width:960px;padding:0 16px;color:#111}
+  h2{margin:0 0 4px}
+  small{color:#666}
+  select{font-size:15px;padding:4px 6px;max-width:100%}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin-top:16px}
+  th,td{border-bottom:1px solid #e5e5e5;padding:5px 6px;text-align:left;vertical-align:top}
+  #status{color:#b91c1c}
+</style>
+</head>
+<body>
+<h2>historical-stats</h2>
+<small>data/ 폴더의 CSV를 읽어 그립니다. 출처 ID는 data/sources.csv 참조.</small>
+<p><label>지표 <select id="metric"></select></label></p>
+<div style="position:relative;height:380px"><canvas id="chart"></canvas></div>
+<p id="status"></p>
+<table id="tbl">
+  <thead><tr><th>연도</th><th>기간</th><th>집단</th><th>값</th><th>출처</th><th>비고</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<script>
+function parseCSV(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (c !== '\r') cur += c;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  const head = rows.shift();
+  return rows.filter(r => r.length === head.length)
+             .map(r => Object.fromEntries(head.map((k, i) => [k, r[i]])));
+}
+
+async function load(name) {
+  const res = await fetch(`data/${name}.csv`);
+  if (!res.ok) throw new Error(`data/${name}.csv ${res.status}`);
+  return parseCSV(await res.text());
+}
+
+const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2', '#4b5563', '#db2777'];
+
+(async () => {
+  try {
+    const [metrics, groups, data] = await Promise.all(
+      ['metrics', 'groups', 'youth_employment'].map(load));
+    const groupLabel = Object.fromEntries(groups.map(g => [g.group_id, g.label_ko]));
+    const metricById = Object.fromEntries(metrics.map(m => [m.metric_id, m]));
+    const sel = document.getElementById('metric');
+
+    // 데이터가 있는 지표만 선택지에 넣는다
+    const available = [...new Set(data.map(r => r.metric_id))];
+    metrics.filter(m => available.includes(m.metric_id)).forEach(m => {
+      const o = document.createElement('option');
+      o.value = m.metric_id;
+      o.textContent = `${m.label_ko} (${m.unit})`;
+      sel.appendChild(o);
+    });
+
+    let chart = null;
+    function draw() {
+      const id = sel.value;
+      const rows = data.filter(r => r.metric_id === id)
+                       .sort((a, b) => a.year - b.year);
+      const byGroup = {};
+      rows.forEach(r => { (byGroup[r.group] ??= []).push(r); });
+
+      const datasets = Object.keys(byGroup).map((g, i) => ({
+        label: groupLabel[g] || g,
+        data: byGroup[g].map(r => ({ x: +r.year, y: +r.value, p: r.period })),
+        borderColor: PALETTE[i % PALETTE.length],
+        backgroundColor: PALETTE[i % PALETTE.length],
+        pointRadius: 5,
+        tension: 0.2,
+      }));
+
+      chart?.destroy();
+      chart = new Chart(document.getElementById('chart'), {
+        type: 'line',
+        data: { datasets },
+        options: {
+          parsing: false,
+          maintainAspectRatio: false,
+          scales: {
+            x: { type: 'linear', ticks: { precision: 0 }, title: { display: true, text: '연도' } },
+            y: { title: { display: true, text: metricById[id].unit } },
+          },
+          plugins: {
+            tooltip: { callbacks: {
+              label: c => `${c.dataset.label} ${c.raw.x} (${c.raw.p}): ${c.raw.y}`,
+            } },
+          },
+        },
+      });
+
+      const tbody = document.querySelector('#tbl tbody');
+      tbody.innerHTML = '';
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        [r.year, r.period, groupLabel[r.group] || r.group, r.value, r.source_id, r.note]
+          .forEach(v => { const td = document.createElement('td'); td.textContent = v ?? ''; tr.appendChild(td); });
+        tbody.appendChild(tr);
+      });
+    }
+
+    sel.addEventListener('change', draw);
+    if (sel.options.length) draw();
+  } catch (e) {
+    document.getElementById('status').textContent = '데이터 로드 실패: ' + e.message;
+  }
+})();
+</script>
+</body>
+</html>
