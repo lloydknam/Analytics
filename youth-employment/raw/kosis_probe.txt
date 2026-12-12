@@ -1,8 +1,1 @@
-== F_official_example
-EXIT KOSIS 오류: {'err': '20', 'errMsg': '필수요청변수값이 누락되었습니다.'}
-== G_blank_objL2_75
-EXIT KOSIS 오류: {'err': '20', 'errMsg': '필수요청변수값이 누락되었습니다.'}
-== H_all_blank
-EXIT KOSIS 오류: {'err': '20', 'errMsg': '필수요청변수값이 누락되었습니다.'}
-== I_newest_count
-EXIT KOSIS 오류: {'err': '20', 'errMsg': '필수요청변수값이 누락되었습니다.'}
+--fetch 또는 --itm 을 지정하세요 (먼저 --meta로 코드 확인).
