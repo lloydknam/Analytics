@@ -1,7 +1,56 @@
 {
-  "updated_at_utc": "2026-12-11",
-  "fred_status": "FRED_API_KEY not configured",
-  "ecos_status": "ECOS_API_KEY not configured",
-  "fred": [],
+  "updated_at_utc": "2026-12-12",
+  "fred_status": "OK",
+  "ecos_status": "Invalid ECOS_SERIES_JSON: Expecting value: line 1 column 1 (char 0)",
+  "fred": [
+    {
+      "name": "US 10Y Treasury",
+      "series": "DGS10",
+      "date": "2026-12-10",
+      "value": 4.93,
+      "unit": "%",
+      "source": "FRED"
+    },
+    {
+      "name": "US 2Y Treasury",
+      "series": "DGS2",
+      "date": "2026-12-10",
+      "value": 4.78,
+      "unit": "%",
+      "source": "FRED"
+    },
+    {
+      "name": "Federal Funds Rate",
+      "series": "FEDFUNDS",
+      "date": "2026-11-01",
+      "value": 3.88,
+      "unit": "%",
+      "source": "FRED"
+    },
+    {
+      "name": "US CPI",
+      "series": "CPIAUCSL",
+      "date": "2026-11-01",
+      "value": 337.196,
+      "unit": "index",
+      "source": "FRED"
+    },
+    {
+      "name": "US Unemployment",
+      "series": "UNRATE",
+      "date": "2026-11-01",
+      "value": 4.0,
+      "unit": "%",
+      "source": "FRED"
+    },
+    {
+      "name": "US GDP",
+      "series": "GDP",
+      "date": "2026-07-01",
+      "value": 33056.203,
+      "unit": "USD bn, SAAR",
+      "source": "FRED"
+    }
+  ],
   "ecos": []
 }
