@@ -15,7 +15,7 @@ import urllib.request
 
 BASE = "https://kosis.kr/openapi/statisticsList.do"
 VW = "MT_ZTITLE"   # 주제별 목록
-ROOT = "A"         # 최상위 목록 ID
+ROOTS = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")   # 최상위 목록 ID 후보 (A=인구 외 주제도 탐색)
 MAX_DEPTH = 8
 
 
@@ -66,7 +66,10 @@ def main():
                 time.sleep(0.15)
                 walk(child, here, depth + 1)
 
-    walk(ROOT, [], 0)
+    for root in ROOTS:
+        before = len(rows)
+        walk(root, [], 0)
+        print(f"ROOT {root}: 표 {len(rows) - before}개")
     print(f"호출 {calls[0]}회, 표 {len(rows)}개, 오류 {len(errors)}건")
     for e in errors[:5]:
         print("ERR", e)
@@ -75,7 +78,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=["path", "org_id", "tbl_id", "tbl_name", "prd_se", "start", "end"])
         w.writeheader()
         w.writerows(rows)
-    print(f"저장: {a.out}")
+    print(f"저장: {a.out}")  # 같은 표가 여러 번 잡히면 제거
 
 
 if __name__ == "__main__":
