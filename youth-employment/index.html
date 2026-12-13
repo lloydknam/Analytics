@@ -56,6 +56,8 @@
   .gap-legend .lead{color:var(--text-secondary)}
   .gap-key{display:inline-flex;align-items:center;gap:6px}
   .gap-key i{display:inline-block;width:10px;height:10px;border-radius:50%}
+  .gap-key{cursor:pointer;user-select:none;transition:opacity .2s}
+  .gap-key.off{opacity:.35;text-decoration:line-through}
   #gap-chart{width:100%;height:auto;display:block;margin-top:6px}
   #gap-chart .axis text{fill:var(--text-secondary);font-size:12px}
   #gap-chart .axis path,#gap-chart .axis line{stroke:var(--baseline)}
@@ -392,15 +394,35 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
 
     const colorOf = gid => ALL.find(g => g.id === gid).color;
     const usesInd = () => IND.includes(selX.value) || IND.includes(selY.value);
-    const activeGroups = () => (usesInd() ? [YOUTH] : GROUPS);
+    // 범례 클릭으로 숨긴 묶음 (다시 클릭하면 표시)
+    const hidden = new Set();
+    const activeGroups = () => (usesInd() ? [YOUTH] : GROUPS).filter(g => !hidden.has(g.id));
 
     let g, trails, bubbles, labels, idx = 0, timer = null;
 
-    function buildLegend() {
-      legendEl.innerHTML = '<span class="lead">연령대 (15–34세 파랑 · 35–54세 노랑 · 55세 이상 그레이)</span>' +
-        LEGEND.map(lg => `<span class="gap-key"><i style="background:${lg.color}"></i>${lg.label}</span>`).join('') +
-        `<span class="gap-key"><i style="background:${YOUTH.color}"></i>${YOUTH.label} (고용보조지표)</span>`;
+    function keyHtml(g, label) {
+      const off = hidden.has(g.id);
+      return `<span class="gap-key${off ? ' off' : ''}" data-gid="${g.id}" role="button" tabindex="0" aria-pressed="${!off}"><i style="background:${g.color}"></i>${label}</span>`;
     }
+    function buildLegend() {
+      legendEl.innerHTML = '<span class="lead">연령대 (15–34세 파랑 · 35–54세 노랑 · 55세 이상 그레이) · 클릭하면 숨김/표시</span>' +
+        LEGEND.map(lg => keyHtml(lg, lg.label)).join('') +
+        keyHtml(YOUTH, `${YOUTH.label} (고용보조지표)`);
+    }
+    // 범례 클릭 → 묶음 숨김/표시 토글 (현재 위치에서 바로 다시 그림)
+    function toggleGroup(id) {
+      hidden.has(id) ? hidden.delete(id) : hidden.add(id);
+      buildLegend();
+      renderAt(pos);
+    }
+    legendEl.addEventListener('click', e => {
+      const k = e.target.closest('[data-gid]');
+      if (k) toggleGroup(k.dataset.gid);
+    });
+    legendEl.addEventListener('keydown', e => {
+      const k = e.target.closest('[data-gid]');
+      if (k && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleGroup(k.dataset.gid); }
+    });
 
     // 선택된 지표에 맞춰 축과 레이어를 다시 만든다 (축은 전 기간 기준으로 고정)
     function buildChart() {
