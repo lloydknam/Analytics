@@ -2,6 +2,15 @@ name: KOSIS catalog discovery
 
 on:
   workflow_dispatch:
+    inputs:
+      roots:
+        description: "탐색할 최상위 목록 ID (예: BCD)"
+        required: false
+        default: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+      names_only:
+        description: "true면 루트별 직계 항목 이름만 출력"
+        required: false
+        default: "false"
 
 permissions:
   contents: read
@@ -9,7 +18,7 @@ permissions:
 jobs:
   catalog:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,9 +29,15 @@ jobs:
       - name: Walk KOSIS topic catalog
         env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
-        run: python3 -I youth-employment/scripts/kosis_catalog.py --out kosis_catalog.csv
+          ROOTS: ${{ inputs.roots }}
+          NAMES_ONLY: ${{ inputs.names_only }}
+        run: |
+          if [ "$NAMES_ONLY" = "true" ]; then EXTRA="--names-only"; else EXTRA=""; fi
+          python3 -I youth-employment/scripts/kosis_catalog.py --out kosis_catalog.csv --roots "$ROOTS" $EXTRA
       - name: Upload catalog
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kosis-catalog
           path: kosis_catalog.csv
+          if-no-files-found: ignore
