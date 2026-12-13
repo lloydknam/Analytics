@@ -115,7 +115,7 @@
   <p id="gap-status"></p>
   <div id="gap-tip"></div>
   <p class="gap-foot">
-    원자료: 국가데이터처 경제활동인구조사 월별 (raw/kosis_monthly_all.csv). 고용률·실업률·경제활동참가율은 인구·취업자·실업자·경제활동인구로 다시 계산한 값입니다.
+    원자료: 국가데이터처 경제활동인구조사 월별 (raw/kosis_monthly_all.csv, raw/kosis_youth_monthly.csv). 고용률·실업률·경제활동참가율은 다시 계산한 값입니다. '계절조정' 지표는 65~69세가 공표되지 않아 그 구간 버블이 빠집니다.
     월별 값에는 계절 변동이 있고, 연령별 실업률은 표본 오차가 큽니다.
   </p>
 </section>
@@ -225,7 +225,10 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
   const card = document.getElementById('gap-card');
   const gapStatus = document.getElementById('gap-status');
   try {
-    const raw = await d3.csv('raw/kosis_monthly_all.csv');
+    const [raw, youth] = await Promise.all([
+      d3.csv('raw/kosis_monthly_all.csv'),
+      d3.csv('raw/kosis_youth_monthly.csv'),
+    ]);
 
     // 연령 라벨 정리: 앞의 ㆍ 제거, 공백 제거
     const clean = s => (s || '').replace(/^ㆍ/, '').replace(/\s/g, '').replace('세이상', '세 이상');
@@ -251,8 +254,13 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     ];
     const COUNTS = ['인구', '취업자', '실업자', '경제활동인구', '비경제활동인구'];
     const RATES = ['고용률', '실업률', '경제활동참가율'];
-    const METRICS = [...RATES, ...COUNTS];
-    const unitOf = k => (RATES.includes(k) ? '%' : '천명');
+    // 계절조정 지표 (DT_1DA9002S, 5세 구간): 고용률·실업률 등 연령 구간별 계절조정 값
+    const SEAS_PREFIX = '계절조정 ';
+    const SEAS_ROWS = youth.filter(r => r.table_id === 'DT_1DA9002S');
+    const SEAS_UNIT = Object.fromEntries(SEAS_ROWS.map(r => [SEAS_PREFIX + r.item, r.unit]));
+    const SEAS_ITEMS = [...new Set(SEAS_ROWS.map(r => SEAS_PREFIX + r.item))];
+    const METRICS = [...RATES, ...COUNTS, ...SEAS_ITEMS];
+    const unitOf = k => (k in SEAS_UNIT ? SEAS_UNIT[k] : (RATES.includes(k) ? '%' : '천명'));
     const label = k => `${k} (${unitOf(k)})`;
 
     const bandGroup = {};
@@ -291,6 +299,16 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       g['실업률'] = g['실업자'] / g['경제활동인구'] * 100;
       g['경제활동참가율'] = g['경제활동인구'] / g['인구'] * 100;
     }));
+
+    // 계절조정 값을 같은 월·구간 셀에 붙인다 (없는 구간은 버블에서 빠짐)
+    for (const r of SEAS_ROWS) {
+      const gid = bandGroup[clean(r.c1)];
+      const v = +r.value;
+      if (!gid || !Number.isFinite(v) || !byMonth.has(r.prd_de)) continue;
+      const cell = byMonth.get(r.prd_de);
+      if (!cell[gid]) continue;
+      cell[gid][SEAS_PREFIX + r.item] = v;
+    }
 
     const selX = document.getElementById('gap-x');
     const selY = document.getElementById('gap-y');
@@ -392,7 +410,8 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
         .data(GROUPS.map(gr => ({
           id: gr.id,
           pts: months.slice(Math.max(0, i - TRAIL), i + 1)
-            .map(mm => { const o = byMonth.get(mm)[gr.id]; return {x: o[kx], y: o[ky]}; }),
+            .map(mm => { const o = byMonth.get(mm)[gr.id]; return {x: o[kx], y: o[ky]}; })
+            .filter(p => Number.isFinite(p.x) && Number.isFinite(p.y)),
         })), d => d.id)
         .join('path')
         .attr('fill', 'none')
@@ -406,7 +425,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       const data = GROUPS.map(gr => {
         const o = cur[gr.id];
         return {id: gr.id, label: gr.label, X: o[kx], Y: o[ky], S: o['인구']};
-      });
+      }).filter(d => Number.isFinite(d.X) && Number.isFinite(d.Y));
 
       bubbles.selectAll('circle').data(data, d => d.id).join('circle')
         .attr('fill', d => `url(#gap-sph-${GROUPS.find(g => g.id === d.id).c})`)
