@@ -96,7 +96,7 @@
   <div class="gap-head">
     <div>
       <h3 class="gap-title">연령대별 지표 관계의 월별 변화</h3>
-      <p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 연령 묶음이고, 버블 면적은 그 묶음의 인구에 비례합니다. 점선은 최근 12개월 경로입니다.</p>
+      <p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 10세 단위 묶음입니다. 점선은 최근 12개월 경로입니다.</p>
     </div>
     <div id="gap-ym">-</div>
   </div>
@@ -115,7 +115,7 @@
   <p id="gap-status"></p>
   <div id="gap-tip"></div>
   <p class="gap-foot">
-    원자료: 국가데이터처 경제활동인구조사 월별 (raw/kosis_monthly_all.csv). 연령 묶음 값은 구간별 인구·취업자·실업자·경제활동인구를 합산해 다시 계산한 값입니다.
+    원자료: 국가데이터처 경제활동인구조사 월별 (raw/kosis_monthly_all.csv). 고용률·실업률·경제활동참가율은 인구·취업자·실업자·경제활동인구로 다시 계산한 값입니다.
     월별 값에는 계절 변동이 있고, 연령별 실업률은 표본 오차가 큽니다.
   </p>
 </section>
@@ -231,12 +231,23 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     const clean = s => (s || '').replace(/^ㆍ/, '').replace(/\s/g, '').replace('세이상', '세 이상');
 
     // 순서형 묶음 5개 (어릴수록 밝고 고연령일수록 진함). 70세 이상은 실업률 미공표로 제외.
+    // 버블 = 5세 구간 11개. 색은 10세 묶음 5단계 램프 (c = 램프 단계).
     const GROUPS = [
-      {id: 'g1', label: '15–24세', bands: ['15-19세', '20-24세']},
-      {id: 'g2', label: '25–34세', bands: ['25-29세', '30-34세']},
-      {id: 'g3', label: '35–44세', bands: ['35-39세', '40-44세']},
-      {id: 'g4', label: '45–54세', bands: ['45-49세', '50-54세']},
-      {id: 'g5', label: '55–69세', bands: ['55-59세', '60-69세']},
+      {id: 'b1',  label: '15–19세', bands: ['15-19세'], c: 0},
+      {id: 'b2',  label: '20–24세', bands: ['20-24세'], c: 0},
+      {id: 'b3',  label: '25–29세', bands: ['25-29세'], c: 1},
+      {id: 'b4',  label: '30–34세', bands: ['30-34세'], c: 1},
+      {id: 'b5',  label: '35–39세', bands: ['35-39세'], c: 2},
+      {id: 'b6',  label: '40–44세', bands: ['40-44세'], c: 2},
+      {id: 'b7',  label: '45–49세', bands: ['45-49세'], c: 3},
+      {id: 'b8',  label: '50–54세', bands: ['50-54세'], c: 3},
+      {id: 'b9',  label: '55–59세', bands: ['55-59세'], c: 4},
+      {id: 'b10', label: '60–64세', bands: ['60-64세'], c: 4},
+      {id: 'b11', label: '65–69세', bands: ['65-69세'], c: 4},
+    ];
+    const LEGEND = [
+      {label: '15–24세', c: 0}, {label: '25–34세', c: 1}, {label: '35–44세', c: 2},
+      {label: '45–54세', c: 3}, {label: '55–69세', c: 4},
     ];
     const COUNTS = ['인구', '취업자', '실업자', '경제활동인구', '비경제활동인구'];
     const RATES = ['고용률', '실업률', '경제활동참가율'];
@@ -261,7 +272,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     const byMonth = new Map();
     for (const [key, total] of sum) {
       const [m, gid, item] = key.split('|');
-      if (cnt.get(key) !== 2) continue;
+      if (cnt.get(key) !== 1) continue;
       if (!byMonth.has(m)) byMonth.set(m, {});
       const o = byMonth.get(m);
       o[gid] ??= {};
@@ -313,15 +324,15 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     let colors = [];
     const readRamp = () => {
       const cs = getComputedStyle(card);
-      colors = GROUPS.map((_, i) => cs.getPropertyValue(`--ramp-${i}`).trim());
+      colors = GROUPS.map(gr => cs.getPropertyValue(`--ramp-${gr.c}`).trim());
     };
     const colorOf = gid => colors[GROUPS.findIndex(g => g.id === gid)];
 
     let g, trails, bubbles, labels, idx = 0, timer = null;
 
     function buildLegend() {
-      legendEl.innerHTML = '<span class="lead">연령 묶음 (밝을수록 젊은 층)</span>' +
-        GROUPS.map((gr, i) => `<span class="gap-key"><i style="background:${colors[i]}"></i>${gr.label}</span>`).join('');
+      legendEl.innerHTML = '<span class="lead">연령대 (밝을수록 젊은 층)</span>' +
+        LEGEND.map(lg => `<span class="gap-key"><i style="background:var(--ramp-${lg.c})"></i>${lg.label}</span>`).join('');
     }
 
     // 선택된 지표에 맞춰 축과 레이어를 다시 만든다 (축은 전 기간 기준으로 고정)
