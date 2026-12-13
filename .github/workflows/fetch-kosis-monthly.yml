@@ -1,0 +1,42 @@
+name: Fetch KOSIS monthly youth employment
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "시작 연월 (YYYYMM)"
+        required: false
+        default: "201601"
+      end:
+        description: "종료 연월 (YYYYMM)"
+        required: false
+        default: "202612"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch all monthly data from KOSIS
+        env:
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+        run: |
+          python3 -I youth-employment/scripts/fetch_kosis_all.py \
+            --start "${{ inputs.start }}" --end "${{ inputs.end }}"
+      - name: Commit raw CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youth-employment/raw/kosis_monthly_all.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh KOSIS monthly youth employment data"
+            git push
+          fi
