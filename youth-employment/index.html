@@ -285,10 +285,10 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     // 계절조정 지표 (DT_1DA9002S, 5세 구간): 고용률·실업률 등 연령 구간별 계절조정 값
     const SEAS_PREFIX = '계절조정 ';
     const SEAS_ROWS = youth.filter(r => r.table_id === 'DT_1DA9002S');
-    const SEAS_UNIT = Object.fromEntries(SEAS_ROWS.map(r => [SEAS_PREFIX + r.item, r.unit]));
+    const SEAS_UNIT = Object.fromEntries(SEAS_ROWS.map(r => [SEAS_PREFIX + r.item, r.unit === '천명' ? '만명' : r.unit]));
     const SEAS_ITEMS = [...new Set(SEAS_ROWS.map(r => SEAS_PREFIX + r.item))];
     const METRICS = [...RATES, ...COUNTS, ...SEAS_ITEMS, ...IND];
-    const unitOf = k => (k in SEAS_UNIT ? SEAS_UNIT[k] : ((RATES.includes(k) || IND.includes(k)) ? '%' : '천명'));
+    const unitOf = k => (k in SEAS_UNIT ? SEAS_UNIT[k] : ((RATES.includes(k) || IND.includes(k)) ? '%' : '만명'));
     const label = k => `${k} (${unitOf(k)})`;
 
     const bandGroup = {};
@@ -312,7 +312,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       if (!byMonth.has(m)) byMonth.set(m, {});
       const o = byMonth.get(m);
       o[gid] ??= {};
-      o[gid][item] = total;
+      o[gid][item] = total / 10;   // 천명 → 만명
     }
     const months = [...byMonth.keys()].sort().filter(m => {
       const o = byMonth.get(m);
@@ -335,7 +335,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       if (!gid || !Number.isFinite(v) || !byMonth.has(r.prd_de)) continue;
       const cell = byMonth.get(r.prd_de);
       if (!cell[gid]) continue;
-      cell[gid][SEAS_PREFIX + r.item] = v;
+      cell[gid][SEAS_PREFIX + r.item] = r.unit === '천명' ? v / 10 : v;   // 천명 → 만명
     }
 
     // 청년 15–29세 합계: 연령표(DT_1DA7002S의 15–29세)와 고용보조지표 표(DT_1DA7300AS)
@@ -348,7 +348,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       else if (r.table_id === 'DT_1DA7300AS' && IND.includes(clean(r.c1).replace('(%)', ''))) key = clean(r.c1).replace('(%)', '');
       if (!key) continue;
       if (!yCell.has(r.prd_de)) yCell.set(r.prd_de, {});
-      yCell.get(r.prd_de)[key] = v;
+      yCell.get(r.prd_de)[key] = COUNTS.includes(key) ? v / 10 : v;   // 천명 → 만명
     }
     for (const [m, o] of yCell) {
       if (!byMonth.has(m) || !COUNTS.every(c => o[c] != null)) continue;
@@ -473,7 +473,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       const tot = GROUPS.reduce((acc, gr) => acc + valueAt(gr.id, '인구', p), 0);
       const tot0 = GROUPS.reduce((acc, gr) => acc + byMonth.get(months[0])[gr.id]['인구'], 0);
       const pct = (tot / tot0 - 1) * 100;
-      kpiEl.textContent = Math.round(tot / 10).toLocaleString('ko-KR') + '만명';
+      kpiEl.textContent = Math.round(tot).toLocaleString('ko-KR') + '만명';
       kpiChg.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}% (2016.01 대비)`;
 
       const groups = activeGroups();
@@ -514,7 +514,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
           tip.style.display = 'block';
           tip.style.left = ev.clientX + 14 + 'px';
           tip.style.top = ev.clientY + 14 + 'px';
-          tip.innerHTML = `<b>${d.label}</b> · ${fmtMonth(curMonth)}<br>${kx} ${fmtNum(d.X)}<br>${ky} ${fmtNum(d.Y)}<br>인구 (천명) ${fmtNum(d.S)} · 2016.01 대비 ${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%`;
+          tip.innerHTML = `<b>${d.label}</b> · ${fmtMonth(curMonth)}<br>${kx} ${fmtNum(d.X)}<br>${ky} ${fmtNum(d.Y)}<br>인구 (만명) ${fmtNum(d.S)} · 2016.01 대비 ${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%`;
         })
         .on('mouseleave', () => { tip.style.display = 'none'; });
 
