@@ -107,7 +107,10 @@ def main():
         w.writerow(["table_id", "prd_de", "c1", "c2", "c3", "item", "value", "unit"])
         for tbl, (label, prd, (y0, y1)) in TABLES.items():
             n = 0
-            jobs = [(f"{y}01", f"{y}12", y) for y in range(y0, y1 + 1)] if prd == "M" else [(str(y0), str(y1), None)]
+            if prd == "M":
+                jobs = [(f"{y}01", f"{y}12", y) for y in range(y0, y1 + 1)]
+            else:  # 연간 표도 연도별로 요청 (범위 요청 시 데이터가 비는 표가 있어서)
+                jobs = [(str(y), str(y), y) for y in range(y0, y1 + 1)]
             chain = [2, 1] if prd == "M" else [3, 2, 1]
             for start, end, _ in jobs:
                 data = fetch(key, tbl, prd, start, end, chain)
