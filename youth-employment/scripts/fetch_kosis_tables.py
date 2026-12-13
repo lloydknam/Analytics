@@ -32,11 +32,17 @@ TABLES = [
 ]
 
 
+# 분류 축이 2개인 표 (성 × 연령 등). 나머지는 objL1만 사용해야 오류가 없다.
+TWO_DIM = {"DT_1DA7012S", "DT_1DA7024S", "DT_1DA7086S", "DT_1DA7102S", "DT_1DA7147S"}
+
+
 def call(key, tbl, start, end):
     q = {"method": "getList", "apiKey": key, "orgId": "101", "tblId": tbl,
          "format": "json", "jsonVD": "Y", "prdSe": "M",
          "startPrdDe": start, "endPrdDe": end,
-         "itmId": "ALL", "objL1": "ALL", "objL2": "ALL"}
+         "itmId": "ALL", "objL1": "ALL"}
+    if tbl in TWO_DIM:
+        q["objL2"] = "ALL"
     url = BASE + "?" + urllib.parse.urlencode(q)
     last = None
     for attempt in range(3):
