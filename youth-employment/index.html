@@ -24,11 +24,12 @@
     --gridline:#e7e7e7;
     --baseline:#c2c2c2;
     --ramp-0:#84b9f3; --ramp-1:#519ced; --ramp-2:#257de0; --ramp-3:#1b64be; --ramp-4:#0f4a96;
+    --teal:#2bb8a0; --deep:#0f7a68; --mut:#4f5f6f;
     background:var(--surface-1);
     color:var(--text-primary);
-    border:1px solid rgba(11,11,11,.10);
-    border-radius:12px;
-    padding:18px 20px 14px;
+    border:6px solid var(--teal);
+    border-radius:36px;
+    padding:22px 28px 20px;
     margin-top:8px;
   }
   @media (prefers-color-scheme: dark){
@@ -80,6 +81,34 @@
   #gap-tip{position:fixed;pointer-events:none;display:none;z-index:10;background:var(--surface-1);color:var(--text-primary);
     border:1px solid rgba(11,11,11,.10);box-shadow:0 4px 14px rgba(0,0,0,.10);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.6}
   #gap-tip b{font-weight:650}
+  /* ── 디자인 토큰: 갭마인더 페이지(클사무관의 Global Stats)와 동일 ── */
+  .gap-card .gap-head{flex-direction:row-reverse;align-items:flex-end}
+  .gap-card .gap-title{text-align:right;margin:0;font-size:34px;font-weight:800;line-height:1.15}
+  .gap-card .gap-sub{text-align:right;margin:4px 0 0 auto;max-width:560px;font-size:15px;color:var(--mut);line-height:1.5}
+  #gap-ym{font-size:64px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+  .gap-frame{margin-top:10px}
+  .gap-kpi{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:14px 0 0}
+  .gap-kpi-label{font-size:17px;color:var(--mut);font-weight:600}
+  #gap-kpi{font-size:46px;font-weight:800;color:var(--deep);line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  #gap-kpi-chg{font-size:17px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;padding-bottom:6px}
+  .gap-card .gap-row{align-items:center;gap:18px;margin:12px 0 4px}
+  .gap-card select{font-size:17px;font-weight:600;padding:10px 38px 10px 18px;border:2px solid var(--teal);border-radius:999px;background:#f3fbf9;color:var(--text-primary)}
+  .gap-card .gap-row label{font-size:17px;color:var(--mut);font-weight:600}
+  .gap-card button#gap-play{width:64px;height:64px;min-width:0;padding:0;border:0;border-radius:50%;background:var(--teal);color:#fff;font-size:26px;flex:none}
+  .gap-card button#gap-play:hover{background:var(--deep)}
+  .gap-speed{display:inline-flex;gap:6px}
+  .gap-speed button{min-width:0;padding:4px 14px;border:2px solid var(--teal);border-radius:999px;background:#fff;color:var(--deep);font-size:15px;font-weight:700}
+  .gap-speed button[aria-pressed=true]{background:var(--teal);color:#fff}
+  .gap-card input[type=range]{flex:1;height:12px;accent-color:var(--teal)}
+  .gap-legend{font-size:16px;color:var(--text-primary);margin:12px 0 2px;gap:6px 18px}
+  .gap-legend .lead{color:var(--mut)}
+  .gap-key i{width:16px;height:16px}
+  #gap-chart{margin-top:2px}
+  #gap-chart .axis text{font-size:16px}
+  #gap-chart .axis-title{font-size:16px}
+  #gap-chart .lbl{font-size:17px;font-weight:700;stroke-width:4px}
+  .gap-foot{font-size:15px;color:var(--mut);margin:12px 0 0;line-height:1.5}
+  #gap-tip{border:2px solid var(--teal);border-radius:14px;font-size:15px}
 </style>
 </head>
 <body>
@@ -96,8 +125,18 @@
     <label>x축 <select id="gap-x"></select></label>
     <label>y축 <select id="gap-y"></select></label>
   </div>
+  <div class="gap-legend" id="gap-legend" aria-label="연령 묶음 범례"></div>
+  <div class="gap-frame">
+    <svg id="gap-size" width="420" height="108" role="img" aria-label="버블 크기 기준 (면적 ∝ 인구)"></svg>
+    <svg id="gap-chart" viewBox="0 0 900 540" role="img" aria-label="연령 묶음별 지표 버블차트"></svg>
+  </div>
+  <div class="gap-kpi">
+    <span class="gap-kpi-label">15~69세 인구 합계</span>
+    <span id="gap-kpi">-</span>
+    <span id="gap-kpi-chg"></span>
+  </div>
   <div class="gap-row">
-    <button id="gap-play" type="button">▶ 재생</button>
+    <button id="gap-play" type="button" aria-label="재생">▶</button>
     <div id="gap-speed" class="gap-speed" role="group" aria-label="재생 속도">
       <button type="button" data-speed="1" aria-pressed="true">x1</button>
       <button type="button" data-speed="2" aria-pressed="false">x2</button>
@@ -105,10 +144,6 @@
     </div>
     <input id="gap-slider" type="range" min="0" max="0" value="0" aria-label="월 선택">
   </div>
-
-  <div class="gap-legend" id="gap-legend" aria-label="연령 묶음 범례"></div>
-  <svg id="gap-size" width="420" height="108" role="img" aria-label="버블 크기 기준 (면적 ∝ 인구)"></svg>
-  <svg id="gap-chart" viewBox="0 0 900 540" role="img" aria-label="연령 묶음별 지표 버블차트"></svg>
   <p id="gap-status"></p>
   <div id="gap-tip"></div>
   <p class="gap-foot">
@@ -353,6 +388,8 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     const playBtn = document.getElementById('gap-play');
     const speedBtns = [...document.querySelectorAll('#gap-speed button')];
     const ymEl = document.getElementById('gap-ym');
+    const kpiEl = document.getElementById('gap-kpi');
+    const kpiChg = document.getElementById('gap-kpi-chg');
     const legendEl = document.getElementById('gap-legend');
     const tip = document.getElementById('gap-tip');
     slider.max = months.length - 1;
@@ -463,6 +500,13 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       ymEl.textContent = fmtMonth(curMonth);
       slider.value = Math.round(p);
 
+      // 15~69세 인구 합계 (만명) 와 2016.01 대비 변화율
+      const tot = GROUPS.reduce((acc, gr) => acc + valueAt(gr.id, '인구', p), 0);
+      const tot0 = GROUPS.reduce((acc, gr) => acc + byMonth.get(months[0])[gr.id]['인구'], 0);
+      const pct = (tot / tot0 - 1) * 100;
+      kpiEl.textContent = Math.round(tot / 10).toLocaleString('ko-KR') + '만명';
+      kpiChg.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}% (2016.01 대비)`;
+
       const groups = activeGroups();
       // 궤적: 시작(2016.01)부터 현재까지 남김 (정수 달 점들 + 현재 보간 위치)
       trails.selectAll('path')
@@ -524,12 +568,12 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     function play() {
       if (pos >= months.length - 1) pos = 0;
       playing = true; lastTs = 0;
-      playBtn.textContent = '⏸ 일시정지';
+      playBtn.textContent = '❚❚';  playBtn.setAttribute('aria-label', '일시정지');
       raf = requestAnimationFrame(tick);
     }
     function stop() {
       playing = false; cancelAnimationFrame(raf); lastTs = 0;
-      playBtn.textContent = '▶ 재생';
+      playBtn.textContent = '▶';  playBtn.setAttribute('aria-label', '재생');
     }
     function jump(p) { stop(); pos = p; renderAt(p); }
 
