@@ -72,8 +72,12 @@ def main():
                     errors.append((tbl, year, str(data)[:160]))
                     continue
                 for r in data:
+                    item, unit = r.get("ITM_NM"), r.get("UNIT_NM")
+                    # 고용보조지표 행은 API가 단위를 '천명'으로 주므로 %로 정리 (지표 번호는 C1_NM에 있음)
+                    if item and item.startswith("고용보조지표"):
+                        unit = "%"
                     w.writerow([tbl, r.get("PRD_DE"), r.get("C1_NM"), r.get("C2_NM"),
-                                r.get("ITM_NM"), r.get("DT"), r.get("UNIT_NM")])
+                                item, r.get("DT"), unit])
                     n += 1
                 time.sleep(0.2)
             total += n

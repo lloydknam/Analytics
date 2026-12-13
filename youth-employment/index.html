@@ -80,23 +80,11 @@
 </style>
 </head>
 <body>
-<h2>청년 고용 히스토리컬 통계</h2>
-<small><a href="../">← Analytics</a></small><br>
-<small>data/ 폴더의 CSV를 읽어 그립니다. 출처 ID는 data/sources.csv 참조.</small>
-<p><label>지표 <select id="metric"></select></label></p>
-<div style="position:relative;height:380px"><canvas id="chart"></canvas></div>
-<p id="status"></p>
-<table id="tbl">
-  <thead><tr><th>연도</th><th>기간</th><th>집단</th><th>값</th><th>출처</th><th>비고</th></tr></thead>
-  <tbody></tbody>
-</table>
-
-<hr style="margin:32px 0 16px;border:0;border-top:1px solid #e5e5e5">
 <section class="gap-card" id="gap-card">
   <div class="gap-head">
     <div>
       <h3 class="gap-title">연령대별 지표 관계의 월별 변화</h3>
-      <p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 10세 단위 묶음입니다. 점선은 최근 12개월 경로입니다.</p>
+      <p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 청춘(따뜻한 색)에서 실버(회청색)로 나이에 따라 바뀝니다. 점선 원은 2016년 1월 인구 크기이고, 실선 경로는 최근 12개월입니다. 고용보조지표를 고르면 청년 15–29세 버블 하나만 나타납니다.</p>
     </div>
     <div id="gap-ym">-</div>
   </div>
@@ -115,10 +103,22 @@
   <p id="gap-status"></p>
   <div id="gap-tip"></div>
   <p class="gap-foot">
-    원자료: 국가데이터처 경제활동인구조사 월별 (raw/kosis_monthly_all.csv, raw/kosis_youth_monthly.csv). 고용률·실업률·경제활동참가율은 다시 계산한 값입니다. '계절조정' 지표는 65~69세가 공표되지 않아 그 구간 버블이 빠집니다.
+    원자료: 국가데이터처 경제활동인구조사 월별 (raw/kosis_monthly_all.csv, raw/kosis_youth_monthly.csv). 고용률·실업률·경제활동참가율은 다시 계산한 값입니다. '계절조정' 지표는 65~69세가 공표되지 않아 그 구간 버블이 빠집니다. 고용보조지표1 = (실업자+시간관련 추가취업가능자)/경제활동인구, 고용보조지표2 = (실업자+잠재경제활동인구)/확장경제활동인구, 고용보조지표3 = (실업자+시간관련 추가취업가능자+잠재경제활동인구)/확장경제활동인구이며 청년 15–29세 합계입니다.
     월별 값에는 계절 변동이 있고, 연령별 실업률은 표본 오차가 큽니다.
   </p>
 </section>
+<hr style="margin:32px 0 16px;border:0;border-top:1px solid #e5e5e5">
+<h2>청년 고용 히스토리컬 통계</h2>
+<small><a href="../">← Analytics</a></small><br>
+<small>data/ 폴더의 CSV를 읽어 그립니다. 출처 ID는 data/sources.csv 참조.</small>
+<p><label>지표 <select id="metric"></select></label></p>
+<div style="position:relative;height:380px"><canvas id="chart"></canvas></div>
+<p id="status"></p>
+<table id="tbl">
+  <thead><tr><th>연도</th><th>기간</th><th>집단</th><th>값</th><th>출처</th><th>비고</th></tr></thead>
+  <tbody></tbody>
+</table>
+
 
 <script>
 function parseCSV(text) {
@@ -233,25 +233,25 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     // 연령 라벨 정리: 앞의 ㆍ 제거, 공백 제거
     const clean = s => (s || '').replace(/^ㆍ/, '').replace(/\s/g, '').replace('세이상', '세 이상');
 
-    // 순서형 묶음 5개 (어릴수록 밝고 고연령일수록 진함). 70세 이상은 실업률 미공표로 제외.
-    // 버블 = 5세 구간 11개. 색은 10세 묶음 5단계 램프 (c = 램프 단계).
+    // 버블 = 5세 구간 11개. 색은 청춘(따뜻한 색) → 실버(회청색) 스펙트럼.
     const GROUPS = [
-      {id: 'b1',  label: '15–19세', bands: ['15-19세'], c: 0},
-      {id: 'b2',  label: '20–24세', bands: ['20-24세'], c: 0},
-      {id: 'b3',  label: '25–29세', bands: ['25-29세'], c: 1},
-      {id: 'b4',  label: '30–34세', bands: ['30-34세'], c: 1},
-      {id: 'b5',  label: '35–39세', bands: ['35-39세'], c: 2},
-      {id: 'b6',  label: '40–44세', bands: ['40-44세'], c: 2},
-      {id: 'b7',  label: '45–49세', bands: ['45-49세'], c: 3},
-      {id: 'b8',  label: '50–54세', bands: ['50-54세'], c: 3},
-      {id: 'b9',  label: '55–59세', bands: ['55-59세'], c: 4},
-      {id: 'b10', label: '60–64세', bands: ['60-64세'], c: 4},
-      {id: 'b11', label: '65–69세', bands: ['65-69세'], c: 4},
+      {id: 'b1',  label: '15–19세', bands: ['15-19세'], color: '#ff5f6d'},
+      {id: 'b2',  label: '20–24세', bands: ['20-24세'], color: '#ff8a3d'},
+      {id: 'b3',  label: '25–29세', bands: ['25-29세'], color: '#ffb31a'},
+      {id: 'b4',  label: '30–34세', bands: ['30-34세'], color: '#8fd14f'},
+      {id: 'b5',  label: '35–39세', bands: ['35-39세'], color: '#2ec4b6'},
+      {id: 'b6',  label: '40–44세', bands: ['40-44세'], color: '#2a9fd6'},
+      {id: 'b7',  label: '45–49세', bands: ['45-49세'], color: '#4f74d9'},
+      {id: 'b8',  label: '50–54세', bands: ['50-54세'], color: '#7d63c9'},
+      {id: 'b9',  label: '55–59세', bands: ['55-59세'], color: '#8e93a6'},
+      {id: 'b10', label: '60–64세', bands: ['60-64세'], color: '#a9afbd'},
+      {id: 'b11', label: '65–69세', bands: ['65-69세'], color: '#c4cad6'},
     ];
-    const LEGEND = [
-      {label: '15–24세', c: 0}, {label: '25–34세', c: 1}, {label: '35–44세', c: 2},
-      {label: '45–54세', c: 3}, {label: '55–69세', c: 4},
-    ];
+    // 청년 15–29세 합계: 고용보조지표는 이 합계에만 공표되므로 별도 버블
+    const YOUTH = {id: 'yth', label: '청년 15–29세', color: '#ff3ea5'};
+    const ALL = [...GROUPS, YOUTH];
+    const LEGEND = GROUPS;
+    const IND = ['고용보조지표1', '고용보조지표2', '고용보조지표3'];
     const COUNTS = ['인구', '취업자', '실업자', '경제활동인구', '비경제활동인구'];
     const RATES = ['고용률', '실업률', '경제활동참가율'];
     // 계절조정 지표 (DT_1DA9002S, 5세 구간): 고용률·실업률 등 연령 구간별 계절조정 값
@@ -259,8 +259,8 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     const SEAS_ROWS = youth.filter(r => r.table_id === 'DT_1DA9002S');
     const SEAS_UNIT = Object.fromEntries(SEAS_ROWS.map(r => [SEAS_PREFIX + r.item, r.unit]));
     const SEAS_ITEMS = [...new Set(SEAS_ROWS.map(r => SEAS_PREFIX + r.item))];
-    const METRICS = [...RATES, ...COUNTS, ...SEAS_ITEMS];
-    const unitOf = k => (k in SEAS_UNIT ? SEAS_UNIT[k] : (RATES.includes(k) ? '%' : '천명'));
+    const METRICS = [...RATES, ...COUNTS, ...SEAS_ITEMS, ...IND];
+    const unitOf = k => (k in SEAS_UNIT ? SEAS_UNIT[k] : ((RATES.includes(k) || IND.includes(k)) ? '%' : '천명'));
     const label = k => `${k} (${unitOf(k)})`;
 
     const bandGroup = {};
@@ -310,6 +310,26 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       cell[gid][SEAS_PREFIX + r.item] = v;
     }
 
+    // 청년 15–29세 합계: 연령표(DT_1DA7002S의 15–29세)와 고용보조지표 표(DT_1DA7300AS)
+    const yCell = new Map();
+    for (const r of youth) {
+      const v = +r.value;
+      if (!Number.isFinite(v)) continue;
+      let key = null;
+      if (r.table_id === 'DT_1DA7002S' && clean(r.c1) === '15-29세' && COUNTS.includes(r.item)) key = r.item;
+      else if (r.table_id === 'DT_1DA7300AS' && IND.includes(clean(r.c1).replace('(%)', ''))) key = clean(r.c1).replace('(%)', '');
+      if (!key) continue;
+      if (!yCell.has(r.prd_de)) yCell.set(r.prd_de, {});
+      yCell.get(r.prd_de)[key] = v;
+    }
+    for (const [m, o] of yCell) {
+      if (!byMonth.has(m) || !COUNTS.every(c => o[c] != null)) continue;
+      o['고용률'] = o['취업자'] / o['인구'] * 100;
+      o['실업률'] = o['실업자'] / o['경제활동인구'] * 100;
+      o['경제활동참가율'] = o['경제활동인구'] / o['인구'] * 100;
+      byMonth.get(m)[YOUTH.id] = o;
+    }
+
     const selX = document.getElementById('gap-x');
     const selY = document.getElementById('gap-y');
     const fill = (sel, def) => METRICS.forEach(k => {
@@ -339,18 +359,16 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     const fmtTick = d3.format(',');
     const pathOf = d3.line().x(p => x(p.x)).y(p => y(p.y));
 
-    let colors = [];
-    const readRamp = () => {
-      const cs = getComputedStyle(card);
-      colors = GROUPS.map(gr => cs.getPropertyValue(`--ramp-${gr.c}`).trim());
-    };
-    const colorOf = gid => colors[GROUPS.findIndex(g => g.id === gid)];
+    const colorOf = gid => ALL.find(g => g.id === gid).color;
+    const usesInd = () => IND.includes(selX.value) || IND.includes(selY.value);
+    const activeGroups = () => (usesInd() ? [YOUTH] : GROUPS);
 
-    let g, trails, bubbles, labels, idx = 0, timer = null;
+    let g, trails, bubbles, refs, labels, idx = 0, timer = null;
 
     function buildLegend() {
-      legendEl.innerHTML = '<span class="lead">연령대 (밝을수록 젊은 층)</span>' +
-        LEGEND.map(lg => `<span class="gap-key"><i style="background:var(--ramp-${lg.c})"></i>${lg.label}</span>`).join('');
+      legendEl.innerHTML = '<span class="lead">연령대 (왼쪽 청춘 → 오른쪽 실버)</span>' +
+        LEGEND.map(lg => `<span class="gap-key"><i style="background:${lg.color}"></i>${lg.label}</span>`).join('') +
+        `<span class="gap-key"><i style="background:${YOUTH.color}"></i>${YOUTH.label} (고용보조지표)</span>`;
     }
 
     // 선택된 지표에 맞춰 축과 레이어를 다시 만든다 (축은 전 기간 기준으로 고정)
@@ -358,22 +376,22 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       svg.selectAll('*').remove();
       // 반투명 구 질감: 묶음 색마다 중심 하이라이트 → 가장자리 진한 색의 방사형 그라데이션
       const defs = svg.append('defs');
-      for (let c = 0; c < 5; c++) {
-        const grad = defs.append('radialGradient').attr('id', `gap-sph-${c}`)
+      for (const gr of ALL) {
+        const grad = defs.append('radialGradient').attr('id', `gap-sph-${gr.id}`)
           .attr('cx', '35%').attr('cy', '30%').attr('r', '75%');
         grad.append('stop').attr('offset', '0%')
           .attr('style', 'stop-color:#ffffff;stop-opacity:0.55');
         grad.append('stop').attr('offset', '30%')
-          .attr('style', `stop-color:var(--ramp-${c});stop-opacity:0.72`);
+          .attr('style', `stop-color:${gr.color};stop-opacity:0.72`);
         grad.append('stop').attr('offset', '100%')
-          .attr('style', `stop-color:var(--ramp-${c});stop-opacity:0.9`);
+          .attr('style', `stop-color:${gr.color};stop-opacity:0.9`);
       }
       const kx = selX.value, ky = selY.value;
-      const vals = k => months.flatMap(m => GROUPS.map(gr => byMonth.get(m)[gr.id][k]));
+      const vals = k => months.flatMap(m => activeGroups().map(gr => (byMonth.get(m)[gr.id] || {})[k]));
       const [x0, x1] = d3.extent(vals(kx));
       const [y0, y1] = d3.extent(vals(ky));
       // 버블 면적 ∝ 해당 묶음 인구 (sqrt 스케일 → 반지름의 제곱이 인구에 비례)
-      const s1 = d3.max(vals('인구'));
+      const s1 = d3.max(months.flatMap(m => ALL.map(gr => (byMonth.get(m)[gr.id] || {})['인구'])));
       const padX = (x1 - x0) * 0.06, padY = (y1 - y0) * 0.08;
       x.domain([x0 - padX, x1 + padX]);
       y.domain([Math.min(0, y0), y1 + padY]);
@@ -395,6 +413,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
         .attr('x', -ih / 2).attr('y', -60).attr('text-anchor', 'middle').text(label(ky));
       trails = g.append('g');
       bubbles = g.append('g');
+      refs = g.append('g');
       labels = g.append('g');
     }
 
@@ -407,7 +426,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
 
       // 최근 경로: 얇은 실선, 묶음 색을 그대로 사용
       trails.selectAll('path')
-        .data(GROUPS.map(gr => ({
+        .data(activeGroups().map(gr => ({
           id: gr.id,
           pts: months.slice(Math.max(0, i - TRAIL), i + 1)
             .map(mm => { const o = byMonth.get(mm)[gr.id]; return {x: o[kx], y: o[ky]}; })
@@ -422,13 +441,13 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
         .attr('stroke-linejoin', 'round')
         .attr('d', d => pathOf(d.pts));
 
-      const data = GROUPS.map(gr => {
+      const data = activeGroups().map(gr => {
         const o = cur[gr.id];
         return {id: gr.id, label: gr.label, X: o[kx], Y: o[ky], S: o['인구']};
       }).filter(d => Number.isFinite(d.X) && Number.isFinite(d.Y));
 
       bubbles.selectAll('circle').data(data, d => d.id).join('circle')
-        .attr('fill', d => `url(#gap-sph-${GROUPS.find(g => g.id === d.id).c})`)
+        .attr('fill', d => `url(#gap-sph-${d.id})`)
         .attr('stroke', 'var(--surface-1)')   // 표면색 링으로 겹침 분리
         .attr('stroke-width', 1.5)
         .style('cursor', 'pointer')
@@ -436,13 +455,28 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
           tip.style.display = 'block';
           tip.style.left = ev.clientX + 14 + 'px';
           tip.style.top = ev.clientY + 14 + 'px';
-          tip.innerHTML = `<b>${d.label}</b> · ${fmtMonth(m)}<br>${kx} ${fmtNum(d.X)}<br>${ky} ${fmtNum(d.Y)}<br>인구 (천명) ${fmtNum(d.S)}`;
+          const s0 = byMonth.get(months[0])[d.id]['인구'];
+          const chg = (d.S / s0 - 1) * 100;
+          tip.innerHTML = `<b>${d.label}</b> · ${fmtMonth(m)}<br>${kx} ${fmtNum(d.X)}<br>${ky} ${fmtNum(d.Y)}<br>인구 (천명) ${fmtNum(d.S)} · 2016.01 대비 ${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%`;
         })
         .on('mouseleave', () => { tip.style.display = 'none'; })
         .transition().duration(dur)
         .attr('cx', d => x(d.X))
         .attr('cy', d => y(d.Y))
         .attr('r', d => r(d.S));
+
+      // 점선 원: 2016.01 인구 크기 (현재 버블과 비교용)
+      const ref = data.map(d => ({...d, S0: byMonth.get(months[0])[d.id]['인구']}));
+      refs.selectAll('circle').data(ref, d => d.id).join('circle')
+        .attr('fill', 'none')
+        .attr('stroke', 'var(--text-secondary)')
+        .attr('stroke-width', 1.2)
+        .attr('stroke-dasharray', '4 3')
+        .attr('pointer-events', 'none')
+        .transition().duration(dur)
+        .attr('cx', d => x(d.X))
+        .attr('cy', d => y(d.Y))
+        .attr('r', d => r(d.S0));
 
       labels.selectAll('text').data(data, d => d.id).join('text')
         .attr('class', 'lbl')
@@ -473,11 +507,6 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     }));
 
     // OS 테마가 바뀌면 같은 램프를 새 표면색에 맞춰 다시 그린다
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-      readRamp(); buildLegend(); buildChart(); go(idx, 0);
-    });
-
-    readRamp();
     buildLegend();
     buildChart();
     go(0, 0);
