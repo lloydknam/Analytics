@@ -32,26 +32,8 @@
     padding:22px 28px 20px;
     margin-top:8px;
   }
-  @media (prefers-color-scheme: dark){
-    :root:where(:not([data-theme="light"])) .gap-card{
-      color-scheme:dark;
-      --surface-1:#191919;
-      --text-primary:#efefef;
-      --text-secondary:#9c9c9c;
-      --gridline:#303030;
-      --baseline:#474747;
-      --ramp-0:#b6d5f8; --ramp-1:#84b9f3; --ramp-2:#519ced; --ramp-3:#257de0; --ramp-4:#1757ac;
-    }
-  }
-  :root[data-theme="dark"] .gap-card{
-    color-scheme:dark;
-    --surface-1:#191919;
-    --text-primary:#efefef;
-    --text-secondary:#9c9c9c;
-    --gridline:#303030;
-    --baseline:#474747;
-    --ramp-0:#b6d5f8; --ramp-1:#84b9f3; --ramp-2:#519ced; --ramp-3:#257de0; --ramp-4:#1757ac;
-  }
+  /* 차트 배경은 항상 흰색 (OS 다크 모드와 무관) */
+  #gap-chart,#gap-size{background:#fff}
   .gap-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
   .gap-title{margin:0;font-size:18px;font-weight:650}
   .gap-sub{margin:2px 0 0;font-size:13px;color:var(--text-secondary)}
