@@ -32,8 +32,11 @@
     padding:22px 28px 20px;
     margin-top:8px;
   }
-  /* 차트 배경은 항상 흰색 (OS 다크 모드와 무관) */
+  /* 카드·차트·선택 상자는 항상 밝은 색 고정 (OS·브라우저 다크 모드와 무관) */
+  .gap-card{background:#fff;color:#191919}
   #gap-chart,#gap-size{background:#fff}
+  .gap-card select{background:#f3fbf9;color:#191919;color-scheme:light}
+  .gap-card select option{background:#fff;color:#191919}
   .gap-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
   .gap-title{margin:0;font-size:18px;font-weight:650}
   .gap-sub{margin:2px 0 0;font-size:13px;color:var(--text-secondary)}
