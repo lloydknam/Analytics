@@ -15,7 +15,6 @@ import urllib.request
 
 BASE = "https://kosis.kr/openapi/statisticsList.do"
 VW = "MT_ZTITLE"   # 주제별 목록
-ROOTS = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ")   # 최상위 목록 ID 후보 (A=인구 외 주제도 탐색)
 MAX_DEPTH = 8
 
 
@@ -36,12 +35,24 @@ def call(key, **params):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="kosis_catalog.csv")
+    ap.add_argument("--roots", default="ABCDEFGHIJKLMNOPQRSTUVWXYZ", help="최상위 목록 ID 목록")
+    ap.add_argument("--names-only", action="store_true", help="루트별 직계 항목 이름만 출력")
     a = ap.parse_args()
     key = os.environ.get("KOSIS_API_KEY")
     if not key:
         raise SystemExit("KOSIS_API_KEY 환경변수가 필요합니다.")
 
     rows, errors, calls = [], [], [0]
+
+    if a.names_only:
+        for root in a.roots:
+            data = call(key, parentListId=root)
+            if isinstance(data, dict):
+                print(f"ROOT {root}: ERR {str(data)[:120]}")
+                continue
+            names = [(it.get("LIST_NM") or it.get("TBL_NM") or "")[:30] for it in data]
+            print(f"ROOT {root} ({len(data)}): " + " / ".join(names[:25]))
+        return
 
     def walk(list_id, path, depth):
         if depth > MAX_DEPTH:
@@ -66,7 +77,7 @@ def main():
                 time.sleep(0.15)
                 walk(child, here, depth + 1)
 
-    for root in ROOTS:
+    for root in a.roots:
         before = len(rows)
         walk(root, [], 0)
         print(f"ROOT {root}: 표 {len(rows) - before}개")
