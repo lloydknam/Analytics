@@ -1,0 +1,28 @@
+name: KOSIS catalog discovery
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Walk KOSIS topic catalog
+        env:
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+        run: python3 -I youth-employment/scripts/kosis_catalog.py --out kosis_catalog.csv
+      - name: Upload catalog
+        uses: actions/upload-artifact@v4
+        with:
+          name: kosis-catalog
+          path: kosis_catalog.csv
