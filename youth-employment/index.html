@@ -101,7 +101,7 @@
   <div class="gap-head">
     <div>
       <h3 class="gap-title">연령대별 지표 관계의 월별 변화</h3>
-      <p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 청춘(따뜻한 색)에서 실버(회청색)로 나이에 따라 바뀝니다. 실선 궤적은 2016.01부터 현재까지 이어집니다. 고용보조지표를 고르면 청년 15–29세 버블 하나만 나타납니다.</p>
+      <p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 15–34세 파랑, 35–54세 노랑, 55세 이상 그레이 계열입니다. 실선 궤적은 2016.01부터 현재까지 이어집니다. 고용보조지표를 고르면 청년 15–29세 버블 하나만 나타납니다.</p>
     </div>
     <div id="gap-ym">-</div>
   </div>
@@ -263,17 +263,17 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
 
     // 버블 = 5세 구간 11개. 색은 청춘(따뜻한 색) → 실버(회청색) 스펙트럼.
     const GROUPS = [
-      {id: 'b1',  label: '15–19세', bands: ['15-19세'], color: '#ff5f6d'},
-      {id: 'b2',  label: '20–24세', bands: ['20-24세'], color: '#ff8a3d'},
-      {id: 'b3',  label: '25–29세', bands: ['25-29세'], color: '#ffb31a'},
-      {id: 'b4',  label: '30–34세', bands: ['30-34세'], color: '#8fd14f'},
-      {id: 'b5',  label: '35–39세', bands: ['35-39세'], color: '#2ec4b6'},
-      {id: 'b6',  label: '40–44세', bands: ['40-44세'], color: '#2a9fd6'},
-      {id: 'b7',  label: '45–49세', bands: ['45-49세'], color: '#4f74d9'},
-      {id: 'b8',  label: '50–54세', bands: ['50-54세'], color: '#7d63c9'},
-      {id: 'b9',  label: '55–59세', bands: ['55-59세'], color: '#8e93a6'},
-      {id: 'b10', label: '60–64세', bands: ['60-64세'], color: '#a9afbd'},
-      {id: 'b11', label: '65–69세', bands: ['65-69세'], color: '#c4cad6'},
+      {id: 'b1',  label: '15–19세', bands: ['15-19세'], color: '#a9d4fb'},
+      {id: 'b2',  label: '20–24세', bands: ['20-24세'], color: '#6fb3f5'},
+      {id: 'b3',  label: '25–29세', bands: ['25-29세'], color: '#3d8fe8'},
+      {id: 'b4',  label: '30–34세', bands: ['30-34세'], color: '#1f6fd0'},
+      {id: 'b5',  label: '35–39세', bands: ['35-39세'], color: '#ffe27a'},
+      {id: 'b6',  label: '40–44세', bands: ['40-44세'], color: '#ffd23f'},
+      {id: 'b7',  label: '45–49세', bands: ['45-49세'], color: '#f5b800'},
+      {id: 'b8',  label: '50–54세', bands: ['50-54세'], color: '#d99a00'},
+      {id: 'b9',  label: '55–59세', bands: ['55-59세'], color: '#b3b8c2'},
+      {id: 'b10', label: '60–64세', bands: ['60-64세'], color: '#9aa0ab'},
+      {id: 'b11', label: '65–69세', bands: ['65-69세'], color: '#7d8491'},
     ];
     // 청년 15–29세 합계: 고용보조지표는 이 합계에만 공표되므로 별도 버블
     const YOUTH = {id: 'yth', label: '청년 15–29세', color: '#ff3ea5'};
@@ -397,7 +397,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     let g, trails, bubbles, labels, idx = 0, timer = null;
 
     function buildLegend() {
-      legendEl.innerHTML = '<span class="lead">연령대 (왼쪽 청춘 → 오른쪽 실버)</span>' +
+      legendEl.innerHTML = '<span class="lead">연령대 (15–34세 파랑 · 35–54세 노랑 · 55세 이상 그레이)</span>' +
         LEGEND.map(lg => `<span class="gap-key"><i style="background:${lg.color}"></i>${lg.label}</span>`).join('') +
         `<span class="gap-key"><i style="background:${YOUTH.color}"></i>${YOUTH.label} (고용보조지표)</span>`;
     }
