@@ -80,13 +80,13 @@
   #gap-kpi-chg{font-size:17px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;padding-bottom:6px}
   .gap-card .gap-row{align-items:center;gap:18px;margin:12px 0 4px}
   .gap-card select{font-size:17px;font-weight:600;padding:10px 38px 10px 18px;border:2px solid var(--teal);border-radius:999px;background:#f3fbf9;color:var(--text-primary)}
-  .gap-card .gap-row label{font-size:17px;color:var(--mut);font-weight:600}
+  .gap-card .gap-row label{font-size:17px;color:var(--mut);font-weight:600;white-space:nowrap}
   .gap-card button#gap-play{width:64px;height:64px;min-width:0;padding:0;border:0;border-radius:50%;background:var(--teal);color:#fff;font-size:26px;flex:none}
   .gap-card button#gap-play:hover{background:var(--deep)}
   .gap-speed{display:inline-flex;gap:6px}
   .gap-speed button{min-width:0;padding:4px 14px;border:2px solid var(--teal);border-radius:999px;background:#fff;color:var(--deep);font-size:15px;font-weight:700}
   .gap-speed button[aria-pressed=true]{background:var(--teal);color:#fff}
-  .gap-card input[type=range]{flex:1;height:12px;accent-color:var(--teal)}
+  .gap-card input[type=range]{flex:1;height:44px;min-height:44px;accent-color:var(--deep);margin:0}
   .gap-legend{font-size:16px;color:var(--text-primary);margin:12px 0 2px;gap:6px 18px}
   .gap-legend .lead{color:var(--mut)}
   .gap-key i{width:16px;height:16px}
@@ -95,6 +95,33 @@
   #gap-chart .axis-title{font-size:16px}
   #gap-chart .lbl{font-size:13px;font-weight:700;stroke-width:3px}
   .gap-foot{font-size:15px;color:var(--mut);margin:12px 0 0;line-height:1.5}
+  /* 접근성·터치: 접근 가능한 최소 크기, 진한 틸 대비 (WCAG 1.4.3 / 1.4.11 / 2.5.5) */
+  .gap-card select{border-color:#0f7a68;min-height:44px;max-width:100%;min-width:0}
+  .gap-speed button{border-color:#0f7a68;min-height:44px;min-width:56px}
+  .gap-speed button[aria-pressed=true]{background:#0f7a68;color:#fff}
+  .gap-key{min-height:44px;padding:8px 6px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .gap-more{margin-top:10px}
+  .gap-more summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:44px;display:flex;align-items:center}
+  .gap-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px;font-variant-numeric:tabular-nums}
+  .gap-table caption{text-align:left;color:var(--mut);padding:4px 0}
+  .gap-table th,.gap-table td{border-bottom:1px solid var(--line,#d9ece7);padding:6px 8px;text-align:right}
+  .gap-table th:first-child{text-align:left}
+  .gap-frame svg{max-width:100%}
+  /* 작은 화면: 선택 상자 세로 배치, 헤더 세로, 차트 글씨 비율 유지 */
+  @media (max-width:600px){
+    .gap-card{padding:18px 16px}
+    .gap-card .gap-head{flex-direction:column-reverse;align-items:flex-start}
+    .gap-card .gap-title{text-align:left;font-size:26px}
+    .gap-card .gap-sub{text-align:left;margin-left:0}
+    #gap-ym{font-size:48px}
+    .gap-card .gap-row{flex-direction:column;align-items:stretch;gap:10px}
+    .gap-card .gap-row label{width:100%;min-width:0}
+    .gap-card select{width:100%}
+    .gap-card button#gap-play{width:56px;height:56px}
+    .gap-card .gap-row:last-of-type input[type=range]{flex:1 1 100%;min-width:0;width:100%}
+    #gap-kpi{font-size:34px}
+  }
   #gap-tip{border:2px solid var(--teal);border-radius:14px;font-size:15px}
 </style>
 </head>
@@ -103,7 +130,7 @@
   <div class="gap-head">
     <div>
       <h3 class="gap-title">연령대별 지표 관계의 월별 변화</h3>
-      <p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 15–34세 파랑, 35–54세 노랑, 55세 이상 그레이 계열입니다. 실선 궤적은 2016.01부터 현재까지 이어집니다. 고용보조지표를 고르면 청년 15–29세 버블 하나만 나타납니다.</p>
+      <details class="gap-more"><summary>설명 보기</summary><p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 15–34세 파랑, 35–54세 노랑, 55세 이상 그레이 계열입니다. 실선 궤적은 2016.01부터 현재까지 이어집니다. 고용보조지표를 고르면 청년 15–29세 버블 하나만 나타납니다.</p></details>
     </div>
     <div id="gap-ym">-</div>
   </div>
@@ -114,7 +141,7 @@
   </div>
   <div class="gap-legend" id="gap-legend" aria-label="연령 묶음 범례"></div>
   <div class="gap-frame">
-    <svg id="gap-chart" viewBox="0 0 900 600" role="img" aria-label="연령 묶음별 지표 버블차트"></svg>
+    <svg id="gap-chart" viewBox="0 0 900 600" role="img" aria-label="연령 묶음별 지표 버블차트" aria-describedby="gap-tbl-wrap"></svg>
   </div>
   <div class="gap-kpi">
     <span class="gap-kpi-label">15~69세 인구 합계</span>
@@ -130,12 +157,21 @@
     </div>
     <input id="gap-slider" type="range" min="0" max="0" value="0" aria-label="월 선택">
   </div>
-  <p id="gap-status"></p>
+  <p id="gap-status" role="status">데이터를 불러오는 중입니다…</p>
+  <p id="gap-announce" class="sr-only" aria-live="polite"></p>
   <div id="gap-tip"></div>
-  <p class="gap-foot">
+  <details class="gap-more" id="gap-tbl-wrap">
+    <summary>표로 보기 (현재 월)</summary>
+    <table id="gap-table" class="gap-table">
+      <caption>연령대별 값 (현재 월, 정지 시 갱신)</caption>
+      <thead><tr><th scope="col">연령대</th><th scope="col">인구 (만명)</th><th scope="col">고용률 (%)</th><th scope="col">실업률 (%)</th><th scope="col">경제활동참가율 (%)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </details>
+  <details class="gap-more"><summary>원자료·계산식 보기</summary><p class="gap-foot">
     원자료: 국가데이터처 경제활동인구조사 월별 (raw/kosis_monthly_all.csv, raw/kosis_youth_monthly.csv). 고용률·실업률·경제활동참가율은 다시 계산한 값입니다. '계절조정' 지표는 65~69세가 공표되지 않아 그 구간 버블이 빠집니다. 고용보조지표1 = (실업자+시간관련 추가취업가능자)/경제활동인구, 고용보조지표2 = (실업자+잠재경제활동인구)/확장경제활동인구, 고용보조지표3 = (실업자+시간관련 추가취업가능자+잠재경제활동인구)/확장경제활동인구이며 청년 15–29세 합계입니다.
     월별 값에는 계절 변동이 있고, 연령별 실업률은 표본 오차가 큽니다.
-  </p>
+  </p></details>
 </section>
 <hr style="margin:32px 0 16px;border:0;border-top:1px solid #e5e5e5">
 <h2>청년 고용 히스토리컬 통계</h2>
@@ -380,8 +416,9 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     const tip = document.getElementById('gap-tip');
     slider.max = months.length - 1;
 
-    const W = 900, H = 600, Mg = {t: 84, r: 30, b: 60, l: 80};   // 위쪽 여백을 넓혀 상단 버블과 라벨이 잘리지 않게
-    const iw = W - Mg.l - Mg.r, ih = H - Mg.t - Mg.b;
+    // 차트 크기는 실제 폭에 맞춘다 (작은 화면에서도 글씨가 1:1 비율로 보이게). 위쪽 여백은 상단 버블·라벨용.
+    let W = 900, H = 600, iw = 0, ih = 0;
+    const Mg = {t: 84, r: 30, b: 60, l: 80};
     const x = d3.scaleLinear().range([0, iw]);
     const y = d3.scaleLinear().range([ih, 0]);
     // 면적 ∝ 인구 (정비례): 반지름 = √(인구 × k), 즉 r² = k·인구. 최대 인구 버블 반지름 46px.
@@ -426,6 +463,15 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
 
     // 선택된 지표에 맞춰 축과 레이어를 다시 만든다 (축은 전 기간 기준으로 고정)
     function buildChart() {
+      const measured = Math.floor(svg.node().getBoundingClientRect().width) || 900;
+      W = Math.max(300, Math.min(900, measured));
+      const small = W < 600;
+      Object.assign(Mg, small ? {t: 60, r: 16, b: 52, l: 56} : {t: 84, r: 30, b: 60, l: 80});
+      H = small ? Math.max(420, Math.round(W * 1.15)) : 600;
+      iw = W - Mg.l - Mg.r; ih = H - Mg.t - Mg.b;
+      svg.attr('viewBox', `0 0 ${W} ${H}`);
+      x.range([0, iw]); y.range([ih, 0]);
+      r.range([0, small ? 34 : 46]);
       svg.selectAll('*').remove();
       // 반투명 구 질감: 묶음 색마다 중심 하이라이트 → 가장자리 진한 색의 방사형 그라데이션
       const defs = svg.append('defs');
@@ -544,13 +590,23 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
         .attr('class', 'lbl')
         .attr('text-anchor', 'middle')
         .text(d => d.label)
+        .style('fill', d => (d.id === 'b4' ? '#ffffff' : null))     // 30–34세 파랑은 흰 글씨 (대비 4.95:1)
+        .style('stroke', d => (d.id === 'b4' ? '#0b3f86' : null))
         .attr('x', d => x(d.X))
         .attr('y', d => y(d.Y) + 4.5);   // 라벨은 구 안 중앙에 배치
     }
 
+    // 동작 줄이기 설정이면 보간 없이 한 달씩 넘김 (WCAG 2.3.3)
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lastStep = 0;
     function tick(ts) {
       if (!playing) return;
-      if (lastTs) pos += (ts - lastTs) / (BASE_MS / speed);
+      if (reduceMotion) {
+        if (!lastStep) lastStep = ts;
+        if (ts - lastStep >= BASE_MS / speed) { lastStep = ts; pos = Math.min(Math.round(pos) + 1, months.length - 1); }
+      } else if (lastTs) {
+        pos += (ts - lastTs) / (BASE_MS / speed);
+      }
       lastTs = ts;
       if (pos >= months.length - 1) { pos = months.length - 1; renderAt(pos); stop(); return; }
       renderAt(pos);
@@ -558,15 +614,30 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     }
     function play() {
       if (pos >= months.length - 1) pos = 0;
-      playing = true; lastTs = 0;
+      playing = true; lastTs = 0; lastStep = 0;
       playBtn.textContent = '❚❚';  playBtn.setAttribute('aria-label', '일시정지');
       raf = requestAnimationFrame(tick);
+    }
+    // 정지·이동 시에만 표와 음성 안내를 갱신 (재생 중 매 프레임 갱신하면 스크린 리더가 과도하게 읽음)
+    const announcer = document.getElementById('gap-announce');
+    const tblBody = document.querySelector('#gap-table tbody');
+    function updateTable(p) {
+      const f = v => (Number.isFinite(v) ? v.toLocaleString('ko-KR', {maximumFractionDigits: 1}) : '–');
+      tblBody.innerHTML = ALL.map(gr => `<tr><th scope="row">${gr.label}</th><td>${f(valueAt(gr.id, '인구', p))}</td><td>${f(valueAt(gr.id, '고용률', p))}</td><td>${f(valueAt(gr.id, '실업률', p))}</td><td>${f(valueAt(gr.id, '경제활동참가율', p))}</td></tr>`).join('');
+      announcer.textContent = `${fmtMonth(months[Math.round(p)])} 표시`;
     }
     function stop() {
       playing = false; cancelAnimationFrame(raf); lastTs = 0;
       playBtn.textContent = '▶';  playBtn.setAttribute('aria-label', '재생');
+      updateTable(pos);
     }
     function jump(p) { stop(); pos = p; renderAt(p); }
+    // 창 크기가 바뀌면 차트를 새 폭에 맞춰 다시 그림
+    let resizeT = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeT);
+      resizeT = setTimeout(() => { const keep = pos; stop(); buildChart(); jump(keep); }, 150);
+    });
 
     playBtn.addEventListener('click', () => (playing ? stop() : play()));
     slider.addEventListener('input', e => jump(+e.target.value));
