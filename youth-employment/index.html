@@ -131,7 +131,7 @@
   <p id="gap-status"></p>
   <div id="gap-tip"></div>
   <p class="gap-foot">
-    원자료: 국가데이터처 경제활동인구조사 월별 (raw/kosis_monthly_all.csv, raw/kosis_youth_monthly.csv). 고용률·실업률·경제활동참가율은 다시 계산한 값입니다. '계절조정' 지표는 65~69세가 공표되지 않아 그 구간 버블이 빠지고, 35–54세 합산 버블에는 없습니다. 고용보조지표1 = (실업자+시간관련 추가취업가능자)/경제활동인구, 고용보조지표2 = (실업자+잠재경제활동인구)/확장경제활동인구, 고용보조지표3 = (실업자+시간관련 추가취업가능자+잠재경제활동인구)/확장경제활동인구이며 청년 15–29세 합계입니다.
+    원자료: 국가데이터처 경제활동인구조사 월별 (raw/kosis_monthly_all.csv, raw/kosis_youth_monthly.csv). 고용률·실업률·경제활동참가율은 다시 계산한 값입니다. '계절조정' 지표는 65~69세가 공표되지 않아 그 구간 버블이 빠집니다. 고용보조지표1 = (실업자+시간관련 추가취업가능자)/경제활동인구, 고용보조지표2 = (실업자+잠재경제활동인구)/확장경제활동인구, 고용보조지표3 = (실업자+시간관련 추가취업가능자+잠재경제활동인구)/확장경제활동인구이며 청년 15–29세 합계입니다.
     월별 값에는 계절 변동이 있고, 연령별 실업률은 표본 오차가 큽니다.
   </p>
 </section>
@@ -267,7 +267,10 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       {id: 'b2',  label: '20–24세', bands: ['20-24세'], color: '#ff8a3d'},
       {id: 'b3',  label: '25–29세', bands: ['25-29세'], color: '#ffb31a'},
       {id: 'b4',  label: '30–34세', bands: ['30-34세'], color: '#8fd14f'},
-      {id: 'b5',  label: '35–54세', bands: ['35-39세', '40-44세', '45-49세', '50-54세'], color: '#2a9fd6'},
+      {id: 'b5',  label: '35–39세', bands: ['35-39세'], color: '#2ec4b6'},
+      {id: 'b6',  label: '40–44세', bands: ['40-44세'], color: '#2a9fd6'},
+      {id: 'b7',  label: '45–49세', bands: ['45-49세'], color: '#4f74d9'},
+      {id: 'b8',  label: '50–54세', bands: ['50-54세'], color: '#7d63c9'},
       {id: 'b9',  label: '55–59세', bands: ['55-59세'], color: '#8e93a6'},
       {id: 'b10', label: '60–64세', bands: ['60-64세'], color: '#a9afbd'},
       {id: 'b11', label: '65–69세', bands: ['65-69세'], color: '#c4cad6'},
@@ -305,8 +308,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     const byMonth = new Map();
     for (const [key, total] of sum) {
       const [m, gid, item] = key.split('|');
-      // 여러 5세 구간을 합치는 묶음은 구간 수만큼 모두 있어야 집계
-      if (cnt.get(key) !== GROUPS.find(g => g.id === gid).bands.length) continue;
+      if (cnt.get(key) !== 1) continue;
       if (!byMonth.has(m)) byMonth.set(m, {});
       const o = byMonth.get(m);
       o[gid] ??= {};
@@ -330,9 +332,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     for (const r of SEAS_ROWS) {
       const gid = bandGroup[clean(r.c1)];
       const v = +r.value;
-      // 합친 묶음(35–54세)은 계절조정 비율을 합칠 수 없어 계절조정 지표에서 제외
-      if (!gid || GROUPS.find(g => g.id === gid).bands.length > 1) continue;
-      if (!Number.isFinite(v) || !byMonth.has(r.prd_de)) continue;
+      if (!gid || !Number.isFinite(v) || !byMonth.has(r.prd_de)) continue;
       const cell = byMonth.get(r.prd_de);
       if (!cell[gid]) continue;
       cell[gid][SEAS_PREFIX + r.item] = v;
