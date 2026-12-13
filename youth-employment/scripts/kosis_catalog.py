@@ -89,7 +89,15 @@ def main():
         w = csv.DictWriter(f, fieldnames=["path", "org_id", "tbl_id", "tbl_name", "prd_se", "start", "end"])
         w.writeheader()
         w.writerows(rows)
-    print(f"저장: {a.out}")  # 같은 표가 여러 번 잡히면 제거
+    print(f"저장: {a.out}")
+    # 고용·노동 관련 표만 로그에 출력 (artifact 다운로드가 막힌 환경 대비)
+    import re
+    pat = re.compile(r"경제활동|고용|청년|노동|취업|실업|임금|근로|비경제|일자리")
+    uniq = {(r["tbl_id"], r["path"]): r for r in rows}
+    hits = [r for r in uniq.values() if pat.search((r["tbl_name"] or "") + " " + (r["path"] or ""))]
+    print(f"HITS {len(hits)} / 표 {len(uniq)}")
+    for r in hits:
+        print("TBL|" + "|".join(str(r[k] or "") for k in ["tbl_id", "tbl_name", "path"]))
 
 
 if __name__ == "__main__":
