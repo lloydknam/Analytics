@@ -20,22 +20,22 @@ OUT = ROOT / "raw" / "kosis_youth_extended.csv"
 
 DEFAULT_YEARS = (1999, 2026)
 
-# 표 ID: (설명, 수집 연도 범위, 분류 축 수)
+# 표 ID: (설명, 수집 연도 범위). 분류 축 수는 2개로 먼저 시도하고, 코드 21이면 1개로 재시도한다.
 TABLES = {
     # 기존 표의 역사 구간 (기존 파일은 2016년부터)
-    "DT_1DA7002S":  ("연령별 경제활동인구 총괄", DEFAULT_YEARS, 2),
-    "DT_1DA7300AS": ("고용보조지표(청년층, 15~29세)", DEFAULT_YEARS, 1),
-    "DT_1DA9002S":  ("연령별 계절조정", DEFAULT_YEARS, 2),
-    "DT_1DA9008S":  ("고용보조지표 계절조정(청년)", DEFAULT_YEARS, 1),
+    "DT_1DA7002S":  ("연령별 경제활동인구 총괄", DEFAULT_YEARS),
+    "DT_1DA7300AS": ("고용보조지표(청년층, 15~29세)", DEFAULT_YEARS),
+    "DT_1DA9002S":  ("연령별 계절조정", DEFAULT_YEARS),
+    "DT_1DA9008S":  ("고용보조지표 계절조정(청년)", DEFAULT_YEARS),
     # 보정 전 청년 시계열 (1999.6~2017.12)
-    "DT_1DA7300A":  ("고용보조지표(청년층 15~29세, 시계열 보정 前)", (1999, 2017), 1),
+    "DT_1DA7300A":  ("고용보조지표(청년층 15~29세, 시계열 보정 前)", (1999, 2017)),
     # 시도 × 연령 교차표
-    "DT_1DA7015S":  ("행정구역(시도)/연령별 경제활동인구", DEFAULT_YEARS, 2),
-    "DT_1DA7031S":  ("행정구역(시도)/연령별 취업자", DEFAULT_YEARS, 2),
-    "DT_1DA7095S":  ("행정구역(시도)/연령별 실업자", DEFAULT_YEARS, 2),
-    "DT_1DA7107S":  ("행정구역(시도)/연령별 실업률", DEFAULT_YEARS, 2),
+    "DT_1DA7015S":  ("행정구역(시도)/연령별 경제활동인구", DEFAULT_YEARS),
+    "DT_1DA7031S":  ("행정구역(시도)/연령별 취업자", DEFAULT_YEARS),
+    "DT_1DA7095S":  ("행정구역(시도)/연령별 실업자", DEFAULT_YEARS),
+    "DT_1DA7107S":  ("행정구역(시도)/연령별 실업률", DEFAULT_YEARS),
     # 연령 × 활동상태 (쉬었음) 계절조정
-    "DT_1DA9011S":  ("연령/활동상태별(쉬었음) 비경제활동인구 계절조정", DEFAULT_YEARS, 2),
+    "DT_1DA9011S":  ("연령/활동상태별(쉬었음) 비경제활동인구 계절조정", DEFAULT_YEARS),
 }
 
 
@@ -62,6 +62,14 @@ def call(key, tbl, start, end, two_dim):
     return {"err": "network", "errMsg": str(last)}
 
 
+def call_auto(key, tbl, start, end):
+    """분류 축 2개로 먼저 호출하고, 잘못된 요청 변수(21)이면 축 1개로 다시 호출한다."""
+    data = call(key, tbl, start, end, True)
+    if isinstance(data, dict) and str(data.get("err")) == "21":
+        data = call(key, tbl, start, end, False)
+    return data
+
+
 def main():
     key = os.environ.get("KOSIS_API_KEY")
     if not key:
@@ -71,10 +79,10 @@ def main():
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["table_id", "prd_de", "c1", "c2", "item", "value", "unit"])
-        for tbl, (label, (y0, y1), dims) in TABLES.items():
+        for tbl, (label, (y0, y1)) in TABLES.items():
             n = 0
             for year in range(y0, y1 + 1):
-                data = call(key, tbl, f"{year}01", f"{year}12", dims == 2)
+                data = call_auto(key, tbl, f"{year}01", f"{year}12")
                 if isinstance(data, dict):
                     errors.append((tbl, year, str(data)[:160]))
                     continue
