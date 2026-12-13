@@ -63,6 +63,9 @@
     border:1px solid rgba(11,11,11,.15);border-radius:999px;padding:5px 16px;cursor:pointer;min-width:92px}
   .gap-card button:hover{background:rgba(127,127,127,.10)}
   .gap-card input[type=range]{flex:1;min-width:200px;accent-color:var(--ramp-3)}
+  .gap-speed{display:flex;gap:6px}
+  .gap-speed button{min-width:56px;padding:5px 10px}
+  .gap-speed button[aria-pressed=true]{background:var(--ramp-3);border-color:var(--ramp-3);color:#fff}
   .gap-legend{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--text-primary);margin:6px 0 2px}
   .gap-legend .lead{color:var(--text-secondary)}
   .gap-key{display:inline-flex;align-items:center;gap:6px}
@@ -84,7 +87,7 @@
   <div class="gap-head">
     <div>
       <h3 class="gap-title">연령대별 지표 관계의 월별 변화</h3>
-      <p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 청춘(따뜻한 색)에서 실버(회청색)로 나이에 따라 바뀝니다. 점선 원은 2016년 1월 인구 크기이고, 실선 경로는 최근 12개월입니다. 고용보조지표를 고르면 청년 15–29세 버블 하나만 나타납니다.</p>
+      <p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 청춘(따뜻한 색)에서 실버(회청색)로 나이에 따라 바뀝니다. 점선 원은 2016년 1월 인구 크기이고, 실선 궤적은 2016.01부터 현재까지 이어집니다. 고용보조지표를 고르면 청년 15–29세 버블 하나만 나타납니다.</p>
     </div>
     <div id="gap-ym">-</div>
   </div>
@@ -95,6 +98,11 @@
   </div>
   <div class="gap-row">
     <button id="gap-play" type="button">▶ 재생</button>
+    <div id="gap-speed" class="gap-speed" role="group" aria-label="재생 속도">
+      <button type="button" data-speed="1" aria-pressed="true">x1</button>
+      <button type="button" data-speed="2" aria-pressed="false">x2</button>
+      <button type="button" data-speed="3" aria-pressed="false">x3</button>
+    </div>
     <input id="gap-slider" type="range" min="0" max="0" value="0" aria-label="월 선택">
   </div>
 
@@ -342,6 +350,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
 
     const slider = document.getElementById('gap-slider');
     const playBtn = document.getElementById('gap-play');
+    const speedBtns = [...document.querySelectorAll('#gap-speed button')];
     const ymEl = document.getElementById('gap-ym');
     const legendEl = document.getElementById('gap-legend');
     const tip = document.getElementById('gap-tip');
@@ -353,7 +362,6 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     const y = d3.scaleLinear().range([ih, 0]);
     const r = d3.scaleSqrt().range([0, 40]);   // r = 40·√(인구/최대) → 면적 ∝ 인구 (오프셋 없음)
     const svg = d3.select('#gap-chart');
-    const TRAIL = 12;
     const fmtMonth = m => `${m.slice(0, 4)}.${m.slice(4)}`;
     const fmtNum = v => v.toLocaleString('ko-KR', {maximumFractionDigits: 1});
     const fmtTick = d3.format(',');
@@ -417,21 +425,40 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       labels = g.append('g');
     }
 
-    function show(i, dur) {
-      const kx = selX.value, ky = selY.value;
-      const m = months[i];
-      const cur = byMonth.get(m);
-      ymEl.textContent = fmtMonth(m);
-      slider.value = i;
+    // 재생: requestAnimationFrame으로 매 프레임 두 달 사이를 보간해 끊김 없이 움직인다.
+    // pos = 연속 월 위치 (정수면 그 달 값). 속도는 x1 = 한 달당 500ms.
+    const BASE_MS = 500;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const ok = v => Number.isFinite(v);
+    let pos = 0, speed = 1, playing = false, raf = 0, lastTs = 0, curMonth = months[0];
 
-      // 최근 경로: 얇은 실선, 묶음 색을 그대로 사용
+    function valueAt(gid, key, p) {
+      const i0 = Math.floor(p), i1 = Math.min(i0 + 1, months.length - 1), f = p - i0;
+      const a = (byMonth.get(months[i0])[gid] || {})[key];
+      const b = (byMonth.get(months[i1])[gid] || {})[key];
+      return ok(a) && ok(b) ? lerp(a, b, f) : NaN;
+    }
+
+    // 연속 위치 p에서 화면 전체를 그린다 (전환 없이 매 프레임 갱신)
+    function renderAt(p) {
+      const kx = selX.value, ky = selY.value;
+      const i0 = Math.floor(p);
+      curMonth = months[Math.min(Math.round(p), months.length - 1)];
+      ymEl.textContent = fmtMonth(curMonth);
+      slider.value = Math.round(p);
+
+      const groups = activeGroups();
+      // 궤적: 시작(2016.01)부터 현재까지 남김 (정수 달 점들 + 현재 보간 위치)
       trails.selectAll('path')
-        .data(activeGroups().map(gr => ({
-          id: gr.id,
-          pts: months.slice(Math.max(0, i - TRAIL), i + 1)
-            .map(mm => { const o = byMonth.get(mm)[gr.id]; return {x: o[kx], y: o[ky]}; })
-            .filter(p => Number.isFinite(p.x) && Number.isFinite(p.y)),
-        })), d => d.id)
+        .data(groups.map(gr => {
+          const pts = [];
+          for (let j = 0; j <= i0; j++) {   // 처음부터 현재 위치까지 전체 경로
+            const o = byMonth.get(months[j])[gr.id] || {};
+            pts.push({x: o[kx], y: o[ky]});
+          }
+          if (p > i0 && i0 + 1 < months.length) pts.push({x: valueAt(gr.id, kx, p), y: valueAt(gr.id, ky, p)});
+          return {id: gr.id, pts: pts.filter(q => ok(q.x) && ok(q.y))};
+        }), d => d.id)
         .join('path')
         .attr('fill', 'none')
         .attr('stroke', d => colorOf(d.id))
@@ -441,75 +468,80 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
         .attr('stroke-linejoin', 'round')
         .attr('d', d => pathOf(d.pts));
 
-      const data = activeGroups().map(gr => {
-        const o = cur[gr.id];
-        return {id: gr.id, label: gr.label, X: o[kx], Y: o[ky], S: o['인구']};
-      }).filter(d => Number.isFinite(d.X) && Number.isFinite(d.Y));
+      const data = groups.map(gr => ({
+        id: gr.id, label: gr.label,
+        X: valueAt(gr.id, kx, p), Y: valueAt(gr.id, ky, p), S: valueAt(gr.id, '인구', p),
+      })).filter(d => ok(d.X) && ok(d.Y) && ok(d.S));
 
       bubbles.selectAll('circle').data(data, d => d.id).join('circle')
         .attr('fill', d => `url(#gap-sph-${d.id})`)
-        .attr('stroke', 'var(--surface-1)')   // 표면색 링으로 겹침 분리
+        .attr('stroke', 'var(--surface-1)')
         .attr('stroke-width', 1.5)
         .style('cursor', 'pointer')
+        .attr('cx', d => x(d.X)).attr('cy', d => y(d.Y)).attr('r', d => r(d.S))
         .on('mousemove', (ev, d) => {
+          const s0 = byMonth.get(months[0])[d.id]['인구'];
+          const chg = (d.S / s0 - 1) * 100;
           tip.style.display = 'block';
           tip.style.left = ev.clientX + 14 + 'px';
           tip.style.top = ev.clientY + 14 + 'px';
-          const s0 = byMonth.get(months[0])[d.id]['인구'];
-          const chg = (d.S / s0 - 1) * 100;
-          tip.innerHTML = `<b>${d.label}</b> · ${fmtMonth(m)}<br>${kx} ${fmtNum(d.X)}<br>${ky} ${fmtNum(d.Y)}<br>인구 (천명) ${fmtNum(d.S)} · 2016.01 대비 ${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%`;
+          tip.innerHTML = `<b>${d.label}</b> · ${fmtMonth(curMonth)}<br>${kx} ${fmtNum(d.X)}<br>${ky} ${fmtNum(d.Y)}<br>인구 (천명) ${fmtNum(d.S)} · 2016.01 대비 ${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%`;
         })
-        .on('mouseleave', () => { tip.style.display = 'none'; })
-        .transition().duration(dur)
-        .attr('cx', d => x(d.X))
-        .attr('cy', d => y(d.Y))
-        .attr('r', d => r(d.S));
+        .on('mouseleave', () => { tip.style.display = 'none'; });
 
       // 점선 원: 2016.01 인구 크기 (현재 버블과 비교용)
-      const ref = data.map(d => ({...d, S0: byMonth.get(months[0])[d.id]['인구']}));
-      refs.selectAll('circle').data(ref, d => d.id).join('circle')
+      refs.selectAll('circle').data(data.map(d => ({...d, S0: byMonth.get(months[0])[d.id]['인구']})), d => d.id).join('circle')
         .attr('fill', 'none')
         .attr('stroke', 'var(--text-secondary)')
         .attr('stroke-width', 1.2)
         .attr('stroke-dasharray', '4 3')
         .attr('pointer-events', 'none')
-        .transition().duration(dur)
-        .attr('cx', d => x(d.X))
-        .attr('cy', d => y(d.Y))
-        .attr('r', d => r(d.S0));
+        .attr('cx', d => x(d.X)).attr('cy', d => y(d.Y)).attr('r', d => r(d.S0));
 
       labels.selectAll('text').data(data, d => d.id).join('text')
         .attr('class', 'lbl')
         .attr('text-anchor', 'middle')
         .text(d => d.label)
-        .transition().duration(dur)
         .attr('x', d => x(d.X))
         .attr('y', d => y(d.Y) - r(d.S) - 6);
     }
 
-    const stop = () => { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶ 재생'; };
-    const go = (i, dur) => { idx = i; show(i, dur); };
-
-    playBtn.addEventListener('click', () => {
-      if (timer) return stop();
-      if (idx >= months.length - 1) go(0, 0);
+    function tick(ts) {
+      if (!playing) return;
+      if (lastTs) pos += (ts - lastTs) / (BASE_MS / speed);
+      lastTs = ts;
+      if (pos >= months.length - 1) { pos = months.length - 1; renderAt(pos); stop(); return; }
+      renderAt(pos);
+      raf = requestAnimationFrame(tick);
+    }
+    function play() {
+      if (pos >= months.length - 1) pos = 0;
+      playing = true; lastTs = 0;
       playBtn.textContent = '⏸ 일시정지';
-      timer = setInterval(() => {
-        if (idx >= months.length - 1) return stop();
-        go(idx + 1, 350);
-      }, 400);
-    });
-    slider.addEventListener('input', e => { stop(); go(+e.target.value, 0); });
+      raf = requestAnimationFrame(tick);
+    }
+    function stop() {
+      playing = false; cancelAnimationFrame(raf); lastTs = 0;
+      playBtn.textContent = '▶ 재생';
+    }
+    function jump(p) { stop(); pos = p; renderAt(p); }
+
+    playBtn.addEventListener('click', () => (playing ? stop() : play()));
+    slider.addEventListener('input', e => jump(+e.target.value));
+    speedBtns.forEach(btn => btn.addEventListener('click', () => {
+      speed = +btn.dataset.speed;
+      speedBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    }));
     [selX, selY].forEach(s => s.addEventListener('change', () => {
+      const keep = pos;
       stop();
       buildChart();
-      go(idx, 0);
+      jump(keep);
     }));
 
-    // OS 테마가 바뀌면 같은 램프를 새 표면색에 맞춰 다시 그린다
     buildLegend();
     buildChart();
-    go(0, 0);
+    jump(0);
     gapStatus.textContent = '';
   } catch (e) {
     gapStatus.textContent = '갭마인더 로드 실패: ' + e.message;
