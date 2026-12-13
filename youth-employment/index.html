@@ -91,7 +91,7 @@
   #gap-chart{margin-top:2px}
   #gap-chart .axis text{font-size:16px}
   #gap-chart .axis-title{font-size:16px}
-  #gap-chart .lbl{font-size:17px;font-weight:700;stroke-width:4px}
+  #gap-chart .lbl{font-size:13px;font-weight:700;stroke-width:3px}
   .gap-foot{font-size:15px;color:var(--mut);margin:12px 0 0;line-height:1.5}
   #gap-tip{border:2px solid var(--teal);border-radius:14px;font-size:15px}
 </style>
@@ -112,7 +112,7 @@
   </div>
   <div class="gap-legend" id="gap-legend" aria-label="연령 묶음 범례"></div>
   <div class="gap-frame">
-    <svg id="gap-chart" viewBox="0 0 900 540" role="img" aria-label="연령 묶음별 지표 버블차트"></svg>
+    <svg id="gap-chart" viewBox="0 0 900 600" role="img" aria-label="연령 묶음별 지표 버블차트"></svg>
   </div>
   <div class="gap-kpi">
     <span class="gap-kpi-label">15~69세 인구 합계</span>
@@ -378,7 +378,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     const tip = document.getElementById('gap-tip');
     slider.max = months.length - 1;
 
-    const W = 900, H = 540, Mg = {t: 20, r: 30, b: 60, l: 80};
+    const W = 900, H = 600, Mg = {t: 84, r: 30, b: 60, l: 80};   // 위쪽 여백을 넓혀 상단 버블과 라벨이 잘리지 않게
     const iw = W - Mg.l - Mg.r, ih = H - Mg.t - Mg.b;
     const x = d3.scaleLinear().range([0, iw]);
     const y = d3.scaleLinear().range([ih, 0]);
@@ -423,7 +423,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       const [y0, y1] = d3.extent(vals(ky));
       // 버블 면적 ∝ 해당 묶음 인구 (sqrt 스케일 → 반지름의 제곱이 인구에 비례)
       const s1 = d3.max(months.flatMap(m => ALL.map(gr => (byMonth.get(m)[gr.id] || {})['인구'])));
-      const padX = (x1 - x0) * 0.06, padY = (y1 - y0) * 0.08;
+      const padX = (x1 - x0) * 0.06, padY = (y1 - y0) * 0.14;
       x.domain([x0 - padX, x1 + padX]);
       y.domain([Math.min(0, y0), y1 + padY]);
       r.domain([0, s1]);
@@ -523,7 +523,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
         .attr('text-anchor', 'middle')
         .text(d => d.label)
         .attr('x', d => x(d.X))
-        .attr('y', d => y(d.Y) - r(d.S) - 6);
+        .attr('y', d => y(d.Y) + 4.5);   // 라벨은 구 안 중앙에 배치
     }
 
     function tick(ts) {
