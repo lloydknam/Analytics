@@ -87,7 +87,7 @@
   <div class="gap-head">
     <div>
       <h3 class="gap-title">연령대별 지표 관계의 월별 변화</h3>
-      <p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 청춘(따뜻한 색)에서 실버(회청색)로 나이에 따라 바뀝니다. 점선 원은 2016년 1월 인구 크기이고, 실선 궤적은 2016.01부터 현재까지 이어집니다. 아래 기준 원은 같은 크기 척도이며, 면적이 인구에 정비례합니다. 고용보조지표를 고르면 청년 15–29세 버블 하나만 나타납니다.</p>
+      <p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 청춘(따뜻한 색)에서 실버(회청색)로 나이에 따라 바뀝니다. 실선 궤적은 2016.01부터 현재까지 이어집니다. 아래 기준 원은 같은 크기 척도이며, 면적이 인구에 정비례합니다. 고용보조지표를 고르면 청년 15–29세 버블 하나만 나타납니다.</p>
     </div>
     <div id="gap-ym">-</div>
   </div>
@@ -373,7 +373,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     const usesInd = () => IND.includes(selX.value) || IND.includes(selY.value);
     const activeGroups = () => (usesInd() ? [YOUTH] : GROUPS);
 
-    let g, trails, bubbles, refs, labels, idx = 0, timer = null;
+    let g, trails, bubbles, labels, idx = 0, timer = null;
 
     function buildLegend() {
       legendEl.innerHTML = '<span class="lead">연령대 (왼쪽 청춘 → 오른쪽 실버)</span>' +
@@ -437,7 +437,6 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
         .attr('x', -ih / 2).attr('y', -60).attr('text-anchor', 'middle').text(label(ky));
       trails = g.append('g');
       bubbles = g.append('g');
-      refs = g.append('g');
       labels = g.append('g');
       drawSizeKey();
     }
@@ -505,15 +504,6 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
           tip.innerHTML = `<b>${d.label}</b> · ${fmtMonth(curMonth)}<br>${kx} ${fmtNum(d.X)}<br>${ky} ${fmtNum(d.Y)}<br>인구 (천명) ${fmtNum(d.S)} · 2016.01 대비 ${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%`;
         })
         .on('mouseleave', () => { tip.style.display = 'none'; });
-
-      // 점선 원: 2016.01 인구 크기 (현재 버블과 비교용)
-      refs.selectAll('circle').data(data.map(d => ({...d, S0: byMonth.get(months[0])[d.id]['인구']})), d => d.id).join('circle')
-        .attr('fill', 'none')
-        .attr('stroke', 'var(--text-secondary)')
-        .attr('stroke-width', 1.8)
-        .attr('stroke-dasharray', '4 3')
-        .attr('pointer-events', 'none')
-        .attr('cx', d => x(d.X)).attr('cy', d => y(d.Y)).attr('r', d => r(d.S0));
 
       labels.selectAll('text').data(data, d => d.id).join('text')
         .attr('class', 'lbl')
