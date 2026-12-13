@@ -132,7 +132,7 @@
   <div class="gap-head">
     <div>
       <h3 class="gap-title">연령대별 지표 관계의 월별 변화</h3>
-      <details class="gap-more"><summary>설명 보기</summary><p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 15–34세 파랑, 35–54세 노랑, 55세 이상 그레이 계열입니다. 실선 궤적은 2016.01부터 현재까지 이어집니다. 고용보조지표를 고르면 청년 15–29세 버블 하나만 나타납니다.</p></details>
+      <details class="gap-more"><summary>설명 보기</summary><p class="gap-sub">x축·y축 지표를 고를 수 있습니다. 버블 하나가 5세 연령 구간이고, 버블 면적은 그 구간의 인구에 비례합니다. 색은 15–34세 파랑, 35–54세 노랑, 55세 이상 그레이 계열입니다. 실선 궤적은 2014.01부터 현재까지 이어집니다. 고용보조지표를 고르면 청년 15–29세 버블 하나만 나타납니다.</p></details>
     </div>
     <div id="gap-ym">-</div>
   </div>
@@ -171,7 +171,7 @@
     </table>
   </details>
   <details class="gap-more"><summary>원자료·계산식 보기</summary><p class="gap-foot">
-    원자료: 국가데이터처 경제활동인구조사 월별 (raw/kosis_monthly_all.csv, raw/kosis_youth_monthly.csv). 고용률·실업률·경제활동참가율은 다시 계산한 값입니다. '계절조정' 지표는 65~69세가 공표되지 않아 그 구간 버블이 빠집니다. 고용보조지표1 = (실업자+시간관련 추가취업가능자)/경제활동인구, 고용보조지표2 = (실업자+잠재경제활동인구)/확장경제활동인구, 고용보조지표3 = (실업자+시간관련 추가취업가능자+잠재경제활동인구)/확장경제활동인구이며 청년 15–29세 합계입니다.
+    원자료: 국가데이터처 경제활동인구조사 월별 (raw/kosis_monthly_all.csv, raw/kosis_youth_monthly.csv, 2016년 이전 월은 raw/kosis_youth_extended.csv의 연령별 표). 2014년 이전은 65–69세가 없어 월 단위 버블에서 제외됩니다. 고용률·실업률·경제활동참가율은 다시 계산한 값입니다. '계절조정' 지표는 65~69세가 공표되지 않아 그 구간 버블이 빠집니다. 고용보조지표1 = (실업자+시간관련 추가취업가능자)/경제활동인구, 고용보조지표2 = (실업자+잠재경제활동인구)/확장경제활동인구, 고용보조지표3 = (실업자+시간관련 추가취업가능자+잠재경제활동인구)/확장경제활동인구이며 청년 15–29세 합계입니다.
     월별 값에는 계절 변동이 있고, 연령별 실업률은 표본 오차가 큽니다.
   </p></details>
 </section>
@@ -293,9 +293,10 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
   const card = document.getElementById('gap-card');
   const gapStatus = document.getElementById('gap-status');
   try {
-    const [raw, youth] = await Promise.all([
+    const [raw, youth, ext] = await Promise.all([
       d3.csv('raw/kosis_monthly_all.csv'),
       d3.csv('raw/kosis_youth_monthly.csv'),
+      d3.csv('raw/kosis_youth_extended.csv'),
     ]);
 
     // 연령 라벨 정리: 앞의 ㆍ 제거, 공백 제거
@@ -335,8 +336,12 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     GROUPS.forEach(g => g.bands.forEach(b => { bandGroup[b] = g.id; }));
 
     // 월 × 묶음 × 항목 합산 (구간 2개가 모두 있어야 집계)
+    // 2016년 이전 월: 연령별 경제활동인구 DT_1DA7002S (c1 = 연령). 2016년 이후는 raw가 담당하므로 prd_de < 201601만 쓴다 (중복 월 방지).
+    const legacy = ext
+      .filter(r => r.table_id === 'DT_1DA7002S' && r.prd_de < '201601' && r.value !== '')
+      .map(r => ({prd_de: r.prd_de, age: r.c1, item: r.item, value: r.value, unit: r.unit}));
     const sum = new Map(), cnt = new Map();
-    for (const r of raw) {
+    for (const r of [...raw, ...legacy]) {
       const gid = bandGroup[clean(r.age)];
       if (!gid || !COUNTS.includes(r.item)) continue;
       const v = +r.value;
@@ -544,7 +549,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       const tot0 = GROUPS.reduce((acc, gr) => acc + byMonth.get(months[0])[gr.id]['인구'], 0);
       const pct = (tot / tot0 - 1) * 100;
       kpiEl.textContent = Math.round(tot).toLocaleString('ko-KR') + '만명';
-      kpiChg.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}% (2016.01 대비)`;
+      kpiChg.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}% (${fmtMonth(months[0])} 대비)`;
 
       const groups = activeGroups();
       // 궤적: 시작(2016.01)부터 현재까지 남김 (정수 달 점들 + 현재 보간 위치)
@@ -584,7 +589,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
           tip.style.display = 'block';
           tip.style.left = ev.clientX + 14 + 'px';
           tip.style.top = ev.clientY + 14 + 'px';
-          tip.innerHTML = `<b>${d.label}</b> · ${fmtMonth(curMonth)}<br>${kx} ${fmtNum(d.X)}<br>${ky} ${fmtNum(d.Y)}<br>인구 (만명) ${fmtNum(d.S)} · 2016.01 대비 ${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%`;
+          tip.innerHTML = `<b>${d.label}</b> · ${fmtMonth(curMonth)}<br>${kx} ${fmtNum(d.X)}<br>${ky} ${fmtNum(d.Y)}<br>인구 (만명) ${fmtNum(d.S)} · ${fmtMonth(months[0])} 대비${chg >= 0 ? '+' : ''}${chg.toFixed(1)}%`;
         })
         .on('mouseleave', () => { tip.style.display = 'none'; });
 
