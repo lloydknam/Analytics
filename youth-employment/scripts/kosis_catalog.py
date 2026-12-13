@@ -76,6 +76,9 @@ def main():
         w.writeheader()
         w.writerows(rows)
     print(f"저장: {a.out}")
+    # 로그에서 바로 읽을 수 있도록 표 목록을 한 줄씩 출력 (artifact 다운로드가 막힌 환경 대비)
+    for r in rows:
+        print("TBL|" + "|".join(str(r[k] or "") for k in ["tbl_id", "prd_se", "start", "end", "tbl_name", "path"]))
 
 
 if __name__ == "__main__":
