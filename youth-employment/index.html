@@ -492,7 +492,7 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
         .attr('fill', 'none')
         .attr('stroke', d => colorOf(d.id))
         .attr('stroke-opacity', 0.55)
-        .attr('stroke-width', 2)
+        .attr('stroke-width', 3)   // 궤적 굵기 1.5배 (2 → 3)
         .attr('stroke-linecap', 'round')
         .attr('stroke-linejoin', 'round')
         .attr('d', d => pathOf(d.pts));
