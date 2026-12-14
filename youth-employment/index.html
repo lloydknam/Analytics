@@ -112,17 +112,27 @@
   .gap-frame svg{max-width:100%}
   /* 작은 화면: 선택 상자 세로 배치, 헤더 세로, 차트 글씨 비율 유지 */
   @media (max-width:600px){
-    .gap-card{padding:18px 16px}
+    .gap-card{padding:14px 12px}
     .gap-card .gap-head{flex-direction:column-reverse;align-items:flex-start}
-    .gap-card .gap-title{text-align:left;font-size:26px}
-    .gap-card .gap-sub{text-align:left;margin-left:0}
-    #gap-ym{font-size:48px}
-    .gap-card .gap-row{flex-direction:column;align-items:stretch;gap:10px}
-    .gap-card .gap-row label{width:100%;min-width:0}
-    .gap-card select{width:100%}
-    .gap-card button#gap-play{width:56px;height:56px}
-    .gap-card .gap-row:last-of-type input[type=range]{flex:1 1 100%;min-width:0;width:100%}
-    #gap-kpi{font-size:34px}
+    .gap-card .gap-title{text-align:left;font-size:19px;line-height:1.25}
+    .gap-card .gap-sub{text-align:left;margin-left:0;font-size:13px}
+    #gap-ym{font-size:32px}
+    .gap-card .gap-row{flex-direction:column;align-items:stretch;gap:8px;margin:8px 0 2px}
+    .gap-card .gap-row label{width:100%;min-width:0;font-size:14px}
+    .gap-card select{width:100%;font-size:15px;padding:8px 34px 8px 14px}
+    .gap-card button#gap-play{width:48px;height:48px;font-size:20px}
+    .gap-card .gap-row:last-of-type input[type=range]{flex:1 1 100%;min-width:0;width:100%;height:36px;min-height:36px}
+    .gap-legend{font-size:13px;gap:4px 12px;margin:4px 0 0}
+    .gap-key i{width:12px;height:12px}
+    .gap-speed button{font-size:13px;padding:4px 10px;min-height:40px}
+    .gap-kpi{gap:4px 12px;margin:10px 0 0}
+    .gap-kpi-label{font-size:14px}
+    #gap-kpi{font-size:26px}
+    #gap-kpi-chg{font-size:14px;padding-bottom:3px}
+    #gap-chart{margin-top:0}
+    #gap-chart .axis text,#gap-chart .axis-title{font-size:12px}
+    #gap-chart .lbl{font-size:11px;stroke-width:2.5px}
+    .gap-foot{font-size:13px}
   }
   #gap-tip{border:2px solid var(--teal);border-radius:14px;font-size:15px}
 </style>
