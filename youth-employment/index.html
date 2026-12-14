@@ -112,8 +112,8 @@
   .gap-frame svg{max-width:100%}
   /* 작은 화면: 선택 상자 세로 배치, 헤더 세로, 차트 글씨 비율 유지 */
   @media (max-width:600px){
-    .gap-card{padding:14px 12px}
-    .gap-card .gap-head{flex-direction:column-reverse;align-items:flex-start}
+    .gap-card{padding:6px 4px;border:0;border-radius:0;margin-top:0}
+    .gap-card .gap-head{flex-direction:column-reverse;align-items:flex-start;gap:4px}
     .gap-card .gap-title{text-align:left;font-size:19px;line-height:1.25}
     .gap-card .gap-sub{text-align:left;margin-left:0;font-size:13px}
     #gap-ym{font-size:32px}
@@ -487,11 +487,11 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
       W = Math.max(300, Math.min(900, measured));
       const small = W < 600;
       Object.assign(Mg, small ? {t: 60, r: 16, b: 52, l: 56} : {t: 84, r: 30, b: 60, l: 80});
-      H = small ? Math.max(420, Math.round(W * 1.15)) : 600;
+      H = small ? Math.max(480, Math.round(W * 1.3)) : 600;
       iw = W - Mg.l - Mg.r; ih = H - Mg.t - Mg.b;
       svg.attr('viewBox', `0 0 ${W} ${H}`);
       x.range([0, iw]); y.range([ih, 0]);
-      r.range([0, small ? 34 : 46]);
+      r.range([0, small ? 42 : 46]);
       svg.selectAll('*').remove();
       // 반투명 구 질감: 묶음 색마다 중심 하이라이트 → 가장자리 진한 색의 방사형 그라데이션
       const defs = svg.append('defs');
