@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1997, 서른 살이 되다 · IMF 외환위기 30년 · Analytics</title>
+<meta name="description" content="IMF 외환위기 30주년 기획 — 위기의 40일, 30대 그룹 생존지도, 금융 대청소, 사회 변화 지표를 인터랙티브 그래픽으로.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#FAF8F5; --paper:#FFFFFF; --ink:#16181D; --sub:#5B6270; --line:#E3DED6;
+  --accent:#B3261E; --s1:#257de0; --s1l:#9cc3ef; --s2:#ec4647; --gray:#9aa3ad;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
+  --sans:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;font-size:13px;color:var(--sub);padding:6px 10px;border-radius:999px}
+nav.top a:hover,nav.top a.on{background:#EFEAE2;color:var(--ink)}
+nav.top .home{font-weight:700;color:var(--ink)}
+/* hero */
+.hero{background:#141414;color:#F4F1EC;position:relative;overflow:hidden}
+.hero .wrap{padding-top:72px;padding-bottom:64px;position:relative;z-index:1}
+.hero .eyebrow{letter-spacing:.28em;font-size:12px;color:#D9A39D}
+.hero h1{font-family:var(--serif);font-size:clamp(40px,8vw,76px);line-height:1.12;margin:18px 0 14px;font-weight:800}
+.hero h1 span{color:#E0574C}
+.hero p.lead{font-size:clamp(16px,2.4vw,19px);color:#DDD6CC;max-width:640px;margin:0 0 28px}
+.hero .bigyr{position:absolute;right:-30px;bottom:-40px;font-family:var(--serif);font-weight:900;font-size:clamp(140px,28vw,300px);color:#232323;line-height:1;pointer-events:none}
+.count{display:flex;gap:14px;flex-wrap:wrap}
+.count div{background:#1F1F1F;border:1px solid #333;border-radius:12px;padding:12px 16px;min-width:120px}
+.count b{display:block;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}
+.count small{color:#B9B2A8;font-size:12px}
+section.s{padding:64px 0 24px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+h2{font-family:var(--serif);font-size:clamp(26px,4vw,36px);line-height:1.25;margin:8px 0 10px}
+.dek{color:var(--sub);max-width:720px;margin:0 0 22px;font-size:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.src{font-size:12px;color:var(--sub);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;min-height:36px;font-family:inherit;color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+/* timeline */
+.tl-wrap{display:grid;grid-template-columns:1fr;gap:16px}
+.tl-track{position:relative;height:56px;margin:6px 6px 0}
+.tl-track .bar{position:absolute;left:0;right:0;top:26px;height:3px;background:var(--line);border-radius:3px}
+.tl-dot{position:absolute;top:16px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:3px solid var(--bg);background:var(--gray);cursor:pointer;padding:0}
+.tl-dot.on{background:var(--accent);transform:scale(1.25)}
+.tl-dot[data-tag="위기"]{background:#d36b64}.tl-dot[data-tag="위기"].on{background:var(--accent)}
+.tl-card{min-height:150px}
+.tl-card .d{font-weight:800;color:var(--accent);font-size:14px}
+.tl-card h3{font-family:var(--serif);font-size:24px;margin:4px 0 8px}
+.tl-nav{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px;min-height:40px;font-family:inherit;color:var(--ink)}
+.btn:hover{background:#F1EDE6}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}
+/* grids */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.chartbox{position:relative;height:300px}
+/* compare flip */
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+.flip{perspective:900px;height:150px;cursor:pointer;border:none;background:none;padding:0;font-family:inherit;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
+.face.a{background:#1E1E1E;color:#F4F1EC;border-color:#1E1E1E}
+.face.b{background:var(--paper);transform:rotateY(180deg)}
+.face .k{font-size:13px;opacity:.85}
+.face .v{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.face .n{font-size:12px;opacity:.75}
+.face .yr{font-size:11px;letter-spacing:.16em}
+.face.a .yr{color:#E0574C}.face.b .yr{color:var(--s1)}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+/* groups */
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.g{border-radius:10px;padding:10px 10px 8px;color:#fff;font-weight:700;font-size:14px;min-height:62px;position:relative;transition:opacity .25s,transform .25s}
+.g small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.g.dim{opacity:.14;transform:scale(.97)}
+.g[data-s="잔존"]{background:var(--s1)}.g[data-s="해체"]{background:var(--s2)}.g[data-s="탈락"]{background:#7d8591}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:10px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* dots */
+#dots{width:100%;height:auto;display:block;border-radius:12px;background:var(--paper)}
+.stat-row{display:flex;gap:22px;flex-wrap:wrap;margin:12px 0 0}
+.stat b{display:block;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--sub)}
+/* calc */
+.calc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.calc input{font-size:18px;padding:8px 12px;width:130px;border:1px solid var(--line);border-radius:10px;font-family:inherit}
+.out{font-size:17px}
+.out p{margin:0 0 10px}
+.out b{color:var(--accent)}
+/* series */
+.ser{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.ser details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ser summary{cursor:pointer;font-weight:700;list-style:none}
+.ser summary::-webkit-details-marker{display:none}
+.ser .no{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:12px;padding:1px 7px;margin-right:6px}
+.ser p{margin:8px 0 0;color:var(--sub);font-size:14px}
+.warn{background:#FBF1F0;border:1px solid #EFCFCB;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
+/* footer */
+footer{padding:48px 0 56px;color:var(--sub);font-size:13px}
+.sources li{margin-bottom:4px}
+.credit{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.logo{font-family:"D-DIN","DIN Alternate","DIN Condensed","Barlow","Arial Narrow",var(--sans);font-weight:700;letter-spacing:.22em;font-size:15px;color:var(--ink);text-transform:uppercase}
+.logo sup{color:#D62828;font-size:15px;margin-left:1px;top:-.35em;letter-spacing:0}
+.credit .fn{font-size:11px;color:var(--sub)}
+.credit a{color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="home" href="../">← Analytics</a>
+  <a href="#timeline">위기의 40일</a>
+  <a href="#money">달러와 환율</a>
+  <a href="#compare">1997 vs 지금</a>
+  <a href="#groups">30대 그룹</a>
+  <a href="#finance">금융 대청소</a>
+  <a href="#society">사회의 흔적</a>
+  <a href="#me">나의 1997</a>
+  <a href="#series">시리즈</a>
+</div></nav>
+
+<header class="hero">
+  <div class="bigyr" aria-hidden="true">1997</div>
+  <div class="wrap">
+    <div class="eyebrow">IMF 외환위기 30년 기획</div>
+    <h1>1997, <span>서른 살</span>이<br>되다</h1>
+    <p class="lead">2027년 11월 21일은 한국이 IMF에 구제금융을 신청한 지 30년이 되는 날입니다. 그해 태어난 아이가 서른이 되고, 그해 서른이던 가장이 예순이 됩니다. 위기가 무엇을 바꿨고 무엇은 원래 진행 중이던 흐름이었는지, 숫자로 다시 짚어 봅니다.</p>
+    <div class="count" id="count" aria-live="polite"></div>
+  </div>
+</header>
+
+<main>
+<!-- TIMELINE -->
+<section class="s" id="timeline"><div class="wrap">
+  <div class="kicker">01 · 위기의 경과</div>
+  <h2>무너지기까지, 다시 서기까지</h2>
+  <p class="dek">점을 누르거나 ← → 키로 넘겨 보세요. 위기는 하루에 오지 않았습니다. 1997년 1월 한보 부도에서 2001년 8월 IMF 차입금 상환까지의 주요 장면입니다.</p>
+  <div class="chips" id="tlFilter"></div>
+  <div class="card tl-wrap">
+    <div class="tl-track" id="tlTrack"><div class="bar"></div></div>
+    <div class="tl-card" id="tlCard" aria-live="polite"></div>
+    <div class="tl-nav"><button class="btn" id="tlPrev">← 이전</button><button class="btn" id="tlNext">다음 →</button><button class="btn" id="tlPlay">▶ 자동 재생</button></div>
+  </div>
+</div></section>
+
+<!-- MONEY -->
+<section class="s" id="money"><div class="wrap">
+  <div class="kicker">02 · 달러가 없어서 생긴 위기</div>
+  <h2>바닥났던 금고, 22배가 된 금고</h2>
+  <p class="dek">1997년 말 공식 외환보유액은 204억 달러, 그중 당장 쓸 수 있는 돈은 39억 달러 남짓이었습니다. 지금은 4,500억 달러에 육박합니다. 그래도 2025~2026년 환율이 1,400원대 후반까지 오르자 ‘1997’이 다시 소환됐습니다.</p>
+  <div class="two">
+    <div class="card"><div class="chartbox"><canvas id="cRes" aria-label="외환보유액 막대그래프"></canvas></div><div class="src" id="srcRes"></div></div>
+    <div class="card"><div class="chartbox"><canvas id="cFx" aria-label="원달러 환율 주요 시점"></canvas></div><div class="src">주요 시점 값만 표시(월별 시계열 아님). 1997.11과 2026.12.3은 근사값. 자료: 뉴시스, KB, 하나은행, 이투데이 보도.</div></div>
+  </div>
+</div></section>
+
+<!-- COMPARE -->
+<section class="s" id="compare"><div class="wrap">
+  <div class="kicker">03 · 숫자로 보는 30년</div>
+  <h2>카드를 눌러 지금과 비교하세요</h2>
+  <p class="dek">검은 면은 위기 당시, 흰 면은 최근 값입니다. 대외건전성은 몰라보게 좋아졌지만 재정·노동·가계·인구 지표는 새로운 질문을 던집니다.</p>
+  <div class="chips"><button class="chip" id="flipAll">모두 뒤집기</button></div>
+  <div class="cmp" id="cmp"></div>
+  <div class="src">자료: 한국은행, 금융위원회, 국가결산보고서, 국회예산정책처, 국가데이터처, 경남신문(2017) 등.</div>
+</div></section>
+
+<!-- GROUPS -->
+<section class="s" id="groups"><div class="wrap">
+  <div class="kicker">04 · 30대 그룹 생존지도</div>
+  <h2>1998년의 30대 그룹, 20년 뒤 11곳만 남았다</h2>
+  <p class="dek">1998년 지정 30대 그룹 가운데 2017년에도 30대 그룹에 남은 곳은 11곳, 해체된 곳이 11곳, 순위 밖으로 밀려난 곳이 8곳이었습니다. 버튼으로 골라 보세요.</p>
+  <div class="chips" id="gFilter"></div>
+  <div class="gg" id="gg"></div>
+  <div class="legend"><span><i style="background:var(--s1)"></i>잔존 (분할 포함)</span><span><i style="background:var(--s2)"></i>해체</span><span><i style="background:#7d8591"></i>30대 밖으로 탈락</span></div>
+  <div class="src" id="srcG"></div>
+</div></section>
+
+<!-- FINANCE -->
+<section class="s" id="finance"><div class="wrap">
+  <div class="kicker">05 · 금융 대청소</div>
+  <h2>금융기관 2,072곳 중 596곳이 사라졌다</h2>
+  <p class="dek">점 하나가 금융기관 한 곳입니다. 버튼을 누르면 2001년 말까지 퇴출·합병된 곳이 붉게 표시됩니다. 정리에 들어간 공적자금 168.7조 원은 25년이 지나도록 73%만 돌아왔습니다.</p>
+  <div class="two">
+    <div class="card">
+      <div class="chips"><button class="chip on" id="dot97">1997년 말</button><button class="chip" id="dot01">2001년 말까지 퇴출·합병</button></div>
+      <canvas id="dots" width="900" height="520" aria-label="금융기관 2072개 점 그래프"></canvas>
+      <div class="stat-row"><div class="stat"><b id="dotNum">2,072</b><span>금융기관</span></div><div class="stat"><b>33 → 20</b><span>은행 수</span></div></div>
+      <div class="src" id="srcF"></div>
+    </div>
+    <div class="card"><div class="chartbox"><canvas id="cPub" aria-label="공적자금 누적 회수율"></canvas></div><div class="src" id="srcPub"></div></div>
+  </div>
+</div></section>
+
+<!-- SOCIETY -->
+<section class="s" id="society"><div class="wrap">
+  <div class="kicker">06 · 사회에 남은 흔적</div>
+  <h2>불평등, 생명, 그리고 ‘안정’의 신화</h2>
+  <p class="dek">탭을 바꿔 보세요. 단, 이 지표들은 위기 전부터 진행된 장기 추세와 위기의 효과가 섞여 있습니다. 상관을 곧 인과로 읽지 않도록 주의가 필요합니다.</p>
+  <div class="chips" id="socTabs"></div>
+  <div class="card"><div class="chartbox" style="height:320px"><canvas id="cSoc"></canvas></div><div class="src" id="srcSoc"></div>
+    <div class="warn" id="socWarn" hidden>자살 관련 통계는 자살보도 권고기준에 따라 수치만 제공합니다. 말하기 어려운 고민이 있다면 자살예방 상담전화 ☎109에서 24시간 상담을 받을 수 있습니다.</div>
+  </div>
+  <div class="card" style="margin-top:18px"><div class="chartbox" style="height:280px"><canvas id="cDebt" aria-label="국가채무비율"></canvas></div><div class="src" id="srcDebt"></div></div>
+</div></section>
+
+<!-- ME -->
+<section class="s" id="me"><div class="wrap">
+  <div class="kicker">07 · 나의 1997</div>
+  <h2>그해 겨울, 나는 몇 살이었을까</h2>
+  <p class="dek">태어난 해를 넣어 보세요.</p>
+  <div class="calc"><label for="by">출생연도</label><input id="by" type="number" inputmode="numeric" min="1920" max="2026" value="1975"><button class="btn" id="byGo">보기</button></div>
+  <div class="card out" id="byOut" aria-live="polite"></div>
+</div></section>
+
+<!-- SERIES -->
+<section class="s" id="series"><div class="wrap">
+  <div class="kicker">08 · 시리즈 구성</div>
+  <h2>2027년 7월 프리퀄부터 2028년 2월 에필로그까지</h2>
+  <p class="dek">프롤로그와 본편 10회, 특집 2종, 에필로그로 구성한 기획안입니다. 제목을 눌러 핵심 질문을 확인하세요.</p>
+  <div class="ser" id="ser"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b>자료와 방법</b>
+  <p id="metaNote"></p>
+  <ul class="sources">
+    <li>국가기록원 「IMF 외환위기」·「노사정위원회 출범」 기록 / IMF Independent Evaluation Office (2003), <i>The IMF and Recent Capital Account Crises</i></li>
+    <li>한국은행 외환보유액(2026.12.3)·국제투자대조표·가계신용 / 금융위원회 공적자금 운용현황(2026년 3분기)</li>
+    <li>국가데이터처 근로형태별 부가조사(2026.10.21)·출생통계 / 2025회계연도 국가결산보고서 / 국회예산정책처</li>
+    <li>KDI 「외환위기 이후 소득분배구조변화」(2002)·「IMF 외환위기 발생 20년 대국민 인식조사」(2017) / KDI 경제정보센터 금융·기업 구조조정 자료(2002)</li>
+    <li>CEO스코어(2017.10.31) 30대 그룹 분석 / 통계청 사망원인통계</li>
+  </ul>
+  <div class="credit">
+    <div class="logo">Lloyd's Balcony Lab<sup>*</sup></div>
+    <div class="fn">*아직 실험 중</div>
+    <div>with claude · <a href="https://github.com/lloydknam" target="_blank" rel="noopener">GitHub(@lloydknam)</a></div>
+  </div>
+</div></footer>
+
+<script>
+(async function(){
+const D = await fetch('data/imf30.json').then(r=>r.json());
+const C = {s1:'#257de0', s1l:'#9cc3ef', s2:'#ec4647', gray:'#9aa3ad', ink:'#16181D', sub:'#5B6270', grid:'#ECE8E1'};
+Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+Chart.defaults.color = C.sub;
+Chart.defaults.plugins.legend.display = false;
+Chart.defaults.plugins.tooltip.backgroundColor = '#16181D';
+Chart.defaults.plugins.tooltip.padding = 10;
+const gridOpt = {color:C.grid};
+document.getElementById('metaNote').textContent = D.meta.note + ' (갱신 ' + D.meta.updated + ')';
+
+/* countdown */
+const target = new Date('2027-11-21T22:00:00+09:00');
+function tick(){
+  const now = new Date(); let ms = target - now;
+  const el = document.getElementById('count');
+  if (ms <= 0){ el.innerHTML = '<div><b>30년</b><small>구제금융 신청 30주년</small></div>'; return; }
+  const d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4);
+  const since = Math.floor((now - new Date('1997-11-21T22:00:00+09:00'))/864e5);
+  el.innerHTML = `<div><b>D-${d}</b><small>30주년(2027.11.21 밤 10시)까지</small></div><div><b>${h}시간 ${m}분</b><small>남은 시간</small></div><div><b>${since.toLocaleString()}일</b><small>1997.11.21 이후 흐른 날</small></div>`;
+}
+tick(); setInterval(tick, 30000);
+
+/* timeline */
+const TL = D.timeline; let tlIdx = 3, tlTag = '전체', playing = null;
+const tags = ['전체', ...new Set(TL.map(e=>e.tag))];
+const tf = document.getElementById('tlFilter');
+tags.forEach(t=>{ const b=document.createElement('button'); b.className='chip'+(t==='전체'?' on':''); b.textContent=t; b.onclick=()=>{tlTag=t; [...tf.children].forEach(x=>x.classList.toggle('on',x===b)); const v=visible(); if(!v.includes(tlIdx)) tlIdx=v[0]; drawTL();}; tf.appendChild(b); });
+function visible(){ return TL.map((e,i)=>i).filter(i=> tlTag==='전체' || TL[i].tag===tlTag); }
+const track = document.getElementById('tlTrack');
+TL.forEach((e,i)=>{ const b=document.createElement('button'); b.className='tl-dot'; b.dataset.tag=e.tag; b.title=e.date+' '+e.t; b.setAttribute('aria-label', e.date+' '+e.t); b.style.left=(3+i*(94/(TL.length-1)))+'%'; b.onclick=()=>{tlIdx=i; drawTL();}; track.appendChild(b); });
+function drawTL(){
+  const v = visible();
+  [...track.querySelectorAll('.tl-dot')].forEach((b,i)=>{ b.classList.toggle('on', i===tlIdx); b.style.opacity = v.includes(i)?1:.18; });
+  const e = TL[tlIdx];
+  document.getElementById('tlCard').innerHTML = `<div class="d">${e.date}<span class="tag">${e.tag}</span></div><h3>${e.t}</h3><p>${e.d}</p>`;
+}
+function step(dir){ const v=visible(); let k=v.indexOf(tlIdx); k = (k+dir+v.length)%v.length; tlIdx=v[k]; drawTL(); }
+document.getElementById('tlPrev').onclick=()=>step(-1);
+document.getElementById('tlNext').onclick=()=>step(1);
+document.getElementById('tlPlay').onclick=(ev)=>{ if(playing){clearInterval(playing);playing=null;ev.target.textContent='▶ 자동 재생';} else {playing=setInterval(()=>step(1),2600);ev.target.textContent='❚❚ 멈춤';} };
+document.addEventListener('keydown',e=>{ const r=document.getElementById('timeline').getBoundingClientRect(); if(r.top<innerHeight && r.bottom>0){ if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1);} });
+drawTL();
+
+/* reserves */
+const R = D.reserves;
+new Chart(document.getElementById('cRes'), {type:'bar', data:{labels:R.labels, datasets:[{data:R.values, backgroundColor:R.labels.map((l,i)=> i===1? C.s2 : (i<3? C.gray : C.s1)), borderRadius:4, borderSkipped:'bottom'}]},
+  options:{maintainAspectRatio:false, plugins:{title:{display:true,text:'외환보유액(억 달러, 월말)',align:'start',color:C.ink,font:{weight:'700'}}, tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString()+'억 달러'+(c.dataIndex===1?' · 가용 외환 약 39억 달러':'')}}},
+  scales:{y:{grid:gridOpt,ticks:{callback:v=>v.toLocaleString()}},x:{grid:{display:false}}}}});
+document.getElementById('srcRes').textContent = R.note;
+
+/* fx */
+const F = D.fx.points;
+new Chart(document.getElementById('cFx'), {type:'line', data:{labels:F.map(p=>p.label), datasets:[{data:F.map(p=>p.v), borderColor:C.s1, backgroundColor:C.s1, borderWidth:2, pointRadius:F.map(p=>p.approx?5:6), pointStyle:F.map(p=>p.approx?'rectRot':'circle'), pointBackgroundColor:F.map((p,i)=> i===1?C.s2:C.s1), segment:{borderDash:ctx=> ctx.p0DataIndex===1? [5,5]: undefined, borderColor: ctx=> ctx.p0DataIndex===1? C.gray: C.s1}}]},
+  options:{maintainAspectRatio:false, plugins:{title:{display:true,text:'원·달러 환율, 주요 시점(원)',align:'start',color:C.ink,font:{weight:'700'}}, tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString()+'원 · '+F[c.dataIndex].note}}},
+  scales:{y:{min:800,max:2100,grid:gridOpt},x:{grid:{display:false}}}}});
+
+/* compare */
+const cmp = document.getElementById('cmp');
+D.compare.forEach(c=>{ const b=document.createElement('button'); b.className='flip'; b.setAttribute('aria-label', c.k+' 비교 카드');
+  b.innerHTML = `<div class="in"><div class="face a"><div class="yr">위기 당시</div><div class="k">${c.k}</div><div><div class="v">${c.a}</div><div class="n">${c.an}</div></div></div><div class="face b"><div class="yr">최근</div><div class="k">${c.k}</div><div><div class="v">${c.b}</div><div class="n">${c.bn}</div></div></div></div>`;
+  b.onclick=()=>b.classList.toggle('on'); cmp.appendChild(b); });
+let allOn=false; document.getElementById('flipAll').onclick=(e)=>{ allOn=!allOn; e.target.classList.toggle('on',allOn); cmp.querySelectorAll('.flip').forEach(f=>f.classList.toggle('on',allOn)); };
+
+/* groups */
+const G = D.groups, gg = document.getElementById('gg'), gf = document.getElementById('gFilter');
+G.list.forEach(g=>{ const d=document.createElement('div'); d.className='g'; d.dataset.s=g.s; d.innerHTML=`<small>1998 ${g.r}위</small>${g.n}<small>${g.s}</small>`; gg.appendChild(d); });
+['전체','잔존','해체','탈락'].forEach(s=>{ const n = s==='전체'?30:G.list.filter(g=>g.s===s).length; const b=document.createElement('button'); b.className='chip'+(s==='전체'?' on':''); b.textContent=`${s} ${n}`; b.onclick=()=>{ [...gf.children].forEach(x=>x.classList.toggle('on',x===b)); gg.querySelectorAll('.g').forEach(x=>x.classList.toggle('dim', s!=='전체' && x.dataset.s!==s)); }; gf.appendChild(b); });
+document.getElementById('srcG').textContent = G.note;
+
+/* dots */
+const FI = D.finance, cv = document.getElementById('dots'), ctx = cv.getContext('2d');
+const cols = 56, rows = Math.ceil(FI.total/cols), cw = cv.width/cols, ch = cv.height/rows;
+let rng = 7; const rand=()=>{ rng=(rng*16807)%2147483647; return rng/2147483647; };
+const order = Array.from({length:FI.total},(_,i)=>i).sort(()=>rand()-.5); const exitSet = new Set(order.slice(0,FI.exit));
+let showExit=false, prog=0, anim=null;
+function drawDots(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const r = Math.min(cw,ch)*0.34;
+  for(let i=0;i<FI.total;i++){
+    const x=(i%cols)*cw+cw/2, y=Math.floor(i/cols)*ch+ch/2;
+    const ex = exitSet.has(i);
+    ctx.fillStyle = ex && showExit ? `rgba(236,70,71,${Math.min(1,prog)})` : '#B9C2CC';
+    if(ex && showExit && prog<1){ ctx.fillStyle='#B9C2CC'; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); ctx.fillStyle=`rgba(236,70,71,${prog})`; }
+    ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+  }
+}
+function setDots(v){ showExit=v; document.getElementById('dot97').classList.toggle('on',!v); document.getElementById('dot01').classList.toggle('on',v);
+  document.getElementById('dotNum').textContent = v ? (FI.total-FI.exit).toLocaleString()+' 남음' : FI.total.toLocaleString();
+  cancelAnimationFrame(anim); prog = v?0:1; const t0=performance.now(); const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go=(t)=>{ prog = reduce?1:Math.min(1,(t-t0)/700); drawDots(); if(prog<1) anim=requestAnimationFrame(go); }; anim=requestAnimationFrame(go); }
+document.getElementById('dot97').onclick=()=>setDots(false); document.getElementById('dot01').onclick=()=>setDots(true);
+drawDots(); document.getElementById('srcF').textContent = FI.note;
+
+/* public funds */
+const P = D.pubfund;
+new Chart(document.getElementById('cPub'), {type:'line', data:{labels:P.labels, datasets:[{data:P.values, borderColor:C.s1, backgroundColor:'rgba(37,125,224,.10)', fill:true, borderWidth:2, pointRadius:3.5, tension:.2}]},
+  options:{maintainAspectRatio:false, interaction:{mode:'index',intersect:false}, plugins:{title:{display:true,text:'공적자금 누적 회수율(%)',align:'start',color:C.ink,font:{weight:'700'}}, tooltip:{callbacks:{label:c=>'회수율 '+c.parsed.y+'%'}}},
+  scales:{y:{min:66,max:75,grid:gridOpt},x:{grid:{display:false}}}}});
+document.getElementById('srcPub').textContent = P.note;
+
+/* society tabs */
+const S = D.social; let socChart=null;
+const tabs = [
+  {k:'gini', t:'소득불평등(지니계수)', type:'line', title:'지니계수, 도시근로자가구', fmt:v=>v.toFixed(3)},
+  {k:'suicide', t:'자살률', type:'line', title:'자살률(인구 10만 명당, 주요 시점)', fmt:v=>v+'명'},
+  {k:'survey', t:'국민 인식(2017)', type:'bar', title:'“외환위기가 현재 한국에 끼친 영향”(%)', fmt:v=>v+'%'}
+];
+const st = document.getElementById('socTabs');
+tabs.forEach((tb,i)=>{ const b=document.createElement('button'); b.className='chip'+(i===0?' on':''); b.textContent=tb.t; b.onclick=()=>{ [...st.children].forEach(x=>x.classList.toggle('on',x===b)); drawSoc(tb); }; st.appendChild(b); });
+function drawSoc(tb){
+  const s = S[tb.k]; if(socChart) socChart.destroy();
+  const isBar = tb.type==='bar';
+  socChart = new Chart(document.getElementById('cSoc'), {type:tb.type, data:{labels:s.labels, datasets:[{data:s.values, borderColor:C.s1, backgroundColor: isBar? C.s1 : C.s1, borderWidth:2, pointRadius:4, borderRadius:4,
+    pointBackgroundColor: tb.k==='gini'? s.labels.map(l=> l==='1998'?C.s2:C.s1) : C.s1}]},
+    options:{indexAxis: isBar?'y':'x', maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+      plugins:{title:{display:true,text:tb.title,align:'start',color:C.ink,font:{weight:'700'}}, tooltip:{callbacks:{label:c=>tb.fmt(isBar?c.parsed.x:c.parsed.y)}}},
+      scales: isBar? {x:{min:0,max:100,grid:gridOpt},y:{grid:{display:false}}} : {y:{grid:gridOpt, beginAtZero: tb.k==='suicide'},x:{grid:{display:false}}}}});
+  document.getElementById('srcSoc').textContent = s.note;
+  document.getElementById('socWarn').hidden = tb.k!=='suicide';
+}
+drawSoc(tabs[0]);
+
+/* debt */
+const DB = D.debt;
+new Chart(document.getElementById('cDebt'), {type:'bar', data:{labels:DB.labels, datasets:[{data:DB.values, backgroundColor:DB.labels.map(l=> l<'2000'? C.gray : C.s1), borderRadius:4}]},
+  options:{maintainAspectRatio:false, plugins:{title:{display:true,text:'국가채무비율(GDP 대비 %) — 회색은 위기 직후(1997·1999)',align:'start',color:C.ink,font:{weight:'700'}}, tooltip:{callbacks:{label:c=>c.parsed.y+'%'}}},
+  scales:{y:{min:0,max:55,grid:gridOpt},x:{grid:{display:false}}}}});
+document.getElementById('srcDebt').textContent = DB.note;
+
+/* my 1997 */
+function me(){
+  const y = parseInt(document.getElementById('by').value,10), out = document.getElementById('byOut');
+  if(!y || y<1900 || y>2026){ out.innerHTML='<p>1900~2026 사이 연도를 넣어 주세요.</p>'; return; }
+  const a97 = 1997 - y, a27 = 2027 - y, aNow = new Date().getFullYear() - y;
+  let who;
+  if (a97 < 0) who = '외환위기 이후에 태어났습니다. 위기를 기억하지 못하지만, 위기가 바꾼 노동시장·주거·결혼 환경에서 자란 세대입니다.';
+  else if (a97 <= 6) who = '위기를 거의 기억하지 못할 나이였습니다. 다만 집안의 실직·부도를 아이로 겪은 이들이 적지 않았습니다.';
+  else if (a97 <= 17) who = '학생이었습니다. 금모으기에 돌반지를 내놓던 장면, 부모님의 명예퇴직을 기억하는 세대입니다.';
+  else if (a97 <= 29) who = '대학 졸업과 첫 취업을 위기 한가운데서 맞은 ‘IMF 학번’ 세대일 가능성이 큽니다. 불황기에 노동시장에 들어선 세대는 소득·혼인·자산에서 장기적인 불이익을 겪었다는 연구가 있습니다.';
+  else if (a97 <= 49) who = '일터 한가운데 있었습니다. 1998년 실업자는 150만 명을 넘었고, 많은 가장이 명예퇴직 뒤 생계형 창업에 나섰습니다.';
+  else who = '이미 사회의 중심 세대였습니다. 평생직장과 저축의 믿음이 흔들리는 것을 지켜본 세대입니다.';
+  out.innerHTML = `<p>1997년 11월 21일, 당신은 <b>${a97<0?'태어나기 전':(a97+'세')}</b>였습니다.</p><p>30주년인 2027년에는 <b>${a27}세</b>(올해 ${aNow}세)가 됩니다.</p><p>${who}</p><p class="src">연령은 생일을 고려하지 않은 연 나이 차이입니다.</p>`;
+}
+document.getElementById('byGo').onclick=me; document.getElementById('by').addEventListener('keydown',e=>{if(e.key==='Enter')me();}); me();
+
+/* series */
+const ser = document.getElementById('ser');
+D.series.forEach(s=>{ const d=document.createElement('details'); d.innerHTML=`<summary><span class="no">${s.no}</span>${s.t}</summary><p>${s.q}</p>`; ser.appendChild(d); });
+
+/* active nav */
+const links=[...document.querySelectorAll('nav.top a[href^="#"]')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle('on', l.getAttribute('href')==='#'+e.target.id)); } }),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section.s').forEach(s=>io.observe(s));
+})();
+</script>
+</body>
+</html>

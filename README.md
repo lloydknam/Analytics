@@ -7,6 +7,7 @@
 | 폴더 | 내용 |
 |---|---|
 | [youth-employment/](youth-employment/) | 청년 고용 히스토리컬 통계 (CSV 데이터셋, 검사 스크립트, Chart.js 뷰어) |
+| [IMF30/](IMF30/) | IMF 외환위기 30주년 기획보도 페이지 (위기 연표, 외환보유액·환율, 30대 그룹 생존지도, 금융기관 퇴출 점그래프, 사회 지표, 나의 1997 계산기). 데이터는 `IMF30/data/imf30.json` |
 | [bondyield-3d/](bondyield-3d/) | 국채금리 3D 그래프 (Plotly). `econ-dashboard/`에 공식 거시지표 수집 결과 포함 |
 
 ## 규칙
