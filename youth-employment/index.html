@@ -747,12 +747,28 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     <p class="mo-note">2026년은 1~10월 평균. 연평균은 해당 연도 월별 값의 단순 평균.</p>
   </details>
 
-  <h3>6. 해석의 한계</h3>
+  <h3>6. 전 연령 월별 비교 (2016.01~2026.10 전체 채움)</h3>
+  <p>아래에서 연령대와 지표를 고르면 해당 월별 시계열이 그려진다. 표는 최신월의 전 연령 값이다. 75세 이상의 고용률 외 일부 지표는 원자료에 없어 빈칸으로 둔다.</p>
+  <p><label>연령대 <select id="mo-age" style="font-size:15px;padding:4px 6px;max-width:100%"></select></label>
+     <label style="margin-left:10px">지표 <select id="mo-met" style="font-size:15px;padding:4px 6px;max-width:100%">
+       <option value="emp_rate">고용률 (%)</option><option value="unemp_rate">실업률 (%)</option><option value="lfp_rate">경제활동참가율 (%)</option><option value="employed_k">취업자 (천명)</option></select></label></p>
+  <div class="mo-chart"><canvas id="c-age" role="img" aria-label="선택한 연령대의 월별 지표 추이"></canvas></div>
+  <p class="mo-note" id="mo-age-note"></p>
+  <details open>
+    <summary>최신월 전 연령 표</summary>
+    <table id="mo-latest">
+      <thead><tr><th>연령대</th><th>고용률 (%)</th><th>실업률 (%)</th><th>참가율 (%)</th><th>취업자 (천명)</th><th>인구 (천명)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </details>
+
+  <h3>7. 해석의 한계</h3>
   <ul>
     <li>15~29세 월별 자료는 표본 조사 기반이라 월별 등락에는 표본오차가 섞여 있다. 한 달의 0.5%p 변화만으로 추세를 단정하지 않는다.</li>
     <li>인구 값은 추계 기준에 따라 바뀔 수 있다. 분해 결과는 원자료 기준이므로 인구 기준이 개정되면 몫의 크기가 달라질 수 있다.</li>
     <li>계절성은 2016~2025년 평균에 기대고 있다. 인구 감소처럼 장기 추세가 있는 자료는 연도별 계절 패턴이 달라질 수 있다.</li>
-    <li>이 페이지는 청년 전체(15~29세) 합계만 다룬다. 연령(15~19, 20~24, 25~29)과 성별, 학력별 분해는 다음 단계의 과제다.</li>
+    <li>연령대별 값은 연령 구간이 좁을수록 표본오차가 커진다. 학력·성별 분해는 아직 없다.</li>
+    <li>2026년 11월 이후 자료는 아직 공표 전이라 이 페이지에 없다. 공표되면 data/monthly_all_ages.csv를 갱신해야 한다.</li>
   </ul>
 </section>
 
@@ -870,6 +886,66 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
     });
   } catch (e) {
     status.textContent = '월별 데이터 로드 실패: ' + e.message;
+  }
+})();
+</script>
+<script>
+(async () => {
+  const note = document.getElementById('mo-age-note');
+  try {
+    const txt = await (await fetch('data/monthly_all_ages.csv')).text();
+    const lines = txt.trim().split('\n');
+    const head = lines[0].split(',');
+    const rows = lines.slice(1).map(l => {
+      const v = l.split(',');
+      return Object.fromEntries(head.map((k, i) => [k, v[i]]));
+    });
+    const ages = [...new Set(rows.map(r => r.age_group))];
+    const ageSel = document.getElementById('mo-age');
+    ages.forEach(a => {
+      const o = document.createElement('option');
+      o.value = a; o.textContent = a;
+      ageSel.appendChild(o);
+    });
+    ageSel.value = '15 - 29세';
+    const metricLabel = { emp_rate: '고용률 (%)', unemp_rate: '실업률 (%)', lfp_rate: '경제활동참가율 (%)', employed_k: '취업자 (천명)' };
+    const metSel = document.getElementById('mo-met');
+    let chart = null;
+
+    function draw() {
+      const age = ageSel.value, met = metSel.value;
+      const series = rows.filter(r => r.age_group === age && r[met] !== '');
+      const labels = series.map(r => r.ym.slice(0, 4) + '.' + r.ym.slice(4));
+      const data = series.map(r => +r[met]);
+      chart?.destroy();
+      chart = new Chart(document.getElementById('c-age'), {
+        type: 'line',
+        data: { labels, datasets: [{ label: `${age} · ${metricLabel[met]}`, data, borderColor: '#257de0', backgroundColor: '#257de0', pointRadius: 0, borderWidth: 2 }] },
+        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: '#191919' } } },
+          scales: { x: { grid: { color: '#e7e7e7' }, ticks: { color: '#666', maxTicksLimit: 12 } },
+                    y: { grid: { color: '#e7e7e7' }, ticks: { color: '#666' }, title: { display: true, text: metricLabel[met], color: '#666' } } } },
+      });
+      note.textContent = series.length
+        ? `${age}: ${series.length}개월 (${labels[0]}~${labels[labels.length - 1]}).`
+        : `${age}: 선택한 지표의 값이 원자료에 없습니다.`;
+    }
+    ageSel.addEventListener('change', draw);
+    metSel.addEventListener('change', draw);
+    draw();
+
+    // 최신월 전 연령 표
+    const latest = rows.map(r => r.ym).sort().pop();
+    const tb = document.querySelector('#mo-latest tbody');
+    rows.filter(r => r.ym === latest).forEach(r => {
+      const tr = document.createElement('tr');
+      const f = (v, d = 1) => v === '' ? '–' : (+v).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+      [r.age_group, f(r.emp_rate), f(r.unemp_rate), f(r.lfp_rate), f(r.employed_k, 0), f(r.population_k, 0)]
+        .forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  } catch (e) {
+    note.textContent = '전 연령 데이터 로드 실패: ' + e.message;
   }
 })();
 </script>
