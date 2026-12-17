@@ -6,16 +6,16 @@
     {
       "name": "US 10Y Treasury",
       "series": "DGS10",
-      "date": "2026-12-15",
-      "value": 4.84,
+      "date": "2026-12-16",
+      "value": 4.9,
       "unit": "%",
       "source": "FRED"
     },
     {
       "name": "US 2Y Treasury",
       "series": "DGS2",
-      "date": "2026-12-15",
-      "value": 4.67,
+      "date": "2026-12-16",
+      "value": 4.71,
       "unit": "%",
       "source": "FRED"
     },
