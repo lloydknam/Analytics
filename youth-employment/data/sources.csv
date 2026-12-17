@@ -6,3 +6,4 @@ S3,국가데이터처,2026년 5월 청년층 부가조사,https://www.korea.kr/n
 S4,국가데이터처,2016년 청년층 부가조사,https://mods.go.kr/boardDownload.es?bid=210&list_no=355178&seq=1,"2016년 최초 공표치 기준"
 S5,국가데이터처,2023년 청년층 부가조사 공표본 (2014~2024 첫 취업·근속 시계열),https://mods.go.kr/boardDownload.es?bid=210&list_no=426365&seq=4#page=27,"2016년 소요기간·근속은 이 소급 수치라 최초 공표치와 다름"
 S6,국가데이터처,2024년 일자리이동통계,https://mods.go.kr/boardDownload.es?bid=11113&list_no=445347&seq=1#page=17,"행정자료 기준. 성별 이동률은 KOSIS DT_1JTJ_A001 기반 근삿값"
+S7,국가데이터처,"경제활동인구조사 연령별 월별 (KOSIS DT_1DA7002S, 2016.01~2026.10)",https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7002S,"월별 원자료 raw/kosis_youth_monthly.csv의 15–29세 행을 옮김. 파생값은 index.html에서 계산"
