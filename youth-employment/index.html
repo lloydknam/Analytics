@@ -717,11 +717,21 @@ const PALETTE = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
   .mo-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
   .mo-chips .mo-btn{min-height:40px;padding:4px 12px;font-size:13px}
   @media (max-width:600px){
+    .mo-wrap{padding:0 12px 32px}
     .mo-wrap h2{font-size:22px}
+    .mo-wrap h3{font-size:17px;margin-top:26px}
+    .mo-kpis{grid-template-columns:1fr 1fr;gap:8px}
+    .mo-kpi{padding:10px 12px}
+    .mo-kpi .k{font-size:12px}
+    .mo-kpi .v{font-size:22px}
+    .mo-kpi .d{font-size:12px}
     .mo-chart{height:260px}
     .mo-chart.short{height:240px}
-    .mo-kpi .v{font-size:24px}
+    .mo-bar{gap:6px}
     .mo-bar .mo-btn{flex:1 1 auto}
+    .mo-wrap table{display:block;overflow-x:auto;white-space:nowrap;font-size:12px}
+    .mo-wrap th,.mo-wrap td{padding:5px 4px}
+    .mo-readout{font-size:13px}
   }
   @media (prefers-reduced-motion: reduce){ .mo-btn{transition:none} }
 </style>
