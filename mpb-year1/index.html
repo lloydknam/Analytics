@@ -158,7 +158,7 @@ function flow(){const el=$('#flow'),W=el.clientWidth,v=W<640,T=16,near=T/2,far=v
   if(v){const y=last?c-2:c+4;g+=`<text x="92" y="${i==3?c+4:y}" style="font-weight:${one?800:600};font-size:14px">${last?'기획예산처 2기':n1}${n2?' · '+n2:''}</text>`+(b-a>5?`<text class="s" x="92" y="${y+17}">${yr}${last?'~':'~'+Math.floor(b)}${m?' 한 부처':' 두 부처'}</text>`:`<text class="s" x="${W-4}" y="${y}" text-anchor="end">${last?'2026~':yr+'~'+Math.floor(b)}</text>`)}
   else{const an=last?'end':'middle',x=last?p(2028.6):c;
    if(i==3)g+=`<line x1="${x}" x2="${x}" y1="28" y2="${mid-T-3}" stroke="var(--sub)"/>`;g+=`<text x="${x}" y="${i==3?22:m?mid-near-20:mid-far-18}" text-anchor="${an}" style="font-weight:${one?800:600}">${last?'기획예산처 2기':n1}</text>`;if(n2&&!last)g+=`<text x="${x}" y="${mid+far+26}" text-anchor="${an}">${n2}</text>`;if(last)g+=`<text x="${x}" y="${mid+far+26}" text-anchor="end">${n2}</text>`;
-   g+=`<text class="s" x="${p(a)}" y="172" text-anchor="${i?'middle':'start'}">${yr}</text>`}});
+   g+=`<text class="s" x="${p(a)}" y="172" text-anchor="${i==3&&W<900?'end':i==0||(i==4&&W<900)?'start':'middle'}">${yr}</text>`}});
  el.innerHTML=`<svg role="img" aria-label="예산 기능과 재무 기능이 1954, 1994, 2008년에 합쳐지고 1961, 1998, 2026년에 나뉜 흐름" viewBox="0 0 ${W} ${H}" height="${H}">${g}</svg>`}
 /* 세로 막대 */
 function cols(id,rows,o){const el=$(id),W=el.clientWidth,H=o.h||230,mx=Math.max(...rows.map(r=>Math.abs(r[1]))),bw=W/rows.length,w=Math.min(56,bw*.62),neg=rows[0][1]<0,plot=H-58,y0=neg?24:H-28;
