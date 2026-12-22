@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>기획예산처, 두 번째 첫해 · Analytics</title>
+<meta name="description" content="1999년과 2026년, 두 번의 기획예산처를 비교하고 재정의 지속가능성과 국가전략기능의 과제를 그림으로 살펴본 개인 분석.">
+<style>
+:root{color-scheme:light;--bg:#F1F4F1;--paper:#fff;--ink:#14201B;--sub:#4A5B52;--line:#D5DED8;--grid:#E6ECE8;--accent:#1F6B4F;--up:#257de0;--dn:#ec4647;--mute:#A9B5AE;
+--sans:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;word-break:keep-all}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(241,244,241,.95);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:7px;padding-bottom:7px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;font-size:13px;color:var(--sub);padding:7px 10px;border-radius:8px}
+nav.top a:hover,nav.top a.on{background:#E0E8E3;color:var(--ink)}nav.top .home{font-weight:700;color:var(--ink)}
+header.h{padding:52px 0 36px}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.15;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+.lead{font-size:clamp(16px,2.2vw,18px);color:var(--sub);max-width:680px;margin:0 0 32px}
+.eq{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 0;font-variant-numeric:tabular-nums}
+.eq div{line-height:1.1}.eq b{display:block;font-size:clamp(30px,5.4vw,50px);letter-spacing:-.03em}.eq small{font-size:13px;color:var(--sub);display:block;margin-bottom:6px}
+.eq .u{color:var(--up)}.eq .d{color:var(--dn)}
+.note{font-size:13px;color:var(--sub);margin:10px 0 0}
+section{padding:44px 0 8px}
+h2{font-size:clamp(23px,3.4vw,31px);line-height:1.3;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 4px;line-height:1.4}
+.dek{color:var(--sub);max-width:720px;margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;min-width:0}
+.cap{font-size:13px;color:var(--sub);margin:0 0 12px}.src{font-size:12px;color:var(--sub);margin:10px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two>.card{margin:0 0 16px}
+@media(max-width:780px){.two{grid-template-columns:1fr;gap:0}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:8px 14px;min-height:40px;cursor:pointer;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+select,input[type=search]{font:inherit;font-size:14px;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:var(--paper);color:var(--ink);max-width:100%}
+input[type=search]{flex:1 1 180px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--sub);margin:0 0 10px}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--sans);fill:var(--ink);font-size:13px}svg .s{fill:var(--sub);font-size:12px}svg .n{font-variant-numeric:tabular-nums;font-weight:600}
+.hit{fill:transparent}.row:hover .hit{fill:rgba(20,32,27,.05)}
+canvas{display:block;width:100%;touch-action:pan-y}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.5;max-width:290px;opacity:0;transition:opacity .1s;font-variant-numeric:tabular-nums}#tip b{display:block}
+ul.f{margin:0;padding-left:18px}ul.f li{margin-bottom:7px}
+.big{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--sub);font-weight:600;white-space:nowrap}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tb td:nth-child(2){min-width:180px}.pu{color:#1b64be;font-weight:600}.pd{color:#c22f30;font-weight:600}
+th button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;min-height:28px}
+.btn{display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:6px 14px;font:inherit;font-size:14px;color:var(--ink);text-decoration:none;cursor:pointer}.btn:hover{background:#EAF0EC}.btn:disabled{opacity:.4;cursor:default}
+footer{padding:40px 0 56px;color:var(--sub);font-size:13px}footer li{margin-bottom:5px}
+.credit{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.logo{font-family:"D-DIN","DIN Alternate","Barlow","Arial Narrow",var(--sans);font-weight:700;letter-spacing:.22em;font-size:15px;color:var(--ink)}.logo sup{color:#D62828;letter-spacing:0}
+footer a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+:root{--accent:#1B4F8F;--a:#257de0;--b:#c8641b;--soft:#EAF1F9}
+.gap{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 0}
+.gap b{display:block;font-size:clamp(28px,5vw,46px);letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}.gap small{font-size:13px;color:var(--sub);display:block;line-height:1.45}
+@media(max-width:560px){.gap{grid-template-columns:1fr;gap:12px}}
+.vs{display:grid;grid-template-columns:104px 1fr 1fr;gap:0 22px}.vs>*{padding:12px 0;border-bottom:1px solid var(--grid);margin:0;font-size:15px;line-height:1.5}
+.vs .k{font-size:13px;color:var(--sub);padding-top:14px}.vs .hd{border-bottom:2px solid var(--ink);font-weight:700;font-size:17px}.vs .hd small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+@media(max-width:640px){.vs{grid-template-columns:1fr 1fr;gap:0 16px}.vs .k{grid-column:1/-1;border:0;padding:12px 0 0}.vs .k:first-child{display:none}.vs p{padding-top:4px}}
+.lv{display:grid;grid-template-columns:minmax(120px,1fr) 168px minmax(0,2fr);gap:4px 22px;align-items:center;padding:13px 0;border-bottom:1px solid var(--grid)}.lv:last-of-type{border:0}
+.lv b{font-size:16px}.lv p{margin:0;font-size:15px;line-height:1.5}.st{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+.st i{width:20px;height:9px;border-radius:3px;background:#DDE5E0}.st i.o{background:var(--accent)}.st span{display:flex;gap:3px}
+@media(max-width:700px){.lv{grid-template-columns:1fr auto}.lv p{grid-column:1/-1}}
+.yr{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:12px}.yr i{font-style:normal;text-align:center;font-size:12px;color:var(--sub);background:#E6ECE8;border-radius:5px;padding:7px 0;transition:background .15s}.yr i.o{background:var(--accent);color:#fff;font-weight:700}
+.stp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}.stp button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px;min-height:64px;cursor:pointer;color:var(--ink);font-weight:700;font-size:15px;line-height:1.35}.stp small{display:block;font-weight:400;font-size:12.5px;color:var(--sub)}
+.stp button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}.stp button[aria-pressed=true] small{color:#D6E3F2}
+@media(max-width:780px){.stp{grid-template-columns:repeat(3,1fr)}}@media(max-width:420px){.stp{grid-template-columns:1fr 1fr}}
+#sd h3{font-size:19px}#sd p{margin:4px 0 0}@media(max-width:780px){#sd{min-height:104px}}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}.key>div{background:var(--accent);color:#fff;border-radius:12px;padding:20px}.key b{display:block;font-size:21px;line-height:1.35;margin-bottom:6px}.key p{margin:0;font-size:15px;color:#E3ECF6}
+@media(max-width:640px){.key{grid-template-columns:1fr;gap:10px}}
+dl.six{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin:14px 0 8px}dl.six div{border-top:1px solid var(--line);padding:12px 0}dl.six dt{font-weight:700}dl.six dd{margin:2px 0 0;font-size:14px;color:var(--sub);line-height:1.5}
+@media(max-width:780px){dl.six{grid-template-columns:1fr 1fr}}@media(max-width:480px){dl.six{grid-template-columns:1fr}}
+.dir{margin:0;padding:0;list-style:none}.dir li{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--grid)}.dir li:last-child{border:0}.dir span{color:var(--sub);font-size:15px}.dir i{font-style:normal;color:var(--accent);font-weight:700;text-align:center}.dir b{font-size:17px;line-height:1.4}.dir b small{display:block;font-weight:400;font-size:14px;color:var(--sub);line-height:1.5}
+@media(max-width:560px){.dir li{grid-template-columns:20px 1fr;gap:2px 8px}.dir span{grid-column:1/-1}.dir i{align-self:start}}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.road>div{border-top:4px solid #B9CBE0;padding:14px 22px 0 0;position:relative}.road>div:before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--paper);border:4px solid #B9CBE0}.road>.on{border-color:var(--accent)}.road>.on:before{border-color:var(--accent);background:var(--accent)}
+.road small{color:var(--sub);font-size:13px}.road ul{margin:8px 0 12px;padding-left:18px}.road li{font-size:15px;margin-bottom:4px}.road p{margin:0;font-size:14px;background:var(--soft);border-radius:8px;padding:9px 12px}.road h3{font-size:19px}
+@media(max-width:700px){.road{grid-template-columns:1fr;gap:26px}.road>div{padding-right:0}}
+</style></head><body>
+<nav class="top" aria-label="페이지 안내"><div class="wrap"><a class="home" href="../">← Analytics</a><a href="#line">78년 계보</a><a href="#two">1기와 2기</a><a href="#first">첫해</a><a href="#money">재정</a><a href="#world">해외</a><a href="#way">발전방향</a><a href="#power">전략기능</a><a href="#road">순서</a></div></nav>
+<header class="h"><div class="wrap"><h1>기획예산처,<br>두 번째 첫해</h1>
+<p class="lead">2026년 1월, 기획예산처가 18년 만에 돌아왔습니다. 예산과 입법은 빠르게 움직였고, 이제 ‘기획’이 시험대에 오릅니다. 1기의 경험과 해외 사례에 비춰 다음 과제를 살펴봤습니다.</p>
+<div class="gap"><div><small>2027년 확정 총지출</small><b>825.0조</b><small>2026년 본예산보다 13.3% 증가</small></div><div><small>2027년 관리재정수지</small><b>−7.8조</b><small>2026년 추경 기준 −107.6조에서 개선</small></div><div><small>2030년 관리재정수지 전망</small><b style="color:#c22f30">−92.1조</b><small>국회예산정책처, 2026년 11월</small></div></div>
+<p class="note">개인이 공개 자료로 만든 분석입니다. 정부 계획이나 소속 기관의 입장이 아닙니다. 단위는 원입니다.</p></div></header>
+<main class="wrap">
+
+<section id="line"><h2>예산과 재무는 세 번 합쳐지고, 세 번 다시 나뉘었습니다</h2>
+<p class="dek">예산을 짜는 기능과 세금·금고를 맡는 기능은 시대에 따라 한 부처에 있기도, 두 부처로 나뉘기도 했습니다. 조직의 형태는 오래 고정되지 않았습니다.</p>
+<div class="card"><div class="lg"><span><i style="background:var(--a)"></i>예산·기획</span><span><i style="background:var(--b)"></i>세제·국고</span><span>붙어 있으면 한 부처</span></div><div id="flow"></div><p class="src">1998년에는 기획예산위원회와 예산청이 먼저 생겼고, 1999년 5월 기획예산처로 합쳐졌습니다. 금융·공공기관 등 다른 기능의 이동은 줄여서 그렸습니다.</p></div></section>
+
+<section id="two"><h2>1기는 정부를 고치려 했고, 2기는 미래를 기획하려 합니다</h2>
+<p class="dek">이름은 같아도 주어진 질문과 손에 쥔 수단이 다릅니다.</p>
+<div class="card"><div class="vs"><p class="k hd"></p><p class="hd">1기<small>1999.5~2008.2</small></p><p class="hd">2기<small>2026.1~</small></p>
+<p class="k">태어난 이유</p><p>외환위기 뒤의 공공개혁</p><p>권한 분산과 중장기 전략</p>
+<p class="k">쥔 수단</p><p>예산, 재정개혁, 행정개혁, 공공기관</p><p>예산·기금, 국가발전전략, 성과관리, 국가채무</p>
+<p class="k">시대의 질문</p><p>정부를 어떻게 효율화할까</p><p>전환기에 무엇에 먼저 투자할까</p>
+<p class="k">남긴 것</p><p>국가재정운용계획, 총액배분 자율편성, 성과관리, 디지털예산회계</p><p>미래대응기금, 교육교부금 개편. 나머지는 아직 쓰는 중</p></div>
+<p class="note">1기의 조직은 9년 만에 통합됐지만 제도는 지금도 쓰입니다. <b>조직보다 규칙이 오래 남았다</b>고 볼 수 있습니다.</p></div></section>
+
+<section id="first"><h2>첫해, 입법과 예산은 앞섰고 기획은 진행 중입니다</h2>
+<p class="dek">출범 때의 기대에 견줘 본 진척입니다. 세 칸 표시는 공개 자료를 바탕으로 한 개인 판단입니다.</p>
+<div class="card" id="lv"></div></section>
+
+<section id="money"><h2>좋아진 지표 뒤에 남는 것은 의무지출입니다</h2>
+<p class="dek">2027년의 개선에는 반도체 세수의 영향이 큽니다. 호황이 지나가도 연금·의료 같은 지출은 남을 가능성이 높습니다.</p>
+<div class="two"><div class="card"><h3>적자는 2027년에 줄었다가 다시 커질 전망입니다</h3><p class="cap">관리재정수지, 조 원</p><div class="lg"><span><i style="background:var(--mute)"></i>정부 예산</span><span><i style="background:var(--a)"></i>국회예산정책처 전망</span></div><div id="c1"></div><p class="src">두 자료의 전제가 달라 추세만 비교해 주세요.</p></div>
+<div class="card"><h3>의무지출은 4년 동안 150조 원 늘어납니다</h3><p class="cap">정부 계획, 조 원 (연평균 8.5% 증가)</p><div id="c2"></div><p class="src">2026년은 본예산. 국회예산정책처는 복지 분야 의무지출이 정부 계획보다 5년간 51.9조 원 많을 것으로 봅니다.</p></div></div>
+<div class="card"><h3>같은 폭을 줄여도 의무지출의 효과가 약 3배입니다</h3><p class="cap">2065년 국가채무비율 전망, GDP 대비 %. 절감 폭을 골라 보세요.</p><div class="ctl"><div class="seg" id="sg" role="group" aria-label="절감 폭"></div></div><div id="c3" aria-live="polite"></div><p class="src">정부 제3차 장기재정전망(2025년 9월)의 민감도 분석. 반도체 호황과 교부금 개편 이전의 전망이라 다시 계산할 필요가 있습니다.</p></div>
+<div class="card"><h3>기금의 샘은 일찍 마를 수 있습니다</h3><p style="margin:0">미래대응기금의 핵심 재원인 추가세수는 2028년 <b>57.3조 원</b>을 끝으로 2029년부터 생기지 않을 것이라는 국회예산정책처 전망이 있습니다. 정부안 기준 기금 사업비의 <b>46.7%</b>는 해마다 반복되는 사업입니다. 정부는 재원이 반도체 경기에 좌우될 수 있다고 설명합니다.</p></div></section>
+
+<section id="world"><h2>기금을 만들어도 지출 규칙은 따로 필요합니다</h2>
+<p class="dek">조직을 나누는 방식보다 규칙과 정기적인 검토가 더 중요해 보입니다.</p>
+<div class="two"><div class="card"><h3>아일랜드: 저축하면서도 상한을 넘겼습니다</h3><p class="cap">2025년 순지출 증가율, %</p><div id="c4"></div><p class="src">아일랜드는 법인세 횡재를 기금에 매년 GDP의 0.8%씩 쌓습니다. 예산 기능이 둘로 나뉘고 특정 산업의 세수에 기댄다는 점이 한국과 닮았습니다.</p></div>
+<div class="card"><h3>OECD 35개국 중 20개국은 매년 지출을 검토합니다</h3><p class="cap">2023년 조사, 점 하나가 한 나라</p><div id="c5"></div><p class="src">OECD는 지출검토를 모든 부처를 같은 비율로 줄이는 방식의 대안으로 봅니다.</p></div></div></section>
+
+<section id="way"><h2>심사하는 힘에서 우선순위를 정하는 힘으로</h2>
+<p class="dek">세부사업은 부처에 더 맡기고, 기획예산처는 총량과 우선순위에 집중하는 방향을 생각해 봤습니다.</p>
+<div class="card"><ol class="dir">
+<li><span>재원 없는 장기 비전</span><i aria-hidden="true">→</i><b>재원이 붙은 전략<small>과제마다 5년 소요, 재원, 줄일 사업을 함께 적습니다.</small></b></li>
+<li><span>해마다 같은 비율로 감축</span><i aria-hidden="true">→</i><b>분야별 지출검토<small>매년 두세 분야를 부처와 함께 깊이 살펴봅니다.</small></b></li>
+<li><span>세부사업 중심 심사</span><i aria-hidden="true">→</i><b>자율과 결과 책임<small>한도를 지키고 성과를 공개한 부처부터 심사를 줄입니다.</small></b></li>
+<li><span>자동으로 늘어나는 의무지출</span><i aria-hidden="true">→</i><b>인구·소득에 맞춘 조정<small>취약계층의 최저 보장선과 국회 재검토를 함께 둡니다.</small></b></li>
+<li><span>자료를 찾고 정리하는 시간</span><i aria-hidden="true">→</i><b>기획에 쓰는 시간<small>AI 도입 성과를 건수가 아닌 줄어든 시간으로 잽니다.</small></b></li></ol></div></section>
+
+<section id="power"><h2>전략은 지출한도보다 먼저 와야 합니다</h2>
+<p class="dek">핀란드는 미래전략 제도를 잘 갖췄지만, OECD는 협의기구에 공식 결정권이 거의 없다고 진단했습니다. 전략이 예산을 바꾸려면 권한과 재원이 필요합니다.</p>
+<div class="key"><div><b>따르거나, 이유를 설명하거나</b><p>지출한도를 정하기 전에 전략 의견을 냅니다. 받아들이지 않으면 사유를 문서로 남깁니다.</p></div><div><b>먼저 떼어 두는 전략 재원</b><p>2027년 정부안 재량지출의 1%면 약 3.9조 원입니다. 새 돈이 아니라 지출검토로 줄인 재원에서 마련합니다.</p></div></div>
+<dl class="six"><div><dt>법적 기반</dt><dd>5년 주기 갱신과 국회 보고</dd></div><div><dt>결정 회의</dt><dd>재정전략회의 전에 우선순위 확정</dd></div><div><dt>과제 조직</dt><dd>난제별 전략·예산·부처 공동팀</dd></div><div><dt>사람</dt><dd>2~3년 근무 보장과 승진 경로</dd></div><div><dt>지식 기반</dt><dd>인구·성장·세수·지출 공통 모형</dd></div><div><dt>지속성</dt><dd>여야 논의 창구, 미래세대 영향평가</dd></div></dl>
+<div class="card" style="margin-top:14px"><h3>전략이 예산으로 들어가는 1년</h3><p class="cap">단계를 누르면 할 일이 나옵니다.</p><div class="yr" id="yr" aria-hidden="true"></div><div class="stp" id="stp"></div><div id="sd" aria-live="polite"></div></div></section>
+
+<section id="road"><h2>세수가 좋을 때 규칙부터 만듭니다</h2>
+<p class="dek">여유가 있을 때 만드는 규칙이 저항도 비용도 적을 수 있습니다.</p>
+<div class="card" style="padding-top:28px"><div class="road"><div class="on"><small>2027년</small><h3>규칙을 만든다</h3><ul><li>기금 적립·인출 규칙</li><li>전략·예산 연결표</li><li>전략 5년 갱신 법제화</li></ul><p><b>통과 기준</b><br>추가세수가 0원일 때의 재원표 공개</p></div><div><small>2028~2029년</small><h3>배분 방식을 바꾼다</h3><ul><li>분야별 지출검토 정례화</li><li>부처 자율편성 확대</li><li>의무지출 개편 시행</li></ul><p><b>통과 기준</b><br>검토 결과가 지출한도에 반영</p></div><div><small>2030년 이후</small><h3>제도로 굳힌다</h3><ul><li>장기전망 정례 갱신</li><li>독립적인 추계 검증</li><li>2045 전략 첫 갱신</li></ul><p><b>통과 기준</b><br>다음 정부도 같은 절차 사용</p></div></div></div>
+<div class="card"><h3>다르게 볼 수도 있습니다</h3><ul class="f"><li>1년은 짧습니다. 1기의 대표 제도도 출범 5년 뒤인 2004년에야 도입됐습니다.</li><li>적극재정이 성장률을 높이면 채무비율이 내려갈 수 있습니다. 2027년 지표는 이 주장과 어긋나지 않지만, 호황이 꺾인 뒤에야 검증됩니다.</li><li>전략과 예산을 함께 쥐면 권한이 더 커질 수 있습니다. 미반영 사유 공개와 부처 자율 확대가 함께 필요한 이유입니다.</li></ul></div></section>
+</main>
+<footer><div class="wrap"><h3>자료와 방법</h3><ul>
+<li>조직 연혁: <a href="https://mofe.go.kr/mi/gnrsts/his.do?menuNo=9040300">재정경제부 연혁</a>, <a href="https://encykorea.aks.ac.kr/Article/E0008498">한국민족문화대백과사전</a>. 1기 재정개혁: <a href="https://epts.kdi.re.kr/archive/frwdHist/view2?EPIC_NUM=72111">기획예산처(2005)</a></li>
+<li>2027년 예산: <a href="https://www.nabo.go.kr/board/file/down.do?fid=33319788">국회예산정책처</a>. 중기 전망: <a href="https://www.goodkyung.com/news/articleView.html?idxno=293208">굿모닝경제</a>. 의무지출: <a href="https://www.mpb.go.kr/web/main/file/download/uu/fbc78e17e2404bc2b19f740273b20981">2026~2030년 국가재정운용계획</a></li>
+<li>장기 전망: <a href="https://www.asiae.co.kr/article/2025090315031947338">아시아경제</a>. 추가세수: <a href="https://www.newstong.co.kr/view3.aspx?seq=14785193">연합뉴스</a>. 교부금: <a href="https://www.edupress.kr/news/articleView.html?idxno=30709">에듀프레스</a>. 2045 전략: <a href="https://m.etoday.co.kr/news/view/2603933">이투데이</a>. 성과평가: <a href="https://www.etoday.co.kr/news/view/2663407">이투데이</a></li>
+<li>아일랜드: <a href="https://theirishwire.com/ireland-corporation-tax-concentration/">The Irish Wire</a>. 지출검토: <a href="https://www.oecd.org/en/topics/spending-reviews.html">OECD</a>. 핀란드: <a href="https://www.oecd.org/en/publications/anticipatory-innovation-governance-model-in-finland_a31e7a9a-en/full-report/component-11.html">OECD</a></li>
+<li>재량지출 약 394조 원은 2027년 정부안 총지출 820.9조 원에서 의무지출 426.8조 원을 뺀 값입니다. 일부 자료는 원문 대신 검색 발췌로 확인했습니다. 발전방향, 시한, 통과 기준은 개인 제안입니다. 2026년 12월 22일 기준.</li></ul>
+<div class="credit"><div class="logo">LLOYD'S BALCONY LAB<sup>*</sup></div><div>*아직 실험 중</div><div>with claude · GitHub(<a href="https://github.com/lloydknam">@lloydknam</a>)</div></div></div></footer>
+<div id="tip" role="status"></div>
+<script>
+
+const $=s=>document.querySelector(s),tip=$('#tip'),mn=v=>(v<0?'−':'')+Math.abs(v).toFixed(1);
+const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=Math.max(8,e.clientX-r.width-14);if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'};
+addEventListener('scroll',()=>tip.style.opacity=0,{passive:true});
+function bind(el){el.querySelectorAll('[data-t]').forEach(n=>{const f=e=>show(e,n.dataset.t);n.onpointermove=f;n.onpointerdown=f;n.onpointerleave=()=>tip.style.opacity=0})}
+/* 계보: 두 기능의 띠. 통합 시기에는 붙고 분리 시기에는 벌어진다 */
+const P=[[1948,1954,0,'기획처','재무부'],[1954,1961,1,'재무부'],[1961,1994.9,0,'경제기획원','재무부'],[1994.9,1998.2,1,'재정경제원'],[1998.2,2008.2,0,'기획예산처 1기','재정경제부'],[2008.2,2026,1,'기획재정부'],[2026,2028.6,0,'2기','재정경제부']];
+function flow(){const el=$('#flow'),W=el.clientWidth,v=W<640,T=16,near=T/2,far=v?26:28,len=v?620:W-24,o=v?14:12,mid=v?48:88,p=t=>o+(t-1948)/80.6*len,xy=(t,d)=>v?`${mid+d} ${p(t)}`:`${p(t)} ${mid+d}`;
+ const path=s=>{let d='';P.forEach((q,i)=>{const c=s*(q[2]?near:far);if(!i)d='M'+xy(q[0],c);else{const pc=s*(P[i-1][2]?near:far),t=q[0],a=1;d+=`L${xy(t-a,pc)}C${xy(t,pc)} ${xy(t,c)} ${xy(t+a,c)}`}});return d+'L'+xy(2028.6,s*far)};
+ const H=v?len+28:180;let g=`<path d="${path(-1)}" fill="none" stroke="var(--a)" stroke-width="${T}"/><path d="${path(1)}" fill="none" stroke="var(--b)" stroke-width="${T}"/>`;
+ P.forEach((q,i)=>{const [a,b,m,n1,n2]=q,c=p((a+b)/2),yr=Math.floor(a),last=i==6,one=n1.includes('기')&&(i==4||last);
+  if(v){const y=last?c-2:c+4;g+=`<text x="92" y="${i==3?c+4:y}" style="font-weight:${one?800:600};font-size:14px">${last?'기획예산처 2기':n1}${n2?' · '+n2:''}</text>`+(b-a>5?`<text class="s" x="92" y="${y+17}">${yr}${last?'~':'~'+Math.floor(b)}${m?' 한 부처':' 두 부처'}</text>`:`<text class="s" x="${W-4}" y="${y}" text-anchor="end">${last?'2026~':yr+'~'+Math.floor(b)}</text>`)}
+  else{const an=last?'end':'middle',x=last?p(2028.6):c;
+   if(i==3)g+=`<line x1="${x}" x2="${x}" y1="28" y2="${mid-T-3}" stroke="var(--sub)"/>`;g+=`<text x="${x}" y="${i==3?22:m?mid-near-20:mid-far-18}" text-anchor="${an}" style="font-weight:${one?800:600}">${last?'기획예산처 2기':n1}</text>`;if(n2&&!last)g+=`<text x="${x}" y="${mid+far+26}" text-anchor="${an}">${n2}</text>`;if(last)g+=`<text x="${x}" y="${mid+far+26}" text-anchor="end">${n2}</text>`;
+   g+=`<text class="s" x="${p(a)}" y="172" text-anchor="${i==3&&W<900?'end':i==0||(i==4&&W<900)?'start':'middle'}">${yr}</text>`}});
+ el.innerHTML=`<svg role="img" aria-label="예산 기능과 재무 기능이 1954, 1994, 2008년에 합쳐지고 1961, 1998, 2026년에 나뉜 흐름" viewBox="0 0 ${W} ${H}" height="${H}">${g}</svg>`}
+/* 세로 막대 */
+function cols(id,rows,o){const el=$(id),W=el.clientWidth,H=o.h||230,mx=Math.max(...rows.map(r=>Math.abs(r[1]))),bw=W/rows.length,w=Math.min(56,bw*.62),neg=rows[0][1]<0,plot=H-58,y0=neg?24:H-28;
+ el.innerHTML=`<svg role="img" aria-label="${o.a}" viewBox="0 0 ${W} ${H}" height="${H}">`+rows.map((r,i)=>{const h=Math.abs(r[1])/mx*plot,x=i*bw+(bw-w)/2,c=i*bw+bw/2,k=Math.min(4,h);
+ const d=neg?`M${x} ${y0}h${w}v${h-k}q0 ${k} ${-k} ${k}h${2*k-w}q${-k} 0 ${-k} ${-k}z`:`M${x} ${y0}v${k-h}q0 ${-k} ${k} ${-k}h${w-2*k}q${k} 0 ${k} ${k}v${h-k}z`;
+ return `<g data-t="<b>${r[0]}</b>${mn(r[1])}조 원${r[3]?'<br>'+r[3]:''}"><rect x="${i*bw}" width="${bw}" height="${H}" fill="transparent"/><path d="${d}" fill="${r[2]}"/><text class="n" x="${c}" y="${neg?y0+h+18:y0-h-8}" text-anchor="middle">${mn(r[1])}</text><text class="s" x="${c}" y="${neg?14:H-8}" text-anchor="middle">${r[0]}</text></g>`}).join('')+`<line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--mute)"/></svg>`;bind(el)}
+/* 가로 막대 */
+function rows(id,a,mx,lab){const el=$(id),W=el.clientWidth,rh=50;el.innerHTML=`<svg role="img" aria-label="${lab}" viewBox="0 0 ${W} ${a.length*rh}" height="${a.length*rh}">`+a.map((r,i)=>{const w=r[1]/mx*(W-62),y=i*rh;return `<text x="0" y="${y+14}">${r[0]}</text><rect x="0" y="${y+21}" width="${w}" height="16" rx="4" fill="${r[2]}"/><rect x="0" y="${y+21}" width="4" height="16" fill="${r[2]}"/><text class="n" x="${w+8}" y="${y+34}">${r[1].toFixed(1)}%</text>`}).join('')+'</svg>'}
+let ct=15;const S={5:[150.3,138.7],15:[138.6,105.4]};
+function deb(){$('#sg').innerHTML=[5,15].map(k=>`<button data-k="${k}" aria-pressed="${k==ct}">${k}% 절감</button>`).join('');rows('#c3',[['현행 유지',156.3,'var(--mute)'],[`재량지출 ${ct}% 절감 (−${(156.3-S[ct][0]).toFixed(1)}%p)`,S[ct][0],'#7fb0ea'],[`의무지출 ${ct}% 절감 (−${(156.3-S[ct][1]).toFixed(1)}%p)`,S[ct][1],'var(--a)']],156.3,'2065년 국가채무비율 비교')}
+$('#sg').onclick=e=>{const b=e.target.closest('button');if(b){ct=+b.dataset.k;deb();$(`#sg [data-k="${ct}"]`).focus()}};
+function dots(){const el=$('#c5'),W=el.clientWidth,G=[['매년 실시',20,'var(--a)'],['주기적 실시',9,'#7fb0ea'],['시범 실시',5,'#c9dcf3'],['쓰지 않음',1,'none']];let y=0,g='';const n=10,s=Math.min(24,(W-108)/n);G.forEach(q=>{g+=`<text x="0" y="${y+15}">${q[0]} <tspan style="font-weight:700">${q[1]}</tspan></text>`;for(let i=0;i<q[1];i++)g+=`<circle cx="${112+(i%n)*s}" cy="${y+10+Math.floor(i/n)*s}" r="${s*.36}" fill="${q[2]}" ${q[2]=='none'?'stroke="var(--sub)" stroke-width="1.5"':''}/>`;const r=Math.ceil(q[1]/n);y+=r*s+14});el.innerHTML=`<svg role="img" aria-label="매년 20개국, 주기적 9개국, 시범 5개국, 쓰지 않음 1개국" viewBox="0 0 ${W} ${y}" height="${y}">${g}</svg>`}
+$('#lv').innerHTML=[['재정 구조개혁',3,'진척','교육교부금의 내국세 20.79% 연동을 55년 만에 끝냈습니다. 교육 현장의 신뢰를 얻는 일이 남았습니다.'],['미래 투자 재원',3,'진척','미래대응기금을 만들었습니다. 재원이 일시적일 수 있어 적립·인출 규칙이 필요합니다.'],['예산의 적기 처리',3,'진척','2년 연속 법정 기한을 지켰습니다. 결산과 예산 심사를 잇는 일이 다음 과제입니다.'],['성과관리',2,'진행 중','민간 전문가들이 2,700여 개 사업을 평가합니다. 평가가 예산을 얼마나 바꿨는지 보여 줄 차례입니다.'],['국가 기획',2,'진행 중','2045 국가발전전략을 마무리하고 있습니다. 5년 계획과 해마다의 예산에 연결돼야 힘이 생깁니다.'],['부처 자율과 역할 분담',1,'남은 과제','재정경제부와의 역할 구분, 부처의 편성 자율을 더 다듬을 여지가 있습니다.']].map(r=>`<div class="lv"><b>${r[0]}</b><div class="st"><span aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=r[1]?'o':''}"></i>`).join('')}</span>${r[2]}</div><p>${r[3]}</p></div>`).join('');
+const Y=[[1,2,'난제 선정','전략 부서가 국가 난제 3~5개와 줄일 분야를 함께 제안합니다.'],[3,3,'지침 반영','예산편성지침에 우선순위와 전략 재원의 규모를 적습니다.'],[4,5,'한도 결정','재정전략회의에서 분야별 지출한도와 함께 정합니다. 받아들이지 않은 의견은 사유를 남깁니다.'],[6,8,'공동 심사','전략과제는 전략 부서와 예산 부서가 함께 심사합니다.'],[9,9,'국회 제출','예산안에 과제별 재원과 성과목표를 담은 이행서를 붙입니다.'],[12,12,'점검','확정 예산이 전략을 얼마나 반영했는지 공개하고, 다음 해 난제를 고칩니다.']];let sp=2;const ml=q=>q[0]==q[1]?q[0]+'월':q[0]+'~'+q[1]+'월';
+function step(){const q=Y[sp];$('#yr').innerHTML=Array.from({length:12},(_,i)=>`<i class="${i+1>=q[0]&&i+1<=q[1]?'o':''}">${i+1}</i>`).join('');$('#stp').innerHTML=Y.map((r,i)=>`<button data-i="${i}" aria-pressed="${i==sp}"><small>${ml(r)}</small>${r[2]}</button>`).join('');$('#sd').innerHTML=`<h3>${ml(q)}, ${q[2]}</h3><p>${q[3]}</p>`}
+$('#stp').onclick=e=>{const b=e.target.closest('button');if(b){sp=+b.dataset.i;step();$(`#stp [data-i="${sp}"]`).focus()}};step();
+function all(){flow();cols('#c1',[['2026 추경',-107.6,'var(--mute)'],['2027 확정',-7.8,'var(--mute)'],['2028',-41.8,'var(--a)'],['2029',-78.3,'var(--a)'],['2030',-92.1,'var(--a)']],{a:'관리재정수지 2026년 -107.6조에서 2027년 -7.8조로 줄고 2030년 -92.1조로 확대'});
+cols('#c2',[['2026',387.7],['2027',426.8],['2028',471.9],['2029',511.8],['2030',537.9]].map((r,i,a)=>[...r,'var(--a)',i?`전년보다 ${(r[1]-a[i-1][1]).toFixed(1)}조 원 증가`:'']),{a:'의무지출 2026년 387.7조에서 2030년 537.9조로 증가',h:252});deb();rows('#c4',[['정한 상한',5.1,'var(--mute)'],['실제 증가율',9.3,'var(--a)']],9.3,'상한 5.1%, 실제 9.3%');dots()}
+all();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;all()}});
+const ln=[...document.querySelectorAll('nav.top a[href^="#"]')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ln.forEach(l=>l.classList.toggle('on',l.hash=='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script></body></html>
