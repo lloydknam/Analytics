@@ -1,20 +1,20 @@
 {
-  "updated_at_utc": "2026-12-21",
+  "updated_at_utc": "2026-12-22",
   "fred_status": "OK",
   "ecos_status": "Invalid ECOS_SERIES_JSON: Expecting value: line 1 column 1 (char 0)",
   "fred": [
     {
       "name": "US 10Y Treasury",
       "series": "DGS10",
-      "date": "2026-12-17",
-      "value": 4.99,
+      "date": "2026-12-18",
+      "value": 4.98,
       "unit": "%",
       "source": "FRED"
     },
     {
       "name": "US 2Y Treasury",
       "series": "DGS2",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "value": 4.81,
       "unit": "%",
       "source": "FRED"
