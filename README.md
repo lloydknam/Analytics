@@ -9,6 +9,7 @@
 | [youth-employment/](youth-employment/) | 청년 고용 히스토리컬 통계 (CSV 데이터셋, 검사 스크립트, Chart.js 뷰어) |
 | [IMF30/](IMF30/) | IMF 외환위기 30주년 기획보도 페이지 (위기 연표, 외환보유액·환율, 30대 그룹 생존지도, 금융기관 퇴출 점그래프, 사회 지표, 나의 1997 계산기). 데이터는 `IMF30/data/imf30.json` |
 | [budget-2027/](budget-2027/) | 2027년 예산 정부안 대비 국회 확정안 비교 (열린재정 세부사업 10,702행, 버블 지도·이관 흐름·감액 구성·검색 표). `scripts/build.py` → `scripts/layout.js` 순으로 데이터 생성 |
+| [minsaeng-2027/](minsaeng-2027/) | 온기 한 바퀴: 2027년 확정예산으로 짜 본 내수 회복 패키지 구상 (진단, 네 가지 연결, 소비효과 계산, 실행 순서) |
 | [bondyield-3d/](bondyield-3d/) | 국채금리 3D 그래프 (Plotly). `econ-dashboard/`에 공식 거시지표 수집 결과 포함 |
 
 ## 규칙

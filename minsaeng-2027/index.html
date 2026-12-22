@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>온기 한 바퀴 · 2027 확정예산으로 짜 본 내수 회복 패키지 · Analytics</title>
+<meta name="description" content="수출 호황의 온기가 내수로 이어지지 않는 네 지점을 2027년 확정예산 24.5조 원으로 잇는 개인 정책 구상.">
+<style>
+:root{color-scheme:light;--bg:#F1F4F1;--paper:#fff;--ink:#14201B;--sub:#4A5B52;--line:#D5DED8;--grid:#E6ECE8;--accent:#1F6B4F;--up:#257de0;--dn:#ec4647;--mute:#A9B5AE;
+--sans:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;word-break:keep-all}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(241,244,241,.95);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:7px;padding-bottom:7px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;font-size:13px;color:var(--sub);padding:7px 10px;border-radius:8px}
+nav.top a:hover,nav.top a.on{background:#E0E8E3;color:var(--ink)}nav.top .home{font-weight:700;color:var(--ink)}
+header.h{padding:52px 0 36px}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.15;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+.lead{font-size:clamp(16px,2.2vw,18px);color:var(--sub);max-width:680px;margin:0 0 32px}
+.eq{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 0;font-variant-numeric:tabular-nums}
+.eq div{line-height:1.1}.eq b{display:block;font-size:clamp(30px,5.4vw,50px);letter-spacing:-.03em}.eq small{font-size:13px;color:var(--sub);display:block;margin-bottom:6px}
+.eq .u{color:var(--up)}.eq .d{color:var(--dn)}
+.note{font-size:13px;color:var(--sub);margin:10px 0 0}
+section{padding:44px 0 8px}
+h2{font-size:clamp(23px,3.4vw,31px);line-height:1.3;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 4px;line-height:1.4}
+.dek{color:var(--sub);max-width:720px;margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;min-width:0}
+.cap{font-size:13px;color:var(--sub);margin:0 0 12px}.src{font-size:12px;color:var(--sub);margin:10px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two>.card{margin:0 0 16px}
+@media(max-width:780px){.two{grid-template-columns:1fr;gap:0}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:8px 14px;min-height:40px;cursor:pointer;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+select,input[type=search]{font:inherit;font-size:14px;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:var(--paper);color:var(--ink);max-width:100%}
+input[type=search]{flex:1 1 180px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--sub);margin:0 0 10px}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--sans);fill:var(--ink);font-size:13px}svg .s{fill:var(--sub);font-size:12px}svg .n{font-variant-numeric:tabular-nums;font-weight:600}
+.hit{fill:transparent}.row:hover .hit{fill:rgba(20,32,27,.05)}
+canvas{display:block;width:100%;touch-action:pan-y}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.5;max-width:290px;opacity:0;transition:opacity .1s;font-variant-numeric:tabular-nums}#tip b{display:block}
+ul.f{margin:0;padding-left:18px}ul.f li{margin-bottom:7px}
+.big{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--sub);font-weight:600;white-space:nowrap}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tb td:nth-child(2){min-width:180px}.pu{color:#1b64be;font-weight:600}.pd{color:#c22f30;font-weight:600}
+th button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;min-height:28px}
+.btn{display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:6px 14px;font:inherit;font-size:14px;color:var(--ink);text-decoration:none;cursor:pointer}.btn:hover{background:#EAF0EC}.btn:disabled{opacity:.4;cursor:default}
+footer{padding:40px 0 56px;color:var(--sub);font-size:13px}footer li{margin-bottom:5px}
+.credit{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.logo{font-family:"D-DIN","DIN Alternate","Barlow","Arial Narrow",var(--sans);font-weight:700;letter-spacing:.22em;font-size:15px;color:var(--ink)}.logo sup{color:#D62828;letter-spacing:0}
+footer a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--accent:#B4551A;--teal:#0F766E}
+.gap{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 0}
+.gap b{display:block;font-size:clamp(28px,5vw,46px);letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}.gap small{font-size:13px;color:var(--sub);display:block;line-height:1.45}
+@media(max-width:560px){.gap{grid-template-columns:1fr;gap:12px}}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.loop button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:14px;cursor:pointer;color:var(--ink);min-height:112px}
+.loop button b{display:block;font-size:18px;line-height:1.3}.loop button span{display:block;font-size:13px;color:var(--sub);line-height:1.45;margin-top:4px}
+.loop button em{display:block;font-style:normal;font-weight:700;font-size:15px;margin-top:8px;color:var(--teal)}
+.loop button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.loop button[aria-pressed=true] span{color:#C9D5CE}.loop button[aria-pressed=true] em{color:#7FE0D3}
+@media(max-width:780px){.loop{grid-template-columns:1fr 1fr}}
+.pk{display:grid;grid-template-columns:1.05fr .95fr;gap:26px}@media(max-width:780px){.pk{grid-template-columns:1fr;gap:16px}}
+.pk h4{font-size:15px;margin:0 0 6px}.pk ul{margin:0 0 14px;padding-left:18px}.pk li{margin-bottom:7px;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:36px}
+.res{display:flex;flex-wrap:wrap;gap:8px 34px;margin:10px 0}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:780px){.cal{grid-template-columns:1fr 1fr}}@media(max-width:480px){.cal{grid-template-columns:1fr}}
+.cal>div{border-top:3px solid var(--teal);padding-top:10px}.cal ul{margin:6px 0 0;padding-left:17px}.cal li{font-size:14px;margin-bottom:6px}
+table td:first-child{font-weight:600;min-width:92px}
+</style></head><body>
+<nav class="top" aria-label="페이지 안내"><div class="wrap"><a class="home" href="../">← Analytics</a><a href="#why">진단</a><a href="#pack">네 가지 연결</a><a href="#who">사람별 경로</a><a href="#calc">소비효과 계산</a><a href="#when">실행 순서</a><a href="#check">점검판</a><a href="#risk">위험</a></div></nav>
+<header class="h"><div class="wrap"><h1>온기 한 바퀴</h1>
+<p class="lead">수출은 좋은데 동네는 왜 차가울까요. 새 돈을 더하지 않고, 이미 확정된 2027년 예산 24.5조 원을 서로 이어 내수를 돌리는 방안을 구상해 봤습니다.</p>
+<div class="gap"><div><small>2027년 정부 성장 전망</small><b>+3.9%</b><small>반도체 중심 수출·투자 호조</small></div><div><small>2026년 3분기 가계 실질소득</small><b class="d" style="color:var(--dn)">−2.1%</b><small>2024년 1분기 이후 첫 감소</small></div><div><small>같은 분기 하위 20% 근로소득</small><b style="color:var(--dn)">−9.2%</b><small>상위 20%는 +4.9%</small></div></div>
+<p class="note">개인이 공개 자료로 만든 정책 구상입니다. 정부 계획이나 소속 기관의 입장이 아닙니다.</p></div></header>
+<main class="wrap">
+<section id="why"><h2>소비가 줄었다기보다, 위쪽에 쏠렸습니다</h2>
+<p class="dek">가구당 실질 소비는 제자리였습니다. 늘어난 명목 소비의 약 4분의 3은 상위 20% 가구에서 나왔습니다. 수출 온기가 벌이와 여윳돈을 거쳐 동네로 가는 길이 중간에서 끊긴 모습에 가깝습니다.</p>
+<div class="two"><div class="card"><h3>벌이가 갈라졌습니다</h3><p class="cap">2026년 3분기, 전년 같은 분기 대비 %</p><div class="lg"><span><i style="background:var(--dn)"></i>하위 20%</span><span><i style="background:var(--up)"></i>상위 20%</span></div><div id="c1"></div><p class="src">총소득에는 2025년 소비쿠폰의 기저효과가 섞여 있습니다. 근로소득은 쿠폰과 무관합니다.</p></div>
+<div class="card"><h3>빚은 약한 곳에 몰렸습니다</h3><p class="cap">2026년 2분기 자영업자 대출 연체율, %</p><div id="c2"></div><p class="src">취약 자영업자는 저소득이거나 저신용인 다중채무자로 41만 1천 명입니다. 연체한 취약 자영업자의 82.3%가 다음 분기에도 연체 상태였습니다.</p></div>
+<div class="card"><h3>소비지원은 지방에서 더 들었습니다</h3><p class="cap">2025년 소비쿠폰 사용처의 매출 증대 효과, %</p><div id="c3"></div><p class="src">한국은행 추정. 효과는 1차 지급 뒤 두 달, 2차 뒤 한 달쯤 이어졌습니다.</p></div>
+<div class="card"><h3>청년은 일터에 못 들어가고 있습니다</h3><div class="big">43.2%</div><p>2026년 11월 청년층 고용률입니다. 1년 전보다 1.1%p 낮고 31개월째 떨어졌습니다. 같은 달 30대 고용률은 82.0%로 역대 최고였습니다.</p><p class="src">일할 능력보다 첫 진입의 문제일 가능성을 보여 줍니다.</p></div></div></section>
+
+<section id="pack"><h2>끊긴 네 곳을 확정예산으로 잇습니다</h2>
+<p class="dek">일감이 벌이가 되고, 벌이가 여윳돈이 되고, 여윳돈이 동네 소비가 되어 다시 일감을 만듭니다. 칸을 누르면 쓸 예산과 바꿀 규칙이 나옵니다.</p>
+<div class="loop" id="loop"></div><div class="card" id="pk" aria-live="polite"></div>
+<div class="card"><h3>정부 「3대 민생 프로젝트」와는 이렇게 다릅니다</h3><p>정부는 2026년 12월 22일 일자리 11.5조, 서민금융 3.7조, 주거 35조 원의 50조 원 계획을 발표했습니다. 이 구상은 그 위에 얹는 <b>연결 규칙</b>입니다. 50조 원의 70%가 주거인 만큼, 비어 있는 동네 일감과 소비 쪽을 보완하고 일자리와 금융을 한 창구로 묶는 데 집중했습니다.</p><p class="src">24.5조 원 가운데 일자리·금융·주거급여 등은 정부의 50조 원과 겹칩니다. 더해서 읽으면 안 됩니다.</p></div></section>
+
+<section id="who"><h2>한 사람이 지나가는 길로 보면</h2><p class="dek">사업별로 신청하게 두지 않고, 다음 단계가 자동으로 안내되게 합니다.</p>
+<div class="card"><div class="tw"><table><thead><tr><th>누구</th><th>첫 한 달</th><th>석 달 안</th><th>1년 안</th></tr></thead><tbody>
+<tr><td>폐업을 고민하는 식당 사장</td><td>채무조정과 폐업 상담을 한 번에 접수</td><td>빚 상환 조정, 점포 정리 지원, 훈련 시작</td><td>지역 일자리로 재취업하거나 업종을 바꿔 재창업</td></tr>
+<tr><td>졸업 뒤 쉬고 있는 청년</td><td>학교·고용센터가 먼저 연락</td><td>지역 기업에서 유급 일경험</td><td>같은 기업 채용 시 도약장려금으로 연결</td></tr>
+<tr><td>지방의 저소득 어르신 가구</td><td>기초연금·에너지바우처 누락 확인</td><td>노인일자리로 장보기·돌봄 지원 활동</td><td>동네 상점에서 쓰는 소비가 상권 매출로</td></tr>
+<tr><td>일감이 끊긴 동네 시공업체</td><td>학교·복합센터 공사 물량표 공개</td><td>방학에 맞춰 소규모 공사 착수</td><td>지역 인력 채용 실적을 다음 배정에 반영</td></tr></tbody></table></div></div></section>
+
+<section id="calc"><h2>소비지원, 누구에게 가면 얼마나 늘까요</h2><p class="dek">한국은행이 추정한 한계소비성향을 넣은 간단한 계산입니다. 같은 1조 원이라도 받는 사람에 따라 새로 생기는 소비가 다릅니다.</p>
+<div class="card"><label for="rg"><b>1조 원 중 하위 20%에게 가는 몫: <span id="rv">20</span>%</b></label><input type="range" id="rg" min="0" max="100" step="5" value="20"><p class="cap">나머지는 상위 20%에게 간다고 가정한 양 끝 비교입니다.</p>
+<div class="res"><div><span class="cap">새로 생기는 소비</span><div class="big" id="ro"></div></div><div><span class="cap">모두 상위 20%에게 줄 때보다</span><div class="big" id="rd"></div></div></div><div id="c4"></div>
+<p class="note">대상을 완전히 바꿔도 차이는 1조 원당 800억 원입니다. 의미는 있지만 크지 않습니다. 소비지원만으로는 내수를 돌리기 어렵고, 벌이와 빚을 함께 다뤄야 한다고 본 이유입니다.</p><p class="src">하위 20% 0.25, 상위 20% 0.17. 소비쿠폰 설문 기반 추정치라 할인 방식인 지역사랑상품권에 그대로 적용하기는 어렵습니다.</p></div></section>
+
+<section id="when"><h2>1년 치 실행 순서</h2><p class="dek">세출예산의 75%가 상반기에 배정됐습니다. 앞에서는 속도를 내고, 뒤에서는 성과를 보고 옮깁니다.</p>
+<div class="card"><div class="cal"><div><h3>1분기 · 연결</h3><ul><li>채무조정·폐업·취업 공동 접수 시작</li><li>학교·복합센터 물량표 공개</li><li>설 명절 뒤 비수기에 지방 상품권 집중</li></ul></div><div><h3>2분기 · 착수</h3><ul><li>여름방학 공사 계약 마무리</li><li>일드림과 도약장려금 연계</li><li>4월 경제전망에 맞춰 첫 점검</li></ul></div><div><h3>3분기 · 이동</h3><ul><li>실적이 낮은 곳의 남은 물량을 조정</li><li>8월 전망과 2028년 예산안에 결과 반영</li><li>추석 전후 소비 시점 분산</li></ul></div><div><h3>4분기 · 판정</h3><ul><li>한시 사업을 계속, 축소, 종료로 구분</li><li>효과 자료를 공개</li><li>국회 심의에서 근거로 활용</li></ul></div></div></div></section>
+
+<section id="check"><h2>집행률 대신 이 다섯 가지를 봅니다</h2><p class="dek">돈을 얼마나 썼는지보다 온기가 다음 칸으로 넘어갔는지를 확인합니다. 목표치는 관계부처가 기준선을 맞춘 뒤 정하는 것이 맞아 비워 두었습니다.</p>
+<div class="card"><div class="tw"><table><thead><tr><th>연결</th><th>지표</th><th>출발점</th><th>나빠지면</th></tr></thead><tbody>
+<tr><td>일감</td><td>지역업체 수주와 지역 인력 비율</td><td>기준선 조사 필요</td><td>발주 단위와 자격 조건 재검토</td></tr><tr><td>벌이</td><td>하위 20% 근로소득 증감</td><td>−9.2%</td><td>일경험 물량을 채용 연계형으로 전환</td></tr><tr><td>벌이</td><td>청년 고용률</td><td>43.2%</td><td>비재학 청년 우선 배정 확대</td></tr><tr><td>여윳돈</td><td>취약 자영업자 연체지속률</td><td>82.3%</td><td>융자보다 채무조정 비중 확대</td></tr><tr><td>소비</td><td>비수도권 가맹점 매출</td><td>기준선 조사 필요</td><td>할인율과 지급 시점 조정</td></tr></tbody></table></div></div></section>
+
+<section id="risk"><h2>먼저 풀어야 할 것들</h2><div class="card"><ul class="f">
+<li><b>목적 외로 쓸 수 없습니다.</b> 확정예산은 정해진 목적 안에서만 씁니다. 그래서 이 구상은 사업 간 돈 옮기기보다 지침, 배분 기준, 접수 창구를 바꾸는 데 무게를 뒀습니다. 이용·전용이 필요하면 법정 절차를 따라야 합니다.</li>
+<li><b>상품권은 원래 할 소비를 옮길 수 있습니다.</b> 순수하게 늘어난 매출만 따로 측정해야 합니다.</li>
+<li><b>융자는 빚을 늘립니다.</b> 회복 가능성이 낮은 사업자에게는 추가 대출보다 채무조정과 전직 지원이 나을 가능성이 큽니다.</li>
+<li><b>한꺼번에 발주하면 단가가 오를 수 있습니다.</b> 방학 일정과 지역 시공 여력에 맞춰 나눠야 합니다.</li>
+<li><b>학교시설 1조 원과 일드림 3,931억 원은 2027년 한 해 사업입니다.</b> 상반기부터 자료를 모으지 않으면 2028년 연장 여부를 근거 없이 정하게 됩니다.</li></ul></div></section></main>
+<footer><div class="wrap"><h3>자료와 방법</h3><ul>
+<li>사업별 금액은 <a href="https://www.openfiscaldata.go.kr/mo/ko/sd/UOPKOSDA07?odtId=5Y5A50K2L4CW2IRKI2J0F2C8T">열린재정 세부사업 예산편성현황(총지출)</a>의 2027년 국회 확정액입니다. 24.5조 원은 25개 사업의 합계이며, 지방미래성장지원금은 소방 몫 2조 원을 뺀 1.5조 원만 넣었습니다.</li>
+<li>소득과 소비: 2026년 3분기 가계동향조사(<a href="https://biz.heraldcorp.com/article/10950117">헤럴드경제</a>, <a href="https://www.sidae.com/article/2026112618033473460">시대</a>, <a href="https://dazabi.com/insurance_magazine/article.php?id=48373">재정경제부 분석 요약</a>). 고용: <a href="https://www.news1.kr/economy/trend/6388507">11월 고용동향, 뉴스1</a>.</li>
+<li>연체: <a href="https://www.metroseoul.co.kr/article/20260922500211">한국은행 금융안정 상황, 메트로신문</a>과 <a href="https://www.dt.co.kr/article/12085367">디지털타임스</a>. 소비쿠폰 효과: <a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=10098410&menuNo=200433&programType=newsData&relate=Y&depth=200433">한국은행 이슈노트 2026-13호</a>, <a href="https://www.nongmin.com/article/20260612500661">농민신문</a>.</li>
+<li>정부 계획: <a href="https://www.news1.kr/economy/trend/6394221">2027년 경제정책방향, 뉴스1</a>, <a href="https://m.inews24.com/v/9990851">아이뉴스24</a>. 배정계획: <a href="https://www.etoday.co.kr/news/view/2658236">이투데이</a>. 지방미래성장지원금 용도: <a href="https://www.nabo.go.kr/board/file/down.do?fid=33319788">국회예산정책처</a>.</li></ul>
+<div class="credit"><div class="logo">LLOYD'S BALCONY LAB<sup>*</sup></div><div>*아직 실험 중</div><div>with claude · GitHub(<a href="https://github.com/lloydknam">@lloydknam</a>)</div></div></div></footer>
+<script>
+const $=s=>document.querySelector(s),f=v=>Math.round(v).toLocaleString('ko-KR');
+const P=[
+{n:'동네 일감',q:'일감이 지역으로 가게',why:'정부도 IT와 비IT, 수도권과 지방의 회복 속도 차이를 원인으로 꼽았습니다. 전국에 흩어진 학교와 생활시설 공사는 지역 업체와 인력에 바로 닿는 일감입니다.',
+ r:['학교시설 개선과 생활편의 복합센터의 물량표를 1분기에 한꺼번에 공개합니다.','공사를 지역 업체가 맡을 크기로 나누고, 지역 인력 채용 실적을 다음 배정에 반영합니다.','지방미래성장지원금의 일자리 몫 1.5조 원을 같은 지역 공사와 묶습니다.','예산이 들지 않는 축으로, 수출 대기업이 성과급이나 복지비 일부를 온누리상품권으로 지급하는 자율 협약을 제안합니다.'],
+ b:[['생활편의 복합센터',15005],['지방미래성장지원금 일자리 몫',15000],['농어촌 기본소득 시범',11658],['학교 노후시설·교구 개선',10000]],o:'행안부, 교육부, 농식품부'},
+{n:'첫 벌이, 다시 벌이',q:'일감이 월급이 되게',why:'정부 계획의 공공일자리 150만 명 중 130만 명이 노인일자리입니다. 청년의 첫 진입과 폐업자의 재취업으로 이어지는 길을 두껍게 할 필요가 있습니다.',
+ r:['일드림을 단순 공공근로보다 지역 기업 일경험으로 설계합니다.','일경험을 마친 청년을 채용하면 도약장려금으로 자동 연결합니다.','내일배움카드의 일부 과정을 돌봄, 시설관리, AI 활용처럼 지역 구인 수요에 맞춥니다.','노인일자리는 돌봄과 장보기 지원처럼 동네 수요가 있는 활동을 우선합니다.'],
+ b:[['노인일자리(자율)',24894],['청년일자리도약장려금',9280],['청년 취업진로·일경험',8451],['내일배움카드(일반)',6969],['지방주도형 일드림',3931]],o:'고용노동부, 행안부, 복지부'},
+{n:'짐 덜기',q:'월급이 여윳돈이 되게',why:'벌이가 늘어도 이자와 주거비, 에너지비로 빠지면 소비로 가지 않습니다. 취약 자영업자는 한번 연체하면 벗어나기 어렵다는 점도 확인됩니다.',
+ r:['채무조정, 폐업 지원, 직업훈련을 한 번의 접수로 묶습니다.','매출 회복 가능성에 따라 정상화 지원과 폐업·전직 지원으로 나눕니다.','주거급여, 에너지바우처, 교통비 환급은 받을 수 있는데 못 받는 가구에 먼저 안내합니다.'],
+ b:[['주거급여',38740],['소상공인 지원 융자',25700],['대중교통비 환급',8720],['소상공인 채무조정 출자',7000],['에너지바우처',4951],['소상공인 재기지원',4089],['지역신보 재보증',3429],['K-민생지킴대출',3000],['청년월세지원',2694],['햇살론·징검다리론',2028],['어린이집 급·간식비',1541]],o:'금융위, 중기부, 국토부, 기후부, 교육부'},
+{n:'동네 장보기',q:'여윳돈이 동네에서 쓰이게',why:'소비쿠폰 효과는 비수도권에서 6.37%였지만 수도권은 0에 가까웠고, 한두 달 만에 사라졌습니다. 어디에서, 언제 쓰이는지가 중요합니다.',
+ r:['지역사랑상품권의 할인율과 국비 지원을 비수도권, 인구감소지역에 더 두껍게 합니다.','명절에 몰아 쓰지 않고 2~3월, 6월, 11월 같은 비수기에 나눠 씁니다.','농축수산물 할인을 대형마트 중심에서 전통시장과 동네 가게로 넓힙니다.','문화·관광 할인과 상권 행사를 같은 주에 묶어 외지 소비를 끌어옵니다.'],
+ b:[['지역사랑상품권',25600],['시장·상권 경영혁신',6258],['농식품 소비기반',4358],['수산물 소비촉진',1817]],o:'행안부, 중기부, 농식품부, 해수부, 문체부'}];
+function bars(el,rows,o={}){const e=$(el),W=e.clientWidth;if(!W)return;const mx=Math.max(0,...rows.map(r=>r[1])),mn=Math.min(0,...rows.map(r=>r[1])),rh=o.rh||44,vw=o.vw||66,pl=mn<0?vw-10:0,x=v=>pl+(v-mn)/(mx-mn)*(W-pl-vw),H=rows.length*rh+2;
+ e.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${rows.map(r=>r[0]+' '+o.f(r[1])).join(', ')}">`+rows.map((r,i)=>{const y=i*rh,a=x(0),b=x(r[1]);return`<text x="0" y="${y+15}">${r[0]}</text><rect x="${Math.min(a,b)}" y="${y+21}" width="${Math.max(2,Math.abs(b-a))}" height="14" rx="3" style="fill:${r[2]||'var(--teal)'}"/><text class="n" x="${r[1]>=0?b+6:b-6}" y="${y+33}" text-anchor="${r[1]>=0?'start':'end'}">${o.f(r[1])}</text>`}).join('')+'</svg>'}
+let cur=0;const sum=p=>p.b.reduce((t,b)=>t+b[1],0);
+$('#loop').innerHTML=P.map((p,i)=>`<button aria-pressed="${i==0}" data-i="${i}"><b>${i+1}. ${p.n}</b><span>${p.q}</span><em>${(sum(p)/1e4).toFixed(1)}조 원</em></button>`).join('');
+function pk(){const p=P[cur];$('#pk').innerHTML=`<div class="pk"><div><h3>${cur+1}. ${p.n}</h3><p>${p.why}</p><h4>바꿀 규칙</h4><ul>${p.r.map(r=>`<li>${r}</li>`).join('')}</ul><p class="src">함께할 부처: ${p.o}</p></div><div><h4>활용할 확정예산, 억 원</h4><div id="pb"></div></div></div>`;bars('#pb',p.b,{f:f,rh:p.b.length>8?40:44})}
+$('#loop').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;document.querySelectorAll('#loop button').forEach(q=>q.setAttribute('aria-pressed',q==b));pk()};
+const pc=v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+'%';
+function calc(){const s=+$('#rg').value/100,v=1e4*(s*.25+(1-s)*.17);$('#rv').textContent=Math.round(s*100);$('#ro').textContent=f(v)+'억';$('#rd').textContent='+'+f(v-1700)+'억';bars('#c4',[['모두 상위 20%',1700,'var(--mute)'],['선택한 배분',v],['모두 하위 20%',2500,'var(--mute)']],{f:v=>f(v)+'억',vw:78})}
+$('#rg').oninput=calc;
+function all(){const L='var(--dn)',U='var(--up)';bars('#c1',[['총소득, 하위 20%',-2.7,L],['총소득, 상위 20%',1.4,U],['근로소득, 하위 20%',-9.2,L],['근로소득, 상위 20%',4.9,U],['처분가능소득, 하위 20%',-5.4,L],['처분가능소득, 상위 20%',-.7,U]],{f:pc,rh:42});bars('#c2',[['취약 자영업자',12.71,L],['자영업자 전체',1.99,'var(--mute)'],['비취약 자영업자',.69,U]],{f:v=>v+'%'});bars('#c3',[['비수도권',6.37],['인구감소지역',5.51],['수도권',-.04,'var(--mute)']],{f:pc});pk();calc()}
+all();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;all()}});
+const ln=[...document.querySelectorAll('nav.top a[href^="#"]')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ln.forEach(l=>l.classList.toggle('on',l.hash=='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script></body></html>
