@@ -8,20 +8,27 @@
 :root{--bg:#F1F4F1;--card:#FFFFFF;--line:#D5DED8;--ink:#14201B;--sub:#3F5248;--accent:#1F6B4F}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
-main{max-width:900px;margin:0 auto;padding:32px 16px 56px}
-header{margin-bottom:24px}
-h1{margin:0 0 6px;font-size:28px;letter-spacing:-0.01em}
-header p{margin:0;color:var(--sub);font-size:15px}
-.back{display:inline-block;margin-bottom:14px;color:var(--sub);font-size:14px;text-decoration:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.thumb{aspect-ratio:560/323;display:flex;align-items:center;justify-content:center}
-.thumb span{font-size:24px;font-weight:900;letter-spacing:.04em;color:#FFFFFF;text-shadow:0 2px 8px rgba(0,0,0,.35)}
-.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
-h2{margin:0;font-size:20px}
-.repo{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--sub)}
-.body p{margin:0;font-size:14px;line-height:1.55;color:#26362E}
-a.play{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--accent);color:#FFFFFF;font-weight:700;text-decoration:none}
+main{max-width:1000px;margin:0 auto;padding:22px 14px 48px}
+header{margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+h1{margin:0;font-size:24px;letter-spacing:-0.01em}
+header p{margin:0;color:var(--sub);font-size:14px}
+.back{display:inline-block;margin-bottom:6px;padding:6px 0;color:var(--sub);font-size:14px;text-decoration:none}
+/* 카드 전체가 링크. 새 실험은 a.card 하나를 추가한다 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;color:inherit;text-decoration:none;min-width:0}
+.card:hover{border-color:var(--accent)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.thumb{flex:0 0 78px;display:flex;align-items:center;justify-content:center;padding:6px;text-align:center}
+.thumb span{font-size:13px;line-height:1.25;font-weight:800;color:#FFFFFF;text-shadow:0 1px 5px rgba(0,0,0,.55);word-break:keep-all}
+.body{flex:1;min-width:0;padding:11px 12px}
+h2{margin:0 0 3px;font-size:16px;line-height:1.35;word-break:keep-all}
+.body p{margin:0;font-size:13px;line-height:1.45;color:var(--sub);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(max-width:640px){
+.grid{grid-template-columns:1fr;gap:7px}
+.thumb{flex-basis:66px;padding:4px}.thumb span{font-size:12px}
+.body{padding:9px 11px}h2{font-size:15px;margin-bottom:1px}
+.body p{-webkit-line-clamp:1}
+}
 </style>
 </head>
 <body>
@@ -32,87 +39,69 @@ a.play{margin-top:auto;display:inline-flex;align-items:center;justify-content:ce
     <p>볼 분석 실험을 골라 주세요.</p>
   </header>
   <section class="grid">
-    <article class="card">
-      <div class="thumb" style="background:linear-gradient(135deg,#14201B 0%,#1B4F8F 55%,#EC4647 100%)"><span>2027 예산</span></div>
-      <div class="body">
+    <a class="card" href="./budget-2027/">
+      <span class="thumb" style="background:linear-gradient(135deg,#14201B 0%,#1B4F8F 55%,#EC4647 100%)" aria-hidden="true"><span>2027 예산</span></span>
+      <span class="body">
         <h2>국회가 바꾼 2027 예산</h2>
-        <div class="repo">Analytics/budget-2027</div>
         <p>2027년 예산 정부안과 국회 확정안을 세부사업 단위로 비교했어요. 증감 사업 지도, 미래대응기금 이관, 감액 구성을 볼 수 있어요.</p>
-        <a class="play" href="./budget-2027/">바로 보기 ↗</a>
-      </div>
-    </article>
-    <article class="card">
-      <div class="thumb" style="background:linear-gradient(135deg,#2A2A2A 0%,#6B1F1A 55%,#B3261E 100%)"><span>IMF 30년</span></div>
-      <div class="body">
+      </span>
+    </a>
+    <a class="card" href="./IMF30/">
+      <span class="thumb" style="background:linear-gradient(135deg,#2A2A2A 0%,#6B1F1A 55%,#B3261E 100%)" aria-hidden="true"><span>IMF 30년</span></span>
+      <span class="body">
         <h2>1997, 서른 살이 되다</h2>
-        <div class="repo">Analytics/IMF30</div>
         <p>IMF 외환위기 30주년 기획. 위기의 40일, 30대 그룹 생존지도, 금융 대청소, 사회 변화를 인터랙티브로 짚어요.</p>
-        <a class="play" href="./IMF30/">바로 보기 ↗</a>
-      </div>
-    </article>
-    <article class="card">
-      <div class="thumb" style="background:linear-gradient(135deg,#E0EFF1 0%,#7FB3BF 60%,#1D5A66 100%)"><span>국채금리 3D</span></div>
-      <div class="body">
+      </span>
+    </a>
+    <a class="card" href="./bondyield-3d/">
+      <span class="thumb" style="background:linear-gradient(135deg,#E0EFF1 0%,#7FB3BF 60%,#1D5A66 100%)" aria-hidden="true"><span>국채금리 3D</span></span>
+      <span class="body">
         <h2>국채금리 3D</h2>
-        <div class="repo">Analytics/bondyield-3d</div>
         <p>주요 10개국 국채금리 상승폭을 성장률·부채비율과 함께 3D로 돌려볼 수 있어요.</p>
-        <a class="play" href="./bondyield-3d/">바로 보기 ↗</a>
-      </div>
-    </article>
-    <article class="card">
-      <div class="thumb" style="background:linear-gradient(135deg,#F6E4CC 0%,#E0A96D 55%,#7A4510 100%)"><span>청년 고용</span></div>
-      <div class="body">
+      </span>
+    </a>
+    <a class="card" href="./youth-employment/">
+      <span class="thumb" style="background:linear-gradient(135deg,#F6E4CC 0%,#E0A96D 55%,#7A4510 100%)" aria-hidden="true"><span>청년 고용</span></span>
+      <span class="body">
         <h2>청년 고용 히스토리컬 통계</h2>
-        <div class="repo">Analytics/youth-employment</div>
         <p>2000~2026년 청년 고용률·실업률·첫 취업 기간·이직률을 시계열로 쌓아 비교해요.</p>
-        <a class="play" href="./youth-employment/">바로 보기 ↗</a>
-      </div>
-    </article>
-    <article class="card">
-      <div class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#1B3550 55%,#338CED 100%)"><span>TVET 예산</span></div>
-      <div class="body">
+      </span>
+    </a>
+    <a class="card" href="https://lloydknam.github.io/AIBudget/lab/TVET/">
+      <span class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#1B3550 55%,#338CED 100%)" aria-hidden="true"><span>TVET 예산</span></span>
+      <span class="body">
         <h2>국민 역량개발(TVET) 예산 지도</h2>
-        <div class="repo">AIBudget/lab/TVET</div>
         <p>40개 부처의 직업훈련·평생교육·역량개발 예산 468개 사업을 부처별·유형별로 나누고, 국민 1인당 수혜 규모까지 분석했어요.</p>
-        <a class="play" href="https://lloydknam.github.io/AIBudget/lab/TVET/">바로 보기 ↗</a>
-      </div>
-    </article>
-    <article class="card">
-      <div class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#123D2E 55%,#00A888 100%)"><span>성과보고서</span></div>
-      <div class="body">
+      </span>
+    </a>
+    <a class="card" href="https://lloydknam.github.io/AIBudget/lab/delivery2.html">
+      <span class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#123D2E 55%,#00A888 100%)" aria-hidden="true"><span>성과보고서</span></span>
+      <span class="body">
         <h2>누가 집행하고 무엇을 재나</h2>
-        <div class="repo">AIBudget/lab/delivery2</div>
         <p>전 부처 61개 기관의 2025회계연도 성과보고서를 2027 예산안 세부사업과 붙여 성과지표·목표·집행 실적을 분석했어요.</p>
-        <a class="play" href="https://lloydknam.github.io/AIBudget/lab/delivery2.html">바로 보기 ↗</a>
-      </div>
-    </article>
-    <article class="card">
-      <div class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#4A3A12 55%,#F2C14E 100%)"><span>양극화 예산</span></div>
-      <div class="body">
+      </span>
+    </a>
+    <a class="card" href="https://lloydknam.github.io/AIBudgetCopy/analysis/polarization/">
+      <span class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#4A3A12 55%,#F2C14E 100%)" aria-hidden="true"><span>양극화 예산</span></span>
+      <span class="body">
         <h2>양극화 완화 예산 지도 2027</h2>
-        <div class="repo">AIBudgetCopy/analysis/polarization</div>
         <p>2027년 국회확정 예산에서 양극화 완화에 쓰이는 197개 사업(142.8조원)을 8개 차원으로 나누고, 4년 추이·재정 수단·수혜 대상·집행·성과까지 분석했어요.</p>
-        <a class="play" href="https://lloydknam.github.io/AIBudgetCopy/analysis/polarization/">바로 보기 ↗</a>
-      </div>
-    </article>
-    <article class="card">
-      <div class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#33235C 55%,#9B8CF0 100%)"><span>예산 흐름</span></div>
-      <div class="body">
+      </span>
+    </a>
+    <a class="card" href="https://lloydknam.github.io/AIBudgetCopy/analysis/region-flow/">
+      <span class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#33235C 55%,#9B8CF0 100%)" aria-hidden="true"><span>예산 흐름</span></span>
+      <span class="body">
         <h2>정부 예산 흐름 지도</h2>
-        <div class="repo">AIBudgetCopy/analysis/region-flow</div>
         <p>지방교부세·국고보조금·지방소멸대응기금이 어느 시도, 어느 시군구로 얼마나 가는지 지도와 1인당 순위, 10년 추이로 따라가요.</p>
-        <a class="play" href="https://lloydknam.github.io/AIBudgetCopy/analysis/region-flow/">바로 보기 ↗</a>
-      </div>
-    </article>
-    <article class="card">
-      <div class="thumb" style="background:linear-gradient(135deg,#EAF6F3 0%,#2BB8A0 55%,#0F7A68 100%)"><span>소득·자산</span></div>
-      <div class="body">
+      </span>
+    </a>
+    <a class="card" href="https://lloydknam.github.io/life-stats/lab2/">
+      <span class="thumb" style="background:linear-gradient(135deg,#EAF6F3 0%,#2BB8A0 55%,#0F7A68 100%)" aria-hidden="true"><span>소득·자산</span></span>
+      <span class="body">
         <h2>실험실2 · 소득·자산 분석</h2>
-        <div class="repo">life-stats/lab2</div>
         <p>연령대별 가구 평균 소득·자산이 2010~2025년 사이 어떻게 바뀌었는지 KOSIS 가계금융복지조사로 보여줘요.</p>
-        <a class="play" href="https://lloydknam.github.io/life-stats/lab2/">바로 보기 ↗</a>
-      </div>
-    </article>
+      </span>
+    </a>
   </section>
 </main>
 </body>
