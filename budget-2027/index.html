@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>국회가 바꾼 예산, 4조 1,308억 · 2027 정부안 vs 확정 · Analytics</title>
+<meta name="description" content="2027년 예산 정부안과 국회 확정안을 세부사업 10,702행 단위로 비교한 인터랙티브 분석.">
+<style>
+:root{color-scheme:light;--bg:#F1F4F1;--paper:#fff;--ink:#14201B;--sub:#4A5B52;--line:#D5DED8;--grid:#E6ECE8;--accent:#1F6B4F;--up:#257de0;--dn:#ec4647;--mute:#A9B5AE;
+--sans:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;word-break:keep-all}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(241,244,241,.95);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:7px;padding-bottom:7px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;font-size:13px;color:var(--sub);padding:7px 10px;border-radius:8px}
+nav.top a:hover,nav.top a.on{background:#E0E8E3;color:var(--ink)}nav.top .home{font-weight:700;color:var(--ink)}
+header.h{padding:52px 0 36px}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.15;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+.lead{font-size:clamp(16px,2.2vw,18px);color:var(--sub);max-width:680px;margin:0 0 32px}
+.eq{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 0;font-variant-numeric:tabular-nums}
+.eq div{line-height:1.1}.eq b{display:block;font-size:clamp(30px,5.4vw,50px);letter-spacing:-.03em}.eq small{font-size:13px;color:var(--sub);display:block;margin-bottom:6px}
+.eq .u{color:var(--up)}.eq .d{color:var(--dn)}
+.note{font-size:13px;color:var(--sub);margin:10px 0 0}
+section{padding:44px 0 8px}
+h2{font-size:clamp(23px,3.4vw,31px);line-height:1.3;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 4px;line-height:1.4}
+.dek{color:var(--sub);max-width:720px;margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;min-width:0}
+.cap{font-size:13px;color:var(--sub);margin:0 0 12px}.src{font-size:12px;color:var(--sub);margin:10px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two>.card{margin:0 0 16px}
+@media(max-width:780px){.two{grid-template-columns:1fr;gap:0}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:8px 14px;min-height:40px;cursor:pointer;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+select,input[type=search]{font:inherit;font-size:14px;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:var(--paper);color:var(--ink);max-width:100%}
+input[type=search]{flex:1 1 180px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--sub);margin:0 0 10px}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--sans);fill:var(--ink);font-size:13px}svg .s{fill:var(--sub);font-size:12px}svg .n{font-variant-numeric:tabular-nums;font-weight:600}
+.hit{fill:transparent}.row:hover .hit{fill:rgba(20,32,27,.05)}
+canvas{display:block;width:100%;touch-action:pan-y}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.5;max-width:290px;opacity:0;transition:opacity .1s;font-variant-numeric:tabular-nums}#tip b{display:block}
+ul.f{margin:0;padding-left:18px}ul.f li{margin-bottom:7px}
+.big{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--sub);font-weight:600;white-space:nowrap}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tb td:nth-child(2){min-width:180px}.pu{color:#1b64be;font-weight:600}.pd{color:#c22f30;font-weight:600}
+th button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;min-height:28px}
+.btn{display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:6px 14px;font:inherit;font-size:14px;color:var(--ink);text-decoration:none;cursor:pointer}.btn:hover{background:#EAF0EC}.btn:disabled{opacity:.4;cursor:default}
+footer{padding:40px 0 56px;color:var(--sub);font-size:13px}footer li{margin-bottom:5px}
+.credit{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.logo{font-family:"D-DIN","DIN Alternate","Barlow","Arial Narrow",var(--sans);font-weight:700;letter-spacing:.22em;font-size:15px;color:var(--ink)}.logo sup{color:#D62828;letter-spacing:0}
+footer a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="페이지 안내"><div class="wrap">
+<a class="home" href="../">← Analytics</a><a href="#total">총량</a><a href="#map">사업 지도</a><a href="#rank">증감 순위</a><a href="#fund">미래대응기금</a><a href="#cut">감액 해부</a><a href="#read">구조 분석</a><a href="#four">4개 부처</a><a href="#all">전체 표</a>
+</div></nav>
+<header class="h"><div class="wrap">
+<h1>국회가 바꾼 예산,<br>4조 1,308억 원</h1>
+<p class="lead">2027년 예산은 정부안보다 커진 채 확정됐습니다. 어디가 늘고 어디가 줄었는지, 열린재정 세부사업 10,702행을 정부안과 확정안으로 맞대어 봤습니다.</p>
+<div class="eq" role="img" aria-label="정부안 820.9조원에 증액 10.3조원, 감액 6.2조원을 반영해 확정 825.0조원">
+<div><small>정부안</small><b>820.9조</b></div><div class="u"><small>국회 증액</small><b>+10.3</b></div><div class="d"><small>국회 감액</small><b>−6.2</b></div><div><small>확정 총지출</small><b>825.0조</b></div></div>
+<p class="note">증액·감액은 사업 이관을 뺀 공식 발표 기준입니다. 이관까지 넣은 국회예산정책처 집계는 증액 24.9조, 감액 20.7조 원입니다.</p>
+</div></header>
+<main class="wrap">
+
+<section id="total"><h2>교육·복지·농림이 늘고 국방·산업이 줄었습니다</h2>
+<p class="dek">분야별 증감을 차례로 쌓으면 순증 4조 1,308억 원이 됩니다.</p>
+<div class="card"><h3>분야별 증감 누적</h3><p class="cap">억 원, 정부안 대비. 막대에 올리면 분야별 규모가 보입니다.</p><div id="cWater"></div></div>
+<div class="card"><h3>재정총량은 이렇게 달라졌습니다</h3><div class="tw"><table><thead><tr><th>조 원</th><th class="r">정부안</th><th class="r">확정</th><th class="r">증감</th></tr></thead><tbody>
+<tr><td>총수입</td><td class="r">880.8</td><td class="r">881.7</td><td class="r">+0.9</td></tr><tr><td>총지출</td><td class="r">820.9</td><td class="r">825.0</td><td class="r">+4.1</td></tr><tr><td>관리재정수지</td><td class="r">−3.1</td><td class="r">−7.8</td><td class="r">−4.8</td></tr><tr><td>국가채무</td><td class="r">1,519.8</td><td class="r">1,509.5</td><td class="r">−10.3</td></tr><tr><td>국가채무 / GDP</td><td class="r">48.3%</td><td class="r">48.0%</td><td class="r">−0.3%p</td></tr></tbody></table></div>
+<p class="note">국가채무 감소 10.3조 원에는 국회 단계의 신규 국채 축소 5조 원과 함께 10월에 줄인 5조 원이 들어 있습니다. 전부를 국회 심의 효과로 보기는 어렵습니다. 총수입은 고용보험료 인상분 1.6조 원을 빼면 0.7조 원 줄었습니다. 반올림 때문에 차이가 0.1 어긋날 수 있습니다.</p></div></section>
+
+<section id="map"><h2>국회가 손댄 1,372개 사업</h2>
+<p class="dek">원 하나가 사업 하나입니다. 크기는 증감액, 파랑은 증액, 빨강은 감액입니다. 이관만 되고 금액이 그대로인 사업은 뺐습니다.</p>
+<div class="card"><div class="ctl"><span class="seg" id="mapSeg"><button aria-pressed="true" data-v="dir">증액·감액</button><button aria-pressed="false" data-v="field">분야별</button></span>
+<select id="mapDept" aria-label="부처 강조"><option value="">부처 강조: 없음</option></select></div>
+<canvas id="cv" role="img" aria-label="증감 사업 버블 지도. 같은 자료를 아래 전체 표에서 볼 수 있습니다."></canvas></div></section>
+
+<section id="rank"><h2>금액은 소수의 큰 사업에 몰렸습니다</h2>
+<p class="dek">증액 상위 20개가 전체 증액의 65%를 차지합니다. 가장 큰 두 건은 지역사랑상품권과 학교 노후시설 개선입니다.</p>
+<div class="card"><div class="ctl"><span class="seg" id="rkSeg"><button aria-pressed="true" data-v="up">증액</button><button aria-pressed="false" data-v="dn">감액</button></span><select id="rkDept" aria-label="부처 선택"><option value="">모든 부처</option></select></div>
+<h3 id="rkT"></h3><p class="cap">억 원. 괄호는 정부안 → 확정</p><div id="cRank"></div></div>
+<div class="card"><h3>부처별 순증감</h3><p class="cap">억 원. 미래대응기금 사업은 실제 담당 부처에 합산했습니다. ±400억 원 미만 부처는 생략했습니다.</p><div id="cDept"></div></div></section>
+
+<section id="fund"><h2>미래대응기금은 줄었다기보다 자리를 옮겼습니다</h2>
+<p class="dek">기금 지출은 45.4조 원에서 39.0조 원으로 6.4조 원 줄었습니다. 그런데 11개 사업, 6.9조 원이 다른 회계·기금으로 옮겨 갔습니다.</p>
+<div class="card"><h3>기금을 떠난 11개 사업의 행선지</h3><p class="cap">띠의 굵기는 옮겨 간 곳의 확정액(억 원). 아동기본수당과 아이맞이지원금은 옮기면서 증액됐습니다.</p><div id="cSankey"></div></div>
+<div class="two"><div class="card"><h3>기금 계정별 지출</h3><div class="lg"><span><i style="background:var(--mute)"></i>정부안</span><span><i style="background:var(--up)"></i>확정</span></div><div id="cAcct"></div></div>
+<div class="card"><h3>같은 돈, 다른 방식: AI 지원 4.6조</h3><p>컴퓨팅 자원 3조 8,500억, 데이터 7,500억, 인재 250억 원이 감액됐습니다. 합계 <b>4조 6,250억 원</b>은 새로 생긴 산업은행 출자액과 정확히 같습니다.</p><p>금액이 일치하는 점으로 보아 삭감보다는 직접 지원을 출자로 바꾼 것으로 추정됩니다. 그래서 이 페이지는 순증감 0으로 처리했습니다.</p><p class="src">추정이며, 공식 설명으로 확인한 내용은 아닙니다.</p></div></div></section>
+
+<section id="cut"><h2>감액의 6분의 1은 이자 상환액입니다</h2>
+<p class="dek">이자 상환 두 건이 1조 2,500억 원입니다. 이자율 전제나 국채 발행 규모가 바뀌면 줄어드는 돈이라, 사업을 줄인 것과는 성격이 다릅니다.</p>
+<div class="card"><h3>감액 7.1조 원의 구성</h3><p class="cap">사업명으로 나눈 기계적 분류. 막대에 올리면 큰 사업이 보입니다.</p><div id="cCut"></div>
+<p class="src">이 페이지의 증액 11.3조, 감액 7.1조 원은 같은 사업의 이관만 상계한 자체 집계라 공식 발표(10.3조, 6.2조)보다 각각 약 1조 원 큽니다. 순증 4조 1,308억 원은 같습니다.</p></div></section>
+
+<section id="read"><h2>숫자가 말해 주는 네 가지</h2>
+<p class="dek">아래 해석은 공개 자료에서 나온 가능성이며, 심의 의도를 단정하지 않습니다.</p>
+<div class="two">
+<div class="card"><h3>건수는 소액, 금액은 대형</h3><p class="cap">증액 1,025건의 84%가 50억 원 이하지만 금액으로는 10%가 안 됩니다.</p><div class="lg"><span><i style="background:var(--mute)"></i>건수 비중</span><span><i style="background:var(--up)"></i>금액 비중</span></div><div id="cBins"></div></div>
+<div class="card"><h3>정부가 줄인 사업을 되살린 증액도 많습니다</h3><p class="cap">2026년 본예산과 정부안을 비교한 방향별 국회 증감, 억 원</p><div id="cQuad"></div><p class="src">2026년보다 줄여 온 사업 가운데 374개가 국회에서 다시 늘었습니다. 회계를 옮긴 사업은 신규나 감액으로 잡힐 수 있어 대략적인 크기로 봐 주세요.</p></div>
+<div class="card"><h3>저출생 3종, 실제 순증은 2,389억</h3><p class="cap">억 원, 정부안 대비</p><div id="cKids"></div><p class="src">지급 대상이 2027년 7월 이후에서 1월 이후 출생아로 앞당겨지면서 부모급여 수요가 일부 대체됐을 가능성이 있습니다.</p></div>
+<div class="card"><h3>한 해만 약속된 1.5조 원</h3><p class="cap">2027년 한시로 새로 들어온 사업, 억 원</p><div id="cOne"></div><p class="src">2028년 예산 편성 때 연장 여부가 쟁점이 될 가능성이 있습니다. 한시 표기가 사업명에 있는 것과 학교시설 개선만 집계했습니다.</p></div>
+</div></section>
+
+<section id="four"><h2>교육·고용·기후·문화 부처를 따로 보면</h2>
+<p class="dek">교육부가 1조 6,326억 원 늘었고, 증액의 약 90%가 미래대응기금에서 나왔습니다. 기후부는 융자 축소가 커서 5,333억 원 줄었습니다.</p>
+<div class="two" id="fourBox"></div></section>
+
+<section id="all"><h2>전체 표에서 직접 찾아보세요</h2>
+<p class="dek">증감이 있는 1,372개 사업입니다. 단위는 억 원입니다. 2026년 값이 0이면 신규이거나 회계·사업명이 바뀐 사업입니다.</p>
+<div class="card"><div class="ctl"><input type="search" id="q" placeholder="사업명 검색, 예: 장학금" aria-label="사업명 검색"><select id="tDept" aria-label="부처"><option value="">모든 부처</option></select><select id="tDir" aria-label="증감"><option value="">증액·감액</option><option value="1">증액만</option><option value="-1">감액만</option></select><a class="btn" href="data/changes.csv" download>CSV 받기</a></div>
+<p class="cap" id="tSum" aria-live="polite"></p>
+<div class="tw"><table><thead><tr><th>부처</th><th>세부사업</th><th class="r"><button data-s="4">2026</button></th><th class="r"><button data-s="5">정부안</button></th><th class="r"><button data-s="6">확정</button></th><th class="r"><button data-s="7">증감</button></th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="ctl" style="margin:14px 0 0"><button class="btn" id="pv">이전</button><span class="cap" id="pg" style="margin:0"></span><button class="btn" id="nx">다음</button></div></div></section>
+</main>
+<footer><div class="wrap"><h3>자료와 방법</h3><ul>
+<li>사업별 금액: <a href="https://www.openfiscaldata.go.kr/mo/ko/sd/UOPKOSDA07?odtId=5Y5A50K2L4CW2IRKI2J0F2C8T">열린재정 세부사업 예산편성현황(총지출)</a>, 2026년 12월 22일 조회. 총지출 기준 10,702행의 합계가 정부안 820조 8,953억, 확정 825조 260억 원과 일치합니다.</li>
+<li>재정총량과 이관 포함 증감: <a href="https://www.nabo.go.kr/board/file/down.do?fid=33319788">국회예산정책처 나보포커스 제186호</a>. 공식 증·감액: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977090">정책브리핑</a>. 국채 축소 시점: <a href="https://biz.heraldcorp.com/article/10957321">헤럴드경제</a>.</li>
+<li>이관된 11개 사업, AI 출자 전환, 청년도약계좌, 전남광주 이관사무, 부처·위원회 세종 이전은 전후를 한 사업으로 합쳤습니다. 이관 사업의 정부안과 확정 이름이 다르면 같은 사업으로 판단해 연결했습니다.</li>
+<li>계산 코드는 레포의 budget-2027/scripts에 있습니다. 개인 실험 분석이며 소속 기관의 공식 입장이 아닙니다.</li></ul>
+<div class="credit"><div class="logo">LLOYD'S BALCONY LAB<sup>*</sup></div><div>*아직 실험 중</div><div>with claude · GitHub(<a href="https://github.com/lloydknam">@lloydknam</a>)</div></div></div></footer>
+<div id="tip" role="status"></div>
+<script>
+(async()=>{
+const [D,LY]=await Promise.all(['data/budget2027.json','data/layout.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()})));
+const $=s=>document.querySelector(s),I=D.items,css=getComputedStyle(document.documentElement),C=k=>css.getPropertyValue(k).trim();
+const f0=v=>Math.round(v).toLocaleString('ko-KR'),nf=v=>Math.abs(v)<10&&v%1?v.toFixed(1):f0(v),sg=v=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v)),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s,short=s=>s.replace(/\('27년[^)]*\)|\(영아수당\)|\(개인투자용국채포함\)/g,'').replace('한국자산관리공사 출자(소상공인·자영업자 채무조정 프로그램)','소상공인 채무조정(캠코 출자)').replace('초·중·고등학교 노후시설·교구 개선','학교 노후시설·교구 개선').replace(/ 지급$/,'').trim();
+const tip=$('#tip');const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=Math.max(8,e.clientX-r.width-14);if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'};const hide=()=>tip.style.opacity=0;
+addEventListener('scroll',hide,{passive:true});
+const itip=i=>`<b>${esc(i[1])}</b>${esc(i[0])}<br>정부안 ${nf(i[5])} → 확정 ${nf(i[6])}<br>증감 ${sg(i[7])}억 원`;
+function bind(el,tips){el.querySelectorAll('[data-t]').forEach(n=>{const h=tips[n.dataset.t];n.onpointermove=e=>show(e,h);n.onpointerdown=e=>show(e,h);n.onpointerleave=hide})}
+/* 가로 막대: rows [{l,v,sub,t,c}] ; 음수면 왼쪽으로 */
+function bars(id,rows,o={}){const el=typeof id=='string'?$(id):id,W=el.clientWidth;if(!W)return;const nar=W<560,stack=o.stack??nar,rh=stack?44:(o.rh||32),lw=stack?0:(o.lw||Math.min(250,W*.36));
+ const vw=o.vw||66,min=Math.min(0,...rows.map(r=>r.v)),max=Math.max(0,...rows.map(r=>r.v)),pl=min<0?vw:0,pr=max>0?vw:0,pw=W-lw-pl-pr,x=v=>lw+pl+(v-min)/(max-min||1)*pw,H=rows.length*rh+4;
+ let s=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(rows.map(r=>r.l+' '+sg(r.v)).join(', '))}">`;const tips=[];
+ rows.forEach((r,k)=>{const y=k*rh,by=stack?y+23:y+rh/2-7,bh=14,x0=x(0),x1=x(r.v),c=r.c||(r.v>=0?'var(--up)':'var(--dn)');tips.push(r.t||`<b>${esc(r.l)}</b>${sg(r.v)}억 원`);
+  const w=Math.max(1.5,Math.abs(x1-x0)),R=Math.min(4,w),p=r.v>=0?`M${x0},${by}h${w-R}q${R},0 ${R},${R}v${bh-2*R}q0,${R} ${-R},${R}h${-(w-R)}z`:`M${x0},${by}h${-(w-R)}q${-R},0 ${-R},${R}v${bh-2*R}q0,${R} ${R},${R}h${w-R}z`;
+  const mc=Math.floor((stack?W:lw-10)/12.6);
+  s+=`<g class="row" data-t="${k}"><rect class="hit" x="0" y="${y}" width="${W}" height="${rh}" rx="4"/>`+(stack?`<text x="0" y="${y+16}">${esc(cut(r.l,mc))}${r.sub&&r.l.length<mc-15?`<tspan class="s" dx="6">${esc(r.sub)}</tspan>`:''}</text>`:`<text x="${lw-10}" y="${y+rh/2+(r.sub?-2:4.5)}" text-anchor="end">${esc(cut(r.l,mc))}</text>`+(r.sub?`<text class="s" x="${lw-10}" y="${y+rh/2+13}" text-anchor="end">${esc(r.sub)}</text>`:''))+
+  `<path d="${p}" style="fill:${c}"/><text class="n" x="${r.v>=0?x1+6:x1-6}" y="${by+12}" text-anchor="${r.v>=0?'start':'end'}">${r.lab||(o.fmt||sg)(r.v)}</text></g>`});
+ if(min<0)s+=stack?rows.map((r,k)=>`<line x1="${x(0)}" x2="${x(0)}" y1="${k*rh+21}" y2="${k*rh+39}" stroke="var(--mute)"/>`).join(''):`<line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H}" stroke="var(--mute)"/>`;
+ el.innerHTML=s+'</svg>';bind(el,tips)}
+/* 누적(waterfall) */
+function water(id,rows,tot,o={}){const el=$(id),W=el.clientWidth;if(!W)return;const nar=W<560,rh=nar?42:30,lw=nar?0:(o.lw||170);let a=0,seg=rows.map(r=>{const b=a;a+=r.v;return{...r,a:b,b:a}});seg.push({l:tot,v:a,a:0,b:a,T:1,t:`<b>${tot}</b>${sg(a)}억 원`});
+ const mx=Math.max(...seg.map(r=>Math.max(r.a,r.b))),mn=Math.min(0,...seg.map(r=>Math.min(r.a,r.b))),x=v=>lw+4+(v-mn)/(mx-mn)*(W-lw-78),H=seg.length*rh+4,tips=[];let s=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(seg.map(r=>r.l+' '+sg(r.v)).join(', '))}">`;
+ seg.forEach((r,k)=>{const y=k*rh,by=nar?y+22:y+8,x0=x(Math.min(r.a,r.b)),x1=x(Math.max(r.a,r.b));tips.push(r.t||`<b>${esc(r.l)}</b>${sg(r.v)}억 원`);
+ s+=`<g class="row" data-t="${k}"><rect class="hit" x="0" y="${y}" width="${W}" height="${rh}" rx="4"/><text ${r.T?'font-weight="700"':''} x="${nar?0:lw-10}" y="${nar?y+16:by+12}" text-anchor="${nar?'start':'end'}">${esc(r.l)}</text><rect x="${x0}" y="${by}" width="${Math.max(2,x1-x0)}" height="14" rx="3" style="fill:${r.T?'var(--ink)':r.v>0?'var(--up)':'var(--dn)'}"/>`+(k<seg.length-1?`<line x1="${x(r.b)}" x2="${x(r.b)}" y1="${by+14}" y2="${by+rh}" stroke="var(--mute)"/>`:'')+`<text class="n" x="${x1+6}" y="${by+12}">${sg(r.v)}</text></g>`});
+ el.innerHTML=s+'</svg>';bind(el,tips)}
+/* 두 값 비교 막대 */
+function pair(id,rows,fmt){const el=$(id),W=el.clientWidth;if(!W)return;const rh=58,mx=Math.max(...rows.flatMap(r=>[r.a,r.b])),x=v=>v/mx*(W-74),H=rows.length*rh;let s=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(rows.map(r=>r.l+' '+fmt(r.a)+', '+fmt(r.b)).join('; '))}">`;const tips=[];
+ rows.forEach((r,k)=>{const y=k*rh;tips.push(r.t);s+=`<g class="row" data-t="${k}"><rect class="hit" x="0" y="${y}" width="${W}" height="${rh}" rx="4"/><text x="0" y="${y+15}">${esc(r.l)}</text>`+[[r.a,'--mute',22],[r.b,'--up',37]].map(([v,c,d])=>`<rect x="0" y="${y+d}" width="${Math.max(1.5,x(v))}" height="12" rx="3" style="fill:var(${c})"/><text class="s" x="${x(v)+6}" y="${y+d+10.5}">${fmt(v)}</text>`).join('')+'</g>'});el.innerHTML=s+'</svg>';bind(el,tips)}
+function sankey(){const el=$('#cSankey'),W=el.clientWidth;if(!W)return;const nar=W<620,out=D.moved.filter(m=>m.s=='out'&&m.c>0),g={};D.moved.filter(m=>m.s=='fund'&&m.g>0).forEach(m=>g[m.n]=m.g);
+ const dst=['일반회계','주택도시기금','전력산업기반기금'].map(n=>({n,L:out.filter(m=>m.a==n).sort((a,b)=>b.c-a.c)}));const tot=out.reduce((t,m)=>t+m.c,0),rowMin=nar?37:24,n=out.length,pad=8,Hf=nar?330:330;
+ let y=0;const k=Hf/tot,xl=nar?0:300,xr=W-(nar?104:150),left=[];dst.forEach(d=>{d.L.forEach(m=>{const h=Math.max(2,m.c*k),box=Math.max(rowMin,h+pad);left.push({m,d,h,y:y+(nar?20:(box-h)/2),box,by:y});y+=nar?Math.max(rowMin,h+24):box});y+=14});const H=y;
+ dst.forEach(d=>{const ls=left.filter(q=>q.d==d);d.h=ls.reduce((t,q)=>t+q.h,0);const mid=(ls[0].y+ls.at(-1).y+ls.at(-1).h)/2;d.y=mid-d.h/2});
+ let s=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="미래대응기금에서 옮겨 간 11개 사업">`;const tips=[];
+ left.forEach((q,i)=>{const{m,d}=q,o=d.o=d.o||0;const y0=q.y,y1=d.y+o;d.o=o+q.h;const x0=xl+6,mx=(x0+xr)/2,dl=m.c-g[m.n];tips.push(`<b>${esc(m.n)}</b>${m.a}<br>정부안(기금) ${nf(g[m.n])} → 확정 ${nf(m.c)}<br>증감 ${sg(dl)}억 원`);
+  const lab=esc(nar?short(m.n).replace('(옛 출산지원금)',''):short(m.n)),num=nf(m.c)+(!nar&&Math.abs(dl)>1?` (${sg(dl)})`:'');
+  s+=`<g data-t="${i}" class="row"><path d="M${x0},${y0}C${mx},${y0} ${mx},${y1} ${xr},${y1}V${y1+q.h}C${mx},${y1+q.h} ${mx},${y0+q.h} ${x0},${y0+q.h}Z" style="fill:var(--up);opacity:.32"/><rect x="${xl}" y="${y0}" width="6" height="${q.h}" style="fill:var(--up)"/>`+(nar?`<text x="0" y="${y0-6}">${lab} <tspan class="s">${num}</tspan></text>`:`<text x="${xl-10}" y="${y0+q.h/2+4.5}" text-anchor="end">${lab} <tspan class="s">${num}</tspan></text>`)+'</g>'});
+ dst.forEach(d=>{const v=d.L.reduce((t,m)=>t+m.c,0);s+=`<rect x="${xr}" y="${d.y}" width="6" height="${Math.max(2,d.h)}" style="fill:var(--ink)"/><text x="${xr+13}" y="${d.y+d.h/2-1}" font-weight="700">${nar?d.n.replace('전력산업기반기금','전력기금'):d.n}</text><text class="s" x="${xr+13}" y="${d.y+d.h/2+15}">${nf(v)}억</text>`;d.o=0});
+ el.innerHTML=s+'</svg>';bind(el,tips)}
+/* 버블 지도 */
+const cv=$('#cv'),cx=cv.getContext('2d');let mode='dir',hot=-1,cur=null,raf=0,dept='';
+const LW=()=>LY[cv.parentElement.clientWidth<640?'narrow':'wide'][mode];
+function draw(xy,L){const w=cv.clientWidth,k=w/L.W,dp=Math.min(3,devicePixelRatio||1),h=L.H*k;if(cv.width!=Math.round(w*dp)||cv.height!=Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);cv.style.height=h+'px'}
+ cx.setTransform(dp*k,0,0,dp*k,0,0);cx.clearRect(0,0,L.W,L.H);const U=C('--up'),N=C('--dn');
+ xy.forEach((p,i)=>{cx.globalAlpha=dept&&I[i][0]!=dept?.13:(hot<0||hot==i?.92:.5);cx.fillStyle=I[i][7]>0?U:N;cx.beginPath();cx.arc(p[0],p[1],p[2],0,7);cx.fill()});cx.globalAlpha=1;
+ cx.textAlign='center';const fs=x=>x/k;xy.forEach((p,i)=>{const t=cut(short(I[i][1]).split('(')[0].replace(/ 발행지원| 지급| 지원$|상환$/g,''),14),R=p[2]*k;if(R>26&&!(dept&&I[i][0]!=dept)){const m=Math.floor(R*1.7/11.5);let a=t.slice(0,m),b=t.slice(m,2*m);cx.fillStyle='#fff';cx.font=`600 ${fs(11)}px ${C('--sans')}`;cx.fillText(a,p[0],p[1]+(b?-fs(1):fs(4)));if(b)cx.fillText(b,p[0],p[1]+fs(12))}});
+ L.L.forEach(l=>{cx.fillStyle=C('--ink');cx.font=`700 ${fs(12.5)}px ${C('--sans')}`;cx.fillText(l[0],l[1],l[2]-fs(9));cx.fillStyle=C('--sub');cx.font=`${fs(11.5)}px ${C('--sans')}`;cx.fillText(sg(l[3])+'억',l[1],l[2]+fs(5))})}
+function go(anim){const L=LW(),to=L.xy;cancelAnimationFrame(raf);if(!anim||!cur||matchMedia('(prefers-reduced-motion:reduce)').matches){cur=to;draw(cur,L);return}const fr=cur,t0=performance.now();(function st(t){const u=Math.max(0,Math.min(1,(t-t0)/700)),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;cur=to.map((p,i)=>p.map((v,j)=>fr[i][j]+(v-fr[i][j])*e));draw(cur,L);if(u<1)raf=requestAnimationFrame(st);else cur=to})(t0)}
+const pick=e=>{const r=cv.getBoundingClientRect(),L=LW(),k=L.W/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;let b=-1,bd=6*k;cur.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y)-p[2];if(d<bd){bd=d;b=i}});if(b!=hot){hot=b;draw(cur,L)}b<0?hide():show(e,itip(I[b]))};cv.onpointermove=pick;cv.onpointerdown=pick;cv.onpointerleave=()=>{hot=-1;hide();draw(cur,LW())};
+const seg=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q==b));fn(b.dataset.v)};
+seg('#mapSeg',v=>{mode=v;go(1)});
+const cnt={};I.forEach(i=>cnt[i[0]]=(cnt[i[0]]||0)+1);const depts=Object.keys(cnt).sort((a,b)=>a.localeCompare(b,'ko'));['#mapDept','#rkDept','#tDept'].forEach(s=>depts.forEach(d=>$(s).add(new Option(`${d} (${cnt[d]})`,d))));
+$('#mapDept').onchange=e=>{dept=e.target.value;draw(cur,LW())};
+let rk='up';function rank(){const d=$('#rkDept').value,a=I.filter(i=>(!d||i[0]==d)&&(rk=='up'?i[7]>0:i[7]<0)).sort((x,y)=>Math.abs(y[7])-Math.abs(x[7])).slice(0,15);$('#rkT').textContent=(d||'전체')+(rk=='up'?' 증액':' 감액')+` 상위 ${a.length}개`;if(!a.length){$('#cRank').innerHTML='<p class="cap">해당하는 사업이 없습니다.</p>';return}bars('#cRank',a.map(i=>({l:short(i[1]),v:i[7],sub:`(${nf(i[5])} → ${nf(i[6])})`,t:itip(i)})),{rh:44,lw:Math.min(330,$('#cRank').clientWidth*.4)})}
+seg('#rkSeg',v=>{rk=v;rank()});$('#rkDept').onchange=rank;
+const FN={'일반·지방행정':'일반·지방행정','산업·중소기업및에너지':'산업·중소기업·에너지','공공질서및안전':'공공질서·안전','국토및지역개발':'국토·지역개발','문화및관광':'문화·관광','교통및물류':'교통·물류'};
+function top3(fn){return I.filter(fn).sort((a,b)=>Math.abs(b[7])-Math.abs(a[7])).slice(0,3).map(i=>`${esc(short(i[1]))} ${sg(i[7])}`).join('<br>')}
+function all(){
+ water('#cWater',Object.entries(D.fields).map(([l,v])=>({l:FN[l]||l,v:v[1]-v[0],t:`<b>${FN[l]||l}</b>정부안 ${nf(v[0])}억<br>확정 ${nf(v[1])}억<br>증감 ${sg(v[1]-v[0])}억 원`})).sort((a,b)=>b.v-a.v),'순증');
+ rank();bars('#cDept',Object.entries(D.dept).map(([l,v])=>({l,v:v[1]-v[0],t:`<b>${l}</b>증액 ${sg(v[2])}<br>감액 ${sg(v[3])}<br>순증감 ${sg(v[1]-v[0])}억 원`})).filter(r=>Math.abs(r.v)>=400).sort((a,b)=>b.v-a.v),{rh:28,lw:150});
+ sankey();pair('#cAcct',['청년계정','성장동력계정','지방계정','교육·인재계정'].map(l=>{const[a,b]=D.accounts[l];return{l,a:a/1e4,b:b/1e4,t:`<b>${l}</b>${nf(a)} → ${nf(b)}억 원<br>증감 ${sg(b-a)}`}}),v=>v.toFixed(1)+'조');
+ const ct=D.dn[1];bars('#cCut',Object.entries(D.cuts).sort((a,b)=>b[1][1]-a[1][1]).map(([l,v])=>({l,v:v[1],c:'var(--dn)',lab:`${nf(v[1])} · ${Math.round(-v[1]/ct*100)}%`,sub:`${v[0]}건`,t:`<b>${l} ${v[0]}건</b>`+top3(i=>i[10]==l)})),{rh:42,vw:96,lw:170});
+ const us=D.up[1],un=D.up[0];pair('#cBins',D.bins.map(b=>({l:b.l,a:b.un/un*100,b:b.us/us*100,t:`<b>${b.l}</b>${b.un}건, ${nf(b.us)}억 원`})),v=>v.toFixed(v<10?1:0)+'%');
+ const Q=[['정부 증액·동결','정부가 늘렸거나 유지한 사업'],['정부 감액','정부가 줄인 사업'],['정부안에 없던 사업','정부안에 없던 사업'],['신규(26년 0)','정부가 새로 넣은 사업']];bars('#cQuad',Q.flatMap(([k,l])=>['up','dn'].filter(d=>D.quad[k+'|'+d]).map(d=>{const v=D.quad[k+'|'+d];return{l:l,v:v[1],sub:v[0]+'건',t:`<b>${l}</b>국회 ${d=='up'?'증액':'감액'} ${v[0]}건<br>${sg(v[1])}억 원`}})),{stack:true});
+ const kid=n=>I.find(i=>i[1].startsWith(n));water('#cKids',[['아동기본수당','아동기본수당'],['아이맞이지원금','아이맞이지원금'],['부모급여','부모급여']].map(([k,l])=>{const i=kid(k);return{l,v:i[7],t:itip(i)}}),'합계',{lw:120});
+ const on=[...D.oneoff].sort((a,b)=>b[1]-a[1]),fu=on.filter(o=>/유가연동/.test(o[0])).reduce((t,o)=>t+o[1],0);bars('#cOne',[...on.filter(o=>!/유가연동/.test(o[0])).map(o=>({l:short(o[0]),v:o[1],t:`<b>${esc(o[0])}</b>${sg(o[1])}억 원`})),{l:'농·어·임업 유가연동보조금 4건',v:fu}].sort((a,b)=>b.v-a.v),{stack:true});
+ four();go(0)}
+function four(){const B=$('#fourBox');if(!B.children.length)B.innerHTML=['교육부','고용노동부','기후에너지환경부','문화체육관광부'].map((d,k)=>{const v=D.dept[d],a=I.filter(i=>i[0]==d);return`<div class="card"><h3>${d}</h3><div class="big">${sg(v[1]-v[0])}억</div><p class="cap">증액 ${a.filter(i=>i[7]>0).length}건 ${sg(v[2])} · 감액 ${a.filter(i=>i[7]<0).length}건 ${sg(v[3])}</p><div id="f${k}"></div></div>`}).join('');
+ ['교육부','고용노동부','기후에너지환경부','문화체육관광부'].forEach((d,k)=>{const a=I.filter(i=>i[0]==d).sort((x,y)=>Math.abs(y[7])-Math.abs(x[7])).slice(0,7).sort((x,y)=>y[7]-x[7]);bars('#f'+k,a.map(i=>({l:short(i[1]),v:i[7],t:itip(i)})),{stack:true})})}
+/* 표 */
+let so=7,asc=false,abs=true,pg=0;const PS=20;function table(){const q=$('#q').value.trim().toLowerCase(),d=$('#tDept').value,r=+$('#tDir').value;let a=I.filter(i=>(!q||i[1].toLowerCase().includes(q))&&(!d||i[0]==d)&&(!r||i[7]*r>0));const sum=a.reduce((t,i)=>t+i[7],0);a.sort((x,y)=>(so==7&&abs?Math.abs(y[7])-Math.abs(x[7]):y[so]-x[so])*(asc?-1:1));const P=Math.max(1,Math.ceil(a.length/PS));pg=Math.min(pg,P-1);
+ $('#tSum').textContent=`${a.length.toLocaleString()}개 사업, 증감 합계 ${sg(sum)}억 원`;$('#tb').innerHTML=a.slice(pg*PS,pg*PS+PS).map(i=>`<tr><td>${esc(i[0])}</td><td>${esc(i[1])}${i[9]?' <span class="cap">기금</span>':''}</td><td class="r">${nf(i[4])}</td><td class="r">${nf(i[5])}</td><td class="r">${nf(i[6])}</td><td class="r ${i[7]>0?'pu':'pd'}">${sg(i[7])}</td></tr>`).join('')||'<tr><td colspan="6">조건에 맞는 사업이 없습니다. 검색어를 줄여 보세요.</td></tr>';$('#pg').textContent=`${pg+1} / ${P}`;$('#pv').disabled=!pg;$('#nx').disabled=pg>=P-1}
+['#q','#tDept','#tDir'].forEach(s=>$(s).oninput=()=>{pg=0;table()});$('#pv').onclick=()=>{pg--;table()};$('#nx').onclick=()=>{pg++;table()};document.querySelectorAll('th button').forEach(b=>b.onclick=()=>{const s=+b.dataset.s;if(s==so&&!(s==7&&abs))asc=!asc;else asc=false;abs=false;so=s;pg=0;table()});
+all();table();let lw=innerWidth,tm;addEventListener('resize',()=>{if(innerWidth==lw)return;lw=innerWidth;clearTimeout(tm);tm=setTimeout(all,120)});
+const ln=[...document.querySelectorAll('nav.top a[href^="#"]')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ln.forEach(l=>l.classList.toggle('on',l.hash=='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section').forEach(s=>io.observe(s));
+})().catch(e=>{console.error(e);document.querySelector('main').insertAdjacentHTML('afterbegin','<p class="card">자료를 불러오지 못했습니다. 새로고침해 주세요.</p>')});
+</script>
+</body></html>
