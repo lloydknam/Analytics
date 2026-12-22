@@ -69,8 +69,14 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:36px}
 .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:780px){.cal{grid-template-columns:1fr 1fr}}@media(max-width:480px){.cal{grid-template-columns:1fr}}
 .cal>div{border-top:3px solid var(--teal);padding-top:10px}.cal ul{margin:6px 0 0;padding-left:17px}.cal li{font-size:14px;margin-bottom:6px}
 table td:first-child{font-weight:600;min-width:92px}
+.it{border-bottom:1px solid var(--grid)}.it summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 4px;cursor:pointer;list-style:none;align-items:baseline}.it summary::-webkit-details-marker{display:none}
+.it summary b{font-size:16px}.it summary .am{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}.it summary .sg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;font-size:12.5px;color:var(--sub)}
+.sg i{font-style:normal;background:#EAF0EC;border-radius:5px;padding:2px 7px}.sg i.e{background:#FBE4E1;color:#8E2A20}
+.it .bd{padding:0 4px 14px;display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}.it .bd p{margin:0;font-size:15px}.it .bd h4{margin:4px 0 2px;font-size:13px;color:var(--teal)}@media(max-width:700px){.it .bd{grid-template-columns:1fr}}
+.it summary:hover b{text-decoration:underline;text-underline-offset:3px}
+ol.st{padding-left:22px;margin:0}ol.st li{margin-bottom:9px}
 </style></head><body>
-<nav class="top" aria-label="페이지 안내"><div class="wrap"><a class="home" href="../">← Analytics</a><a href="#why">진단</a><a href="#pack">네 가지 연결</a><a href="#who">사람별 경로</a><a href="#calc">소비효과 계산</a><a href="#when">실행 순서</a><a href="#check">점검판</a><a href="#risk">위험</a></div></nav>
+<nav class="top" aria-label="페이지 안내"><div class="wrap"><a class="home" href="../">← Analytics</a><a href="#why">진단</a><a href="#pack">네 가지 연결</a><a href="#who">사람별 경로</a><a href="#calc">소비효과 계산</a><a href="#focus">특별관리</a><a href="#when">실행 순서</a><a href="#check">점검판</a><a href="#risk">위험</a></div></nav>
 <header class="h"><div class="wrap"><h1>온기 한 바퀴</h1>
 <p class="lead">수출은 좋은데 동네는 왜 차가울까요. 새 돈을 더하지 않고, 이미 확정된 2027년 예산 24.5조 원을 서로 이어 내수를 돌리는 방안을 구상해 봤습니다.</p>
 <div class="gap"><div><small>2027년 정부 성장 전망</small><b>+3.9%</b><small>반도체 중심 수출·투자 호조</small></div><div><small>2026년 3분기 가계 실질소득</small><b class="d" style="color:var(--dn)">−2.1%</b><small>2024년 1분기 이후 첫 감소</small></div><div><small>같은 분기 하위 20% 근로소득</small><b style="color:var(--dn)">−9.2%</b><small>상위 20%는 +4.9%</small></div></div>
@@ -100,8 +106,24 @@ table td:first-child{font-weight:600;min-width:92px}
 <div class="res"><div><span class="cap">새로 생기는 소비</span><div class="big" id="ro"></div></div><div><span class="cap">모두 상위 20%에게 줄 때보다</span><div class="big" id="rd"></div></div></div><div id="c4"></div>
 <p class="note">대상을 완전히 바꿔도 차이는 1조 원당 800억 원입니다. 의미는 있지만 크지 않습니다. 소비지원만으로는 내수를 돌리기 어렵고, 벌이와 빚을 함께 다뤄야 한다고 본 이유입니다.</p><p class="src">하위 20% 0.25, 상위 20% 0.17. 소비쿠폰 설문 기반 추정치라 할인 방식인 지역사랑상품권에 그대로 적용하기는 어렵습니다.</p></div></section>
 
+<section id="focus"><h2>집행에서 특별히 챙길 11개 사업</h2>
+<p class="dek">좋은 예산도 현장에 늦게 닿으면 소용이 없습니다. 일곱 가지 위험 신호 중 세 개 이상이 켜진 민생 사업을 골랐더니 11개, 9.8조 원이었습니다.</p>
+<div class="gap"><div><small>특별관리 대상</small><b>9.8조</b><small>11개 사업의 확정예산</small></div><div><small>지자체·교육청을 거치는 돈</small><b>6.8조</b><small>대상의 69%, 전달 단계가 깁니다</small></div><div><small>부진 사업의 실집행률</small><b style="color:var(--dn)">51.8%</b><small>같은 사업의 중앙부처 집행률은 97.9%</small></div></div>
+<p class="note">실집행률은 2025회계연도에 현장 집행이 70%에 못 미친 171개 보조사업을 합산한 값입니다(국회예산정책처). 이 11개 사업의 수치가 아닙니다.</p>
+<div class="card" style="margin-top:16px"><div class="ctl"><span class="seg" id="fs" style="flex-wrap:wrap"></span></div><p class="cap">줄을 누르면 고른 이유와 관리 방법이 나옵니다. 위험 신호가 많은 순서입니다.</p><div id="fl"></div>
+<p class="src">신호 기준: 2026년 대비 50% 이상 늘거나 신규, 국회에서 신설되거나 15% 이상 증액, 지자체·교육청·기관 경유, 한시 사업, 과거 부진이나 지연, 공사·공모·법 개정 같은 사전절차, 신청 수요에 좌우. 공개 자료로 매긴 자체 분류이며 정부의 중점관리 목록이 아닙니다.</p></div>
+<div class="two"><div class="card"><h3>유형마다 다른 잣대를 씁니다</h3><div class="tw"><table><thead><tr><th>유형</th><th>볼 것</th><th>핵심 전략</th></tr></thead><tbody>
+<tr><td>공사형</td><td>설계, 계약, 공정률</td><td>공정에 맞춰 나눠 교부</td></tr><tr><td>전달형</td><td>지자체별 최종 지급액</td><td>월별 실집행 보고, 분기 재배분</td></tr><tr><td>신청형</td><td>신청, 승인, 지급 인원</td><td>분기마다 수요 다시 추계</td></tr></tbody></table></div><p class="src">모든 사업에 같은 상반기 집행률을 요구하면 교부만 빨라지고 돈은 중간에 머물 수 있습니다.</p></div>
+<div class="card"><h3>실집행 관리의 빈칸을 먼저 메웁니다</h3><p>정부는 2027년부터 최종 지급까지 보는 실집행 관리를 도입합니다. 다만 민간보조와 R&amp;D 출연이 먼저이고, <b>자치단체 보조는 2030년까지 단계적으로</b> 들어갑니다.</p><p>대상 금액의 69%가 지자체·교육청을 거치므로, 이 사업들만이라도 2027년에 월별 수기 보고로 시범 적용하자는 제안입니다.</p></div></div>
+<div class="card"><h3>경보가 켜지면 이렇게 움직입니다</h3><div class="tw"><table><thead><tr><th>시점</th><th>경보 기준 (제안)</th><th>조치</th></tr></thead><tbody>
+<tr><td>3월 말</td><td>지침, 공고, 물량 배분이 끝나지 않음</td><td>부처와 지연 원인을 확인하고 사전절차를 함께 처리</td></tr>
+<tr><td>6월 말</td><td>공사형은 계약 전, 전달형과 신청형은 실집행이 계획의 70% 미만</td><td>교부 시기를 늦추고, 같은 사업 안에서 지역과 대상을 재배분</td></tr>
+<tr><td>8월 말</td><td>연말까지 다 쓰기 어렵다고 추정</td><td>기금운용계획 변경이나 전용을 검토하고 2028년 예산안에 반영</td></tr>
+<tr><td>11월</td><td>이월과 불용 예상액 확정</td><td>공사형은 계획된 이월로 분리하고, 나머지는 원인을 공개</td></tr></tbody></table></div>
+<p class="src">70%는 논의를 위한 제안값입니다. 11개 중 7개, 5.5조 원이 미래대응기금 사업입니다. 이 기금은 주요 항목 지출을 국회 의결 없이 바꿀 수 있는 범위가 20%로 줄어, 조정이 필요하면 일찍 판단해야 합니다.</p></div></section>
+
 <section id="when"><h2>1년 치 실행 순서</h2><p class="dek">세출예산의 75%가 상반기에 배정됐습니다. 앞에서는 속도를 내고, 뒤에서는 성과를 보고 옮깁니다.</p>
-<div class="card"><div class="cal"><div><h3>1분기 · 연결</h3><ul><li>채무조정·폐업·취업 공동 접수 시작</li><li>학교·복합센터 물량표 공개</li><li>설 명절 뒤 비수기에 지방 상품권 집중</li></ul></div><div><h3>2분기 · 착수</h3><ul><li>여름방학 공사 계약 마무리</li><li>일드림과 도약장려금 연계</li><li>4월 경제전망에 맞춰 첫 점검</li></ul></div><div><h3>3분기 · 이동</h3><ul><li>실적이 낮은 곳의 남은 물량을 조정</li><li>8월 전망과 2028년 예산안에 결과 반영</li><li>추석 전후 소비 시점 분산</li></ul></div><div><h3>4분기 · 판정</h3><ul><li>한시 사업을 계속, 축소, 종료로 구분</li><li>효과 자료를 공개</li><li>국회 심의에서 근거로 활용</li></ul></div></div></div></section>
+<div class="card"><div class="cal"><div><h3>1분기 · 연결</h3><ul><li>채무조정·폐업·취업 공동 접수 시작</li><li>학교 공사 물량표 공개, 복합센터 공모</li><li>특별관리 11개 사업 점검 시작</li><li>설 명절 뒤 비수기에 지방 상품권 집중</li></ul></div><div><h3>2분기 · 착수</h3><ul><li>여름방학 공사 계약 마무리</li><li>일드림 참여자의 다음 일자리 연결</li><li>4월 경제전망에 맞춰 첫 점검</li></ul></div><div><h3>3분기 · 이동</h3><ul><li>실적이 낮은 곳의 남은 물량을 조정</li><li>8월 전망과 2028년 예산안에 결과 반영</li><li>추석 전후 소비 시점 분산</li></ul></div><div><h3>4분기 · 판정</h3><ul><li>한시 사업을 계속, 축소, 종료로 구분</li><li>효과 자료를 공개</li><li>국회 심의에서 근거로 활용</li></ul></div></div></div></section>
 
 <section id="check"><h2>집행률 대신 이 다섯 가지를 봅니다</h2><p class="dek">돈을 얼마나 썼는지보다 온기가 다음 칸으로 넘어갔는지를 확인합니다. 목표치는 관계부처가 기준선을 맞춘 뒤 정하는 것이 맞아 비워 두었습니다.</p>
 <div class="card"><div class="tw"><table><thead><tr><th>연결</th><th>지표</th><th>출발점</th><th>나빠지면</th></tr></thead><tbody>
@@ -117,22 +139,23 @@ table td:first-child{font-weight:600;min-width:92px}
 <li>사업별 금액은 <a href="https://www.openfiscaldata.go.kr/mo/ko/sd/UOPKOSDA07?odtId=5Y5A50K2L4CW2IRKI2J0F2C8T">열린재정 세부사업 예산편성현황(총지출)</a>의 2027년 국회 확정액입니다. 24.5조 원은 25개 사업의 합계이며, 지방미래성장지원금은 소방 몫 2조 원을 뺀 1.5조 원만 넣었습니다.</li>
 <li>소득과 소비: 2026년 3분기 가계동향조사(<a href="https://biz.heraldcorp.com/article/10950117">헤럴드경제</a>, <a href="https://www.sidae.com/article/2026112618033473460">시대</a>, <a href="https://dazabi.com/insurance_magazine/article.php?id=48373">재정경제부 분석 요약</a>). 고용: <a href="https://www.news1.kr/economy/trend/6388507">11월 고용동향, 뉴스1</a>.</li>
 <li>연체: <a href="https://www.metroseoul.co.kr/article/20260922500211">한국은행 금융안정 상황, 메트로신문</a>과 <a href="https://www.dt.co.kr/article/12085367">디지털타임스</a>. 소비쿠폰 효과: <a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=10098410&menuNo=200433&programType=newsData&relate=Y&depth=200433">한국은행 이슈노트 2026-13호</a>, <a href="https://www.nongmin.com/article/20260612500661">농민신문</a>.</li>
+<li>집행 자료: <a href="https://www.dailian.co.kr/news/view/1706737/%EC%9E%AC%EC%A0%95%EC%A7%80%EC%9B%90-%EC%B5%9C%EC%A2%85-%EC%88%98%ED%98%9C-%EC%B6%94%EC%A0%81%EB%82%B4%EB%85%84-%E2%80%98%EC%8B%A4%EC%A7%91%ED%96%89-2026">재정집행 관리체계 개편, 데일리안</a>, <a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5068786">실집행률, 신아일보</a>, <a href="https://biz.heraldcorp.com/article/10910336">학교시설, 헤럴드경제</a>, <a href="https://www.hankyung.com/article/2026110615921">복합센터, 한국경제</a>, <a href="https://m.news.nate.com/view/20260718n01242">도약장려금, 네이트 뉴스</a>, <a href="https://www.lawissue.co.kr/view.php?ud=202612181447458119817d053b9_12">새출발기금, 로이슈</a>, <a href="https://www.ecomedia.co.kr/news/newsview.php?ncode=1065604788410972">농어촌 기본소득, 이미디어</a>, <a href="https://view.asiae.co.kr/article/2026110608142259774">문화예술패스, 아시아경제</a>, <a href="https://www.segye.com/newsView/20261203518449">일드림, 세계일보</a>, <a href="https://www.fnnews.com/news/202612030903530170">지역사랑상품권, 파이낸셜뉴스</a>.</li>
 <li>정부 계획: <a href="https://www.news1.kr/economy/trend/6394221">2027년 경제정책방향, 뉴스1</a>, <a href="https://m.inews24.com/v/9990851">아이뉴스24</a>. 배정계획: <a href="https://www.etoday.co.kr/news/view/2658236">이투데이</a>. 지방미래성장지원금 용도: <a href="https://www.nabo.go.kr/board/file/down.do?fid=33319788">국회예산정책처</a>.</li></ul>
 <div class="credit"><div class="logo">LLOYD'S BALCONY LAB<sup>*</sup></div><div>*아직 실험 중</div><div>with claude · GitHub(<a href="https://github.com/lloydknam">@lloydknam</a>)</div></div></div></footer>
 <script>
 const $=s=>document.querySelector(s),f=v=>Math.round(v).toLocaleString('ko-KR');
 const P=[
 {n:'동네 일감',q:'일감이 지역으로 가게',why:'정부도 IT와 비IT, 수도권과 지방의 회복 속도 차이를 원인으로 꼽았습니다. 전국에 흩어진 학교와 생활시설 공사는 지역 업체와 인력에 바로 닿는 일감입니다.',
- r:['학교시설 개선과 생활편의 복합센터의 물량표를 1분기에 한꺼번에 공개합니다.','공사를 지역 업체가 맡을 크기로 나누고, 지역 인력 채용 실적을 다음 배정에 반영합니다.','지방미래성장지원금의 일자리 몫 1.5조 원을 같은 지역 공사와 묶습니다.','예산이 들지 않는 축으로, 수출 대기업이 성과급이나 복지비 일부를 온누리상품권으로 지급하는 자율 협약을 제안합니다.'],
+ r:['학교시설 개선 물량과 생활편의 복합센터 공모 결과를 한 표로 공개해 지역 업체가 미리 준비하게 합니다.','공사를 지역 업체가 맡을 크기로 나누고, 지역 인력 채용 실적을 다음 배정에 반영합니다.','지방미래성장지원금의 일자리 몫 1.5조 원을 같은 지역 공사와 묶습니다.','예산이 들지 않는 축으로, 수출 대기업이 성과급이나 복지비 일부를 온누리상품권으로 지급하는 자율 협약을 제안합니다.'],
  b:[['생활편의 복합센터',15005],['지방미래성장지원금 일자리 몫',15000],['농어촌 기본소득 시범',11658],['학교 노후시설·교구 개선',10000]],o:'행안부, 교육부, 농식품부'},
 {n:'첫 벌이, 다시 벌이',q:'일감이 월급이 되게',why:'정부 계획의 공공일자리 150만 명 중 130만 명이 노인일자리입니다. 청년의 첫 진입과 폐업자의 재취업으로 이어지는 길을 두껍게 할 필요가 있습니다.',
- r:['일드림을 단순 공공근로보다 지역 기업 일경험으로 설계합니다.','일경험을 마친 청년을 채용하면 도약장려금으로 자동 연결합니다.','내일배움카드의 일부 과정을 돌봄, 시설관리, AI 활용처럼 지역 구인 수요에 맞춥니다.','노인일자리는 돌봄과 장보기 지원처럼 동네 수요가 있는 활동을 우선합니다.'],
+ r:['일드림은 돌봄, 안전, 사회연대경제 분야의 6개월 이내 공공일자리입니다. 끝나기 두 달 전부터 다음 일자리를 찾아 줍니다.','일경험이나 일드림을 마친 청년을 기업이 채용하면 도약장려금으로 바로 연결합니다.','내일배움카드의 일부 과정을 돌봄, 시설관리, AI 활용처럼 지역 구인 수요에 맞춥니다.','노인일자리는 돌봄과 장보기 지원처럼 동네 수요가 있는 활동을 우선합니다.'],
  b:[['노인일자리(자율)',24894],['청년일자리도약장려금',9280],['청년 취업진로·일경험',8451],['내일배움카드(일반)',6969],['지방주도형 일드림',3931]],o:'고용노동부, 행안부, 복지부'},
 {n:'짐 덜기',q:'월급이 여윳돈이 되게',why:'벌이가 늘어도 이자와 주거비, 에너지비로 빠지면 소비로 가지 않습니다. 취약 자영업자는 한번 연체하면 벗어나기 어렵다는 점도 확인됩니다.',
  r:['채무조정, 폐업 지원, 직업훈련을 한 번의 접수로 묶습니다.','매출 회복 가능성에 따라 정상화 지원과 폐업·전직 지원으로 나눕니다.','주거급여, 에너지바우처, 교통비 환급은 받을 수 있는데 못 받는 가구에 먼저 안내합니다.'],
  b:[['주거급여',38740],['소상공인 지원 융자',25700],['대중교통비 환급',8720],['소상공인 채무조정 출자',7000],['에너지바우처',4951],['소상공인 재기지원',4089],['지역신보 재보증',3429],['K-민생지킴대출',3000],['청년월세지원',2694],['햇살론·징검다리론',2028],['어린이집 급·간식비',1541]],o:'금융위, 중기부, 국토부, 기후부, 교육부'},
 {n:'동네 장보기',q:'여윳돈이 동네에서 쓰이게',why:'소비쿠폰 효과는 비수도권에서 6.37%였지만 수도권은 0에 가까웠고, 한두 달 만에 사라졌습니다. 어디에서, 언제 쓰이는지가 중요합니다.',
- r:['지역사랑상품권의 할인율과 국비 지원을 비수도권, 인구감소지역에 더 두껍게 합니다.','명절에 몰아 쓰지 않고 2~3월, 6월, 11월 같은 비수기에 나눠 씁니다.','농축수산물 할인을 대형마트 중심에서 전통시장과 동네 가게로 넓힙니다.','문화·관광 할인과 상권 행사를 같은 주에 묶어 외지 소비를 끌어옵니다.'],
+ r:['지역사랑상품권 국비 지원율은 이미 지역에 따라 3·7·9·10%로 차등화됐습니다. 여기에 실제 매출이 는 지역으로 하반기 물량을 옮기는 규칙을 더합니다.','명절에 몰아 쓰지 않고 2~3월, 6월, 11월 같은 비수기에 나눠 씁니다.','농축수산물 할인을 대형마트 중심에서 전통시장과 동네 가게로 넓힙니다.','문화·관광 할인과 상권 행사를 같은 주에 묶어 외지 소비를 끌어옵니다.'],
  b:[['지역사랑상품권',25600],['시장·상권 경영혁신',6258],['농식품 소비기반',4358],['수산물 소비촉진',1817]],o:'행안부, 중기부, 농식품부, 해수부, 문체부'}];
 function bars(el,rows,o={}){const e=$(el),W=e.clientWidth;if(!W)return;const mx=Math.max(0,...rows.map(r=>r[1])),mn=Math.min(0,...rows.map(r=>r[1])),rh=o.rh||44,vw=o.vw||66,pl=mn<0?vw-10:0,x=v=>pl+(v-mn)/(mx-mn)*(W-pl-vw),H=rows.length*rh+2;
  e.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${rows.map(r=>r[0]+' '+o.f(r[1])).join(', ')}">`+rows.map((r,i)=>{const y=i*rh,a=x(0),b=x(r[1]);return`<text x="0" y="${y+15}">${r[0]}</text><rect x="${Math.min(a,b)}" y="${y+21}" width="${Math.max(2,Math.abs(b-a))}" height="14" rx="3" style="fill:${r[2]||'var(--teal)'}"/><text class="n" x="${r[1]>=0?b+6:b-6}" y="${y+33}" text-anchor="${r[1]>=0?'start':'end'}">${o.f(r[1])}</text>`}).join('')+'</svg>'}
@@ -144,6 +167,23 @@ const pc=v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+'%';
 function calc(){const s=+$('#rg').value/100,v=1e4*(s*.25+(1-s)*.17);$('#rv').textContent=Math.round(s*100);$('#ro').textContent=f(v)+'억';$('#rd').textContent='+'+f(v-1700)+'억';bars('#c4',[['모두 상위 20%',1700,'var(--mute)'],['선택한 배분',v],['모두 하위 20%',2500,'var(--mute)']],{f:v=>f(v)+'억',vw:78})}
 $('#rg').oninput=calc;
 function all(){const L='var(--dn)',U='var(--up)';bars('#c1',[['총소득, 하위 20%',-2.7,L],['총소득, 상위 20%',1.4,U],['근로소득, 하위 20%',-9.2,L],['근로소득, 상위 20%',4.9,U],['처분가능소득, 하위 20%',-5.4,L],['처분가능소득, 상위 20%',-.7,U]],{f:pc,rh:42});bars('#c2',[['취약 자영업자',12.71,L],['자영업자 전체',1.99,'var(--mute)'],['비취약 자영업자',.69,U]],{f:v=>v+'%'});bars('#c3',[['비수도권',6.37],['인구감소지역',5.51],['수도권',-.04,'var(--mute)']],{f:pc});pk();calc()}
+const N={A:'신규·급증',B:'국회 증액',C:'여러 단계 전달',D:'한시',E:'과거 부진·지연',F:'사전절차',G:'신청 수요'};
+const X=[
+['학교 노후시설·교구 개선',10000,'공사형','ABCDEF','국회에서 새로 생긴 한 해짜리 1조 원입니다. 공사는 방학에 몰리고, 서울시교육청의 2025년 학교시설 예산은 69.6%만 그해에 쓰였습니다.','여름과 겨울방학 물량을 처음부터 나눕니다. 겨울 공사는 계획된 이월로 따로 관리하고, 설계가 끝난 학교와 바로 살 수 있는 교구를 먼저 합니다.'],
+['지방주도형 일드림',3931,'전달형','ABCD','취약계층 3만 2천 명을 최대 6개월 고용하는 신규 한시 사업입니다. 상반기에 뽑지 못하면 근무 기간이 연말을 넘깁니다.','2월까지 지침과 지역별 배정을 마칩니다. 모집이 늦은 지역의 인원은 6월에 대기자가 있는 지역으로 옮깁니다.'],
+['국민생활편의 복합센터',15005,'공사형','ACDF','90곳을 공모로 뽑아 신축 200억, 리모델링 100억 원을 정액 지원합니다. 사전 수요조사가 없었다는 지적이 있었고, 신축은 한 해에 끝나기 어렵습니다.','부지와 설계가 준비된 곳을 우선 선정합니다. 전액을 한 번에 보내지 않고 설계, 착공, 공정률에 맞춰 나눠 보냅니다. 운영비 계획도 선정 기준에 넣습니다.'],
+['소상공인 채무조정(새출발기금 출자)',7000,'신청형','BCEG','정부안 2천억 원에서 국회가 7천억 원으로 늘렸습니다. 누적 신청자는 23만 2천 명, 약정은 16만 8천 명입니다. 중개형은 금융회사가 동의하지 않은 계좌가 68.1%였습니다.','출자 집행이 아니라 신청부터 약정까지 걸린 날과 동의율을 봅니다. 약정 속도에 맞춰 출자를 나누고, 재연체 여부를 함께 추적합니다.'],
+['지역사랑상품권',25600,'전달형','ABC','예산이 1조 1,500억 원에서 두 배 넘게 늘었고, 증액분 대부분이 국회에서 정해졌습니다. 지자체가 지방비를 마련하고 다 팔아야 효과가 납니다.','지자체 추경 일정을 1분기에 확인합니다. 발행액 대신 실제 결제액을 보고, 남는 물량은 분기마다 다른 지역으로 옮깁니다.'],
+['농어촌 기본소득 시범',11658,'전달형','ACF','대상이 17개 군에서 두 배가량으로 늘고, 국회예산정책처는 법 개정을 전제로 편성된 점을 지적했습니다. 지방 부담도 약 2.1배로 늘어납니다.','법 개정과 지방비 확보가 끝난 군부터 시작합니다. 비교 지역을 남겨 두어 성과를 평가할 수 있게 합니다.'],
+['청년일자리도약장려금',9280,'신청형','CEG','2025년에 예산이 남아 726억 원을 불용했습니다. 채용한 뒤 일정 기간 고용을 유지해야 지급돼 집행이 뒤로 밀립니다.','채용 인원으로 연말 지급액을 매달 추정합니다. 3월과 6월에 수요를 다시 계산하고, 비수도권 기업에는 고용센터가 먼저 찾아갑니다.'],
+['청년문화예술패스',6805,'신청형','AEG','국회가 1,120억 원을 줄였지만 여전히 크게 늘었습니다. 국회예산정책처 분석에서 집행률은 27.2%였고, 수도권 청년의 평균 사용액은 한도의 3분의 1이었습니다.','발급률 대신 실제 사용액을 봅니다. 상반기 사용이 낮으면 발급 규모를 조정하고, 공연이 적은 지역은 쓸 수 있는 곳부터 넓힙니다.'],
+['농축수산물 소비 지원',6175,'신청형','BCG','국회에서 약 4,200억 원이 늘었습니다. 농식품과 수산 두 사업을 합친 금액입니다. 가격이 안정되면 할인할 이유가 줄고, 급등하면 빨리 소진됩니다.','월별로 나누지 말고 가격이 오른 품목과 시기에 씁니다. 전통시장과 동네 가게의 사용 비중을 따로 공개합니다.'],
+['어린이집 급·간식 재료비',1541,'전달형','ABC','국회에서 새로 생긴 사업입니다. 3~5세 아동에게 매달 닿아야 하는 돈이라 한 달만 늦어도 체감이 큽니다.','1월 안에 단가와 정산 방식을 확정합니다. 기존 보육료 지급 체계를 활용할 수 있는지 먼저 확인합니다.'],
+['도심형 기숙사 확충',1016,'공사형','ABF','국회에서 새로 생겼고, 건물과 부지를 확보해야 시작할 수 있습니다.','새로 짓기보다 기존 건물을 고치거나 빌리는 방식을 먼저 검토합니다. 개강 시점에 맞춘 입주 목표를 정합니다.']];
+X.sort((a,b)=>b[3].length-a[3].length||b[1]-a[1]);let ft='전체';
+function foc(){$('#fs').innerHTML=['전체','공사형','전달형','신청형'].map(t=>{const a=X.filter(x=>t=='전체'||x[2]==t);return`<button data-t="${t}" aria-pressed="${t==ft}">${t} ${a.length}</button>`}).join('');
+$('#fl').innerHTML=X.filter(x=>ft=='전체'||x[2]==ft).map(x=>`<details class="it"><summary><b>${x[0]}</b><span class="am">${f(x[1])}억</span><span class="sg">${x[2]} · 신호 ${x[3].length}개 ${[...x[3]].map(k=>`<i class="${k=='E'?'e':''}">${N[k]}</i>`).join('')}</span></summary><div class="bd"><div><h4>왜 챙겨야 하나</h4><p>${x[4]}</p></div><div><h4>이렇게 관리합니다</h4><p>${x[5]}</p></div></div></details>`).join('')}
+$('#fs').onclick=e=>{const b=e.target.closest('button');if(b){ft=b.dataset.t;foc()}};foc();
 all();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;all()}});
 const ln=[...document.querySelectorAll('nav.top a[href^="#"]')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ln.forEach(l=>l.classList.toggle('on',l.hash=='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section').forEach(s=>io.observe(s));
 </script></body></html>
