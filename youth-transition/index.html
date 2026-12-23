@@ -1,119 +1,135 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,">
-<meta name="theme-color" content="#FCF0E6">
+<meta name="theme-color" content="#0F1B2D">
 <title>청년의 8년, 격차는 들어간 뒤에 벌어졌다 · Analytics</title>
+<link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="국가데이터처 소득이동통계로 본 청년 노동시장 이행. 같은 청년을 2017년부터 2024년까지 따라간 기록을 규모, 기간, 성별, 지역, 이동의 다섯 층으로 분석했습니다.">
 <style>
-@font-face{font-family:"Noto Serif KR Sub";src:url(fonts/serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Pretendard Sub";src:url(fonts/sans.woff2) format("woff2");font-weight:45 920;font-display:swap}
-:root{color-scheme:light;--paper:#FCF0E6;--deep:#F5E2D3;--ink:#2B211C;--sub:#665850;--line:#DCC8B8;--grid:#EBD9CB;--m:#2A6FBB;--f:#B3224F;--s1:#5B4B8A;--s2:#0A8A66;--s3:#B8730A;--mute:#8A7B71;
---serif:"Noto Serif KR Sub","Noto Serif KR",AppleMyungjo,Batang,serif;--sans:"Pretendard Sub",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--out:cubic-bezier(.23,1,.32,1)}
+/* 바탕은 흰색, 첫 화면만 남색. 옅은 회청색 면은 직접 조작하는 도구에만 쓴다 */
+:root{color-scheme:light;--paper:#FFFFFF;--deep:#EAF0F6;--tint:#F1F5F9;--ink:#0F1B2D;--sub:#566375;--line:#D6DDE6;--grid:#E4E9EF;--m:#1E66D0;--f:#CF2550;--s1:#5B4B8A;--s2:#0A8A66;--s3:#B8730A;--mute:#7B8899;
+--sans:"Pretendard Sub",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--out:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word}
-::selection{background:#EBC9B4}
-.wrap{max-width:1080px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+::selection{background:#C9DCF7;color:#0F1B2D}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 .txt{max-width:660px}
-nav.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
-nav.top .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav.top a{flex:none;color:var(--sub);text-decoration:none;font-size:14px;padding:12px 11px 10px;border-bottom:2px solid transparent}
-nav.top a.on{color:var(--ink);border-color:var(--ink)}nav.top a:first-child{padding-left:0;color:var(--ink);font-weight:600}
-h1,h2{font-family:var(--serif);letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:clamp(34px,6.4vw,64px);line-height:1.2;font-weight:700;margin:0 0 20px;max-width:15em}
-h2{font-size:clamp(25px,3.6vw,36px);line-height:1.35;font-weight:700;margin:0 0 14px}
-h3{font-size:18px;line-height:1.45;margin:0;font-weight:700}
-p{margin:0 0 16px}a{color:inherit;text-underline-offset:3px}
-header.wrap{padding-top:48px}.lead{font-size:clamp(18px,2.2vw,21px);line-height:1.7;max-width:680px}
-.by{font-size:14px;color:var(--sub);max-width:680px}
-section.wrap{padding-top:76px}
-/* 차트: 상자 없이 윗줄 하나로 구분 */
-.fig{border-top:1px solid var(--ink);padding:14px 0 0;margin:26px 0 0;min-width:0}
-.ft{font-size:18px;line-height:1.45;margin:0;font-weight:700}
-.dek{font-size:15px;line-height:1.5;color:var(--sub);margin:2px 0 12px}
-.src{font-size:13px;line-height:1.55;color:var(--sub);margin:8px 0 0}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}
-.split{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 52px;align-items:start}.split .fig{margin-top:6px}
-@media(max-width:820px){.two,.split{grid-template-columns:minmax(0,1fr)}.split .fig{margin-top:18px}section.wrap{padding-top:60px}header.wrap{padding-top:32px}}
-svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--sans);font-size:13px;fill:var(--ink);font-variant-numeric:tabular-nums}svg .t{fill:var(--sub)}svg .b{font-weight:700}
+.skip{position:fixed;left:16px;top:8px;z-index:60;background:#fff;color:#0F1B2D;padding:10px 16px;border-radius:10px;transform:translateY(-200%)}.skip:focus{transform:none}
+nav.top{position:sticky;top:0;z-index:20;background:#0F1B2D;color:#fff;transition:background-color .2s ease,color .2s ease}
+nav.top.lt{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+nav.top .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top a{flex:none;color:inherit;opacity:.72;text-decoration:none;font-size:14.5px;font-weight:500;padding:13px 11px;transition:opacity .15s ease}
+nav.top a.on{opacity:1;font-weight:700;box-shadow:inset 0 -2px 0 currentColor}nav.top a:first-child{padding-left:0;padding-right:18px;opacity:1;font-weight:700}
+@media(max-width:700px){nav.top .wrap{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 44px),transparent);padding-right:44px}}
+h1,h2,h3{text-wrap:balance}
+h1{font-size:clamp(38px,7.3vw,88px);line-height:1.1;font-weight:800;letter-spacing:-.04em;margin:0}
+h2{font-size:clamp(28px,4.1vw,46px);line-height:1.24;font-weight:800;letter-spacing:-.035em;margin:0 0 22px;max-width:19em}
+h3{font-size:20px;line-height:1.4;margin:0;font-weight:700;letter-spacing:-.015em}
+p{margin:0 0 16px}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+/* 첫 화면: 변수만 어두운 값으로 바꿔 차트가 그대로 따라온다 */
+.hero{--paper:#0F1B2D;--deep:#22344F;--ink:#FFFFFF;--sub:#B4C2D4;--line:#33455F;--grid:#263851;--m:#7FB2FF;--f:#FF7F97;--mute:#93A3B8;background:var(--paper);color:var(--ink)}
+.hero .wrap{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,4.4vw,56px)}
+.guess{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:26px 64px;margin-top:clamp(24px,3.4vw,44px)}
+.lead{font-size:17px;line-height:1.7;color:var(--sub);margin:0 0 30px}
+.guess .q{font-size:23px;line-height:1.45;font-weight:700;letter-spacing:-.025em;margin:0 0 16px;text-wrap:pretty}
+.guess .res{margin:18px 0 0;min-height:7.2em;color:var(--sub)}.guess .res b{color:var(--f);font-size:1.25em}
+.by{font-size:14px;color:var(--sub);margin:22px 0 0}
+section.wrap{padding-top:clamp(84px,10.5vw,136px)}
+.ft{font-size:20px;line-height:1.4;margin:0;font-weight:700;letter-spacing:-.015em}
+.fig{padding:0;margin:40px 0 0;min-width:0}
+.dek{font-size:15px;line-height:1.55;color:var(--sub);margin:4px 0 18px}
+.src{font-size:13.5px;line-height:1.6;color:var(--sub);margin:12px 0 0;max-width:760px}
+.play{--paper:#F1F5F9;--grid:#DCE3EB;--tint:#E0E8F0;--deep:#DFE8F1;background:var(--paper);border-radius:24px;padding:clamp(22px,3.4vw,44px);margin-top:clamp(48px,6vw,80px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px}
+.split{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:0 64px;align-items:start}.split .fig{margin-top:0}.split+.split{margin-top:clamp(56px,7vw,96px)}
+@media(min-width:821px){.split>.txt{position:sticky;top:84px}}
+@media(max-width:820px){.two,.split,.guess{grid-template-columns:minmax(0,1fr)}.split .fig{margin-top:22px}.guess .res{min-height:0}.play{margin-left:-20px;margin-right:-20px;border-radius:0;padding:32px 20px}.lead{margin-bottom:24px}}
+svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--sans);font-size:13px;fill:var(--ink);font-variant-numeric:tabular-nums}svg .t{fill:var(--sub)}svg .b{font-weight:700}svg .v{font-size:17px;font-weight:800;letter-spacing:-.01em}
 svg[tabindex]{touch-action:pan-y;cursor:crosshair}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
-.seg{display:inline-flex;flex-wrap:wrap;gap:0}
-.seg button,.btn{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .12s var(--out)}
-.seg button+button{border-left:0}.seg button[aria-pressed=true],.btn.p{background:var(--ink);color:var(--paper)}
-.seg button:active,.btn:active{transform:scale(.97)}
-@media(hover:hover) and (pointer:fine){.seg button[aria-pressed=false]:hover,.btn:not(.p):hover{background:var(--deep)}a:hover{text-decoration-thickness:2px}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:0 0 18px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.btn{font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:12px;background:var(--tint);color:var(--ink);transition:transform .16s var(--out),background-color .15s ease,opacity .15s ease}
+.hero .btn{background:#22344F}.btn.p,.hero .btn.p{background:var(--ink);color:var(--paper)}.btn:disabled,.hero .btn.p:disabled{background:none;color:var(--sub);box-shadow:inset 0 0 0 1px var(--line);cursor:not-allowed}
+.btn:active:not(:disabled),.chips button:active:not(:disabled){transform:scale(.97)}
+/* 선택 표시가 고른 쪽으로 미끄러진다 */
+.seg{position:relative;display:inline-flex;background:var(--tint);border-radius:12px;padding:3px}
+.seg::before{content:"";position:absolute;top:3px;bottom:3px;left:0;width:var(--w,0);transform:translateX(var(--x,0));background:var(--ink);border-radius:9px;transition:transform .22s var(--out),width .22s var(--out)}
+.seg button{position:relative;border:0;background:none;font-size:15px;font-weight:600;min-height:42px;padding:6px 15px;color:var(--sub);white-space:nowrap;border-radius:9px;transition:color .15s ease}
+.seg button[aria-pressed=true]{color:#fff}
 label.f{font-size:14px;color:var(--sub);display:flex;align-items:center;gap:8px}
-select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);padding:4px 8px;max-width:100%}
-input[type=range]{accent-color:var(--ink);height:44px;min-width:0;flex:1 1 110px;max-width:420px;margin:0;touch-action:manipulation}
-.yr{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;min-width:3.6em}
-#tip{position:fixed;z-index:50;left:0;top:0;pointer-events:none;background:var(--ink);color:#FFF8F2;padding:9px 12px;font-size:14px;line-height:1.55;max-width:270px;opacity:0;font-variant-numeric:tabular-nums}#tip b{display:block}#tip i{display:inline-block;width:12px;height:3px;margin-right:7px;vertical-align:4px}
+select{font:inherit;font-size:16px;font-weight:600;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23566375' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);padding:4px 36px 4px 14px;max-width:100%;appearance:none;-webkit-appearance:none;cursor:pointer;transition:border-color .15s ease}
+input[type=range]{appearance:none;-webkit-appearance:none;background:none;height:44px;min-width:0;flex:1 1 110px;max-width:420px;margin:0;touch-action:pan-y;cursor:pointer;--tr:linear-gradient(90deg,var(--ink) var(--p,0%),var(--line) 0)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--tr)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--tr)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1.5px var(--ink),0 2px 6px rgb(15 27 45/.22);transition:transform .16s var(--out)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1.5px var(--ink),0 2px 6px rgb(15 27 45/.22);transition:transform .16s var(--out)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}input[type=range]:active::-moz-range-thumb{transform:scale(1.14)}
+.yr{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:3.6em}
+@media(hover:hover) and (pointer:fine){.btn:not(.p):hover{background:var(--line)}.hero .btn:not(.p):hover{background:#30466A}.btn.p:hover:not(:disabled){opacity:.88}.seg button[aria-pressed=false]:hover{color:var(--ink)}select:hover{border-color:var(--ink)}nav.top a:hover{opacity:1}a:hover{text-decoration-thickness:2px}.chips button:hover:not(:disabled){border-color:var(--ink)}#heat td button:hover{box-shadow:inset 0 0 0 2px var(--ink)}ul.sum a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}}
+#tip{position:fixed;z-index:50;left:0;top:0;pointer-events:none;background:#fff;color:#0F1B2D;padding:11px 14px;border-radius:12px;box-shadow:0 0 0 1px rgb(15 27 45/.08),0 10px 28px rgb(15 27 45/.18);font-size:14px;line-height:1.6;max-width:270px;opacity:0;transition:opacity .12s ease;font-variant-numeric:tabular-nums}#tip b{display:block}#tip i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:7px;vertical-align:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* 맞혀 보기 */
-.guess{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:10px 52px;margin-top:34px;border-top:2px solid var(--ink);padding-top:20px}
-.guess .q{font-family:var(--serif);font-size:23px;line-height:1.5;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
-.guess output{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.guess input{display:block;width:100%;max-width:none}
-.guess .res{margin:14px 0 0;min-height:7.2em}
-@media(max-width:820px){.guess{grid-template-columns:minmax(0,1fr)}.guess .res{min-height:0}}
 .draw{animation:dr 1.1s var(--out) both}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.draw{animation:none}*{transition:none!important}}
-#c0 svg{cursor:crosshair}
+.gapin{animation:gi .7s var(--out) .55s both}@keyframes gi{from{opacity:0}}
+.hint{animation:hn 1.8s var(--out) 2 both}@keyframes hn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.draw,.gapin,.hint{animation:none}*,*::before{transition:none!important}}
 .flow{position:relative}.flow canvas{position:absolute;left:0;top:0;pointer-events:none}.flow svg{position:relative}
-.sim{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px 52px}.sim .k{margin:0 0 14px}.sim .k label{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.sim .k output{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.sim input[type=range]{display:block;width:100%;max-width:none}
-.sim .big{font-size:clamp(20px,2.6vw,25px);line-height:1.5;margin:0 0 6px}.sim .big b{font-size:1.5em;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font:inherit;font-size:14px;min-height:44px;padding:4px 14px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--deep);font-weight:700}
-.heat2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 44px;align-items:start}.heat2 #tr{position:sticky;top:70px}
-#heat td button{display:block;width:100%;height:42px;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}#heat td button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}
+.sim{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:22px 64px}.sim .k{margin:0 0 14px}.sim .k label{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.sim .k output{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.sim input[type=range]{display:block;width:100%;max-width:none}
+.sim .big{font-size:18px;line-height:1.4;margin:18px 0 10px;font-variant-numeric:tabular-nums}.sim .big b{display:block;font-size:52px;line-height:1.1;font-weight:800;letter-spacing:-.04em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:14.5px;font-weight:600;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:22px;background:#fff;transition:transform .16s var(--out),border-color .15s ease,background-color .15s ease,color .15s ease}.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}.chips button:disabled{opacity:.42;cursor:not-allowed}
+.heat2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 64px;align-items:start}.heat2 #tr{position:sticky;top:84px}
 @media(max-width:900px){.sim,.heat2{grid-template-columns:minmax(0,1fr)}.heat2 #tr{position:static}}
 #c9 svg{cursor:default}#c9 .d{cursor:pointer}
-/* 요약 */
-ul.sum{list-style:none;margin:22px 0 0;padding:0}ul.sum li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 52px;padding:18px 0;border-top:1px solid var(--line)}ul.sum b{font-size:18px;line-height:1.5}ul.sum span{max-width:640px}
-@media(max-width:820px){ul.sum li{grid-template-columns:minmax(0,1fr)}}
-/* 지역 표 */
+/* 요약: 왼쪽 숫자가 그 결과의 근거이고, 줄 전체가 해당 절로 간다 */
+ul.sum{list-style:none;margin:8px 0 0;padding:0}ul.sum li+li{border-top:1px solid var(--line)}
+ul.sum a{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:6px 64px;padding:30px 0;text-decoration:none;align-items:baseline}
+ul.sum .n{font-size:clamp(34px,4vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}ul.sum .n svg{display:inline-block;width:.52em;height:.52em;margin:0 .2em;vertical-align:.08em;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}ul.sum .n small{font-size:.44em;letter-spacing:-.01em;font-weight:700;margin-left:.1em}ul.sum .n em{font-style:normal;font-size:.42em;letter-spacing:-.01em;font-weight:700;margin-right:.3em}ul.sum .n em+em,ul.sum .n .f{margin-left:.5em}
+ul.sum b{display:block;font-size:21px;line-height:1.45;letter-spacing:-.02em;margin-bottom:6px}ul.sum span.d{display:block;max-width:640px;color:var(--sub)}
+@media(max-width:820px){ul.sum a{grid-template-columns:minmax(0,1fr);gap:12px;padding:26px 0}}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
-#heat th,#heat td{padding:0;text-align:center;font-weight:400;border-bottom:2px solid var(--paper)}#heat thead th{font-size:14px;color:var(--sub);padding:0 2px 8px}#heat tbody th{text-align:left;padding:0 12px 0 0;width:31%;line-height:1.35}#heat td{height:42px}#heat td+td{border-left:2px solid var(--paper)}#heat .st td{height:auto;text-align:left;font-size:14px;color:var(--sub);padding:14px 0 4px;border:0}#heat td.n{color:var(--sub)}
-@media(max-width:600px){#heat{font-size:14px}#heat tbody th{font-size:13px;width:30%;padding-right:6px}#heat thead th{font-size:13px}}
-.key{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);margin:10px 0 0}.key i{flex:0 1 180px;height:10px;background:linear-gradient(90deg,#D98A4E,#F2E3D6 50%,#5FA3A6)}
-/* 두 청년 */
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;margin-top:8px}.duo .who{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.duo .who select{flex:1 1 90px}
-.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(3px,.9vw,8px);max-width:360px}.dots i{aspect-ratio:1;border-radius:50%;background:var(--c);transition:opacity .25s ease}.dots i.x{opacity:.16}
-.cnt{font-size:clamp(17px,2.2vw,20px);margin:14px 0 0;line-height:1.5}.cnt b{font-size:clamp(28px,5vw,44px);letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.duo{gap:0 20px}}
-/* 질문 */
-dl.ask{margin:20px 0 0}dl.ask>div{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:6px 52px;padding:20px 0;border-top:1px solid var(--line)}dl.ask dt{font-weight:700;font-size:18px;line-height:1.5}dl.ask dd{margin:0;max-width:640px}
-@media(max-width:820px){dl.ask>div{grid-template-columns:minmax(0,1fr)}}
-ul.n{padding-left:20px;margin:0 0 20px;max-width:720px}ul.n li{margin-bottom:9px;font-size:16px;line-height:1.65}
-details{font-size:14px;margin-top:6px}summary{cursor:pointer;color:var(--sub);min-height:32px;padding:4px 0;width:fit-content}details .tw{overflow-x:auto}details table{font-size:13px;width:auto}details th,details td{padding:4px 12px 4px 0;text-align:right;white-space:nowrap;border-bottom:1px solid var(--grid);font-weight:400}details th:first-child{text-align:left}
-footer{margin-top:64px;padding:26px 0 calc(56px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+#heat{border-collapse:separate;border-spacing:3px}
+#heat th,#heat td{padding:0;text-align:center;font-weight:400}#heat thead th{font-size:14px;color:var(--sub);padding:0 2px 6px}#heat tbody th{text-align:left;padding:0 12px 0 0;width:31%;line-height:1.35}#heat td{height:44px;border-radius:8px}#heat .st td{height:auto;text-align:left;font-size:14px;font-weight:700;padding:18px 0 4px}#heat td.n{color:var(--sub)}
+#heat td button{display:block;width:100%;height:44px;border:0;padding:0;background:none;border-radius:8px;font-weight:500}#heat td button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink);font-weight:800}
+@media(max-width:600px){#heat{font-size:14px;border-spacing:2px}#heat tbody th{font-size:13px;width:28%;padding-right:4px}#heat thead th{font-size:12.5px;letter-spacing:-.02em}#heat td,#heat td button{border-radius:6px}}
+.key{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--sub);margin:14px 0 0}.key i{flex:0 1 180px;height:8px;border-radius:4px;background:linear-gradient(90deg,#EFA05E,#EEF2F6 50%,#58B0A9)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;margin-top:22px}.duo .who{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.duo .who select{flex:1 1 90px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(3px,.8vw,8px);max-width:440px}.dots i{aspect-ratio:1;border-radius:50%;background:var(--c);transition:opacity .25s ease}.dots i.x{opacity:.15}
+.cnt{font-size:16px;color:var(--sub);margin:20px 0 0;line-height:1.3}.cnt b{color:var(--ink);font-size:clamp(46px,8vw,96px);font-weight:800;letter-spacing:-.05em;line-height:1.05;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.duo{gap:0 18px}}
+dl.ask{margin:8px 0 0}dl.ask>div{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:8px 64px;padding:30px 0}dl.ask>div+div{border-top:1px solid var(--line)}dl.ask dt{font-weight:700;font-size:21px;line-height:1.45;letter-spacing:-.02em;text-wrap:balance}dl.ask dd{margin:0;max-width:660px}
+@media(max-width:820px){dl.ask>div{grid-template-columns:minmax(0,1fr);padding:26px 0}}
+ul.n{padding-left:20px;margin:0 0 24px;max-width:720px}ul.n li{margin-bottom:10px;font-size:16px;line-height:1.7}ul.n li::marker{color:var(--mute)}
+details{font-size:14px;margin-top:8px}summary{cursor:pointer;color:var(--sub);min-height:44px;display:flex;align-items:center;gap:7px;width:fit-content;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);transition:transform .16s var(--out)}details[open] summary::before{transform:rotate(45deg)}details .tw{overflow-x:auto}details table{font-size:13.5px;width:auto}details th,details td{padding:6px 14px 6px 0;text-align:right;white-space:nowrap;border-bottom:1px solid var(--grid);font-weight:400}details th:first-child{text-align:left}
+footer{margin-top:clamp(84px,10vw,128px);padding:32px 0 calc(56px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
 .logo{font-family:"D-DIN","DIN Alternate","Barlow","Arial Narrow",var(--sans);font-weight:700;letter-spacing:.22em;font-size:15px;color:var(--ink)}.logo sup{color:#D62828;letter-spacing:0}
 </style></head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 <nav class="top" aria-label="페이지 안내"><div class="wrap"><a href="../">← Analytics</a><a href="#sum">요약</a><a href="#size">규모</a><a href="#time">기간</a><a href="#sex">성별</a><a href="#region">지역</a><a href="#move">이동</a><a href="#duo">비교</a><a href="#ask">질문</a><a href="#note">주의</a></div></nav>
-<main>
-<header class="wrap"><h1>청년의 8년, 격차는 들어간 뒤에 벌어졌다</h1>
-<p class="lead">국가데이터처가 2017년에 22~39세였던 청년을 2024년까지 따라간 기록을 처음 내놓았습니다. 일자리로 들어가는 비율의 남녀 차이는 줄었습니다. 그런데 같은 사람을 8년 동안 지켜보면, 일자리에 남아 있는 비율의 차이는 해마다 커졌습니다.</p>
-<p class="by">2026년 12월 21일 발표 자료를 개인이 분석한 글입니다. 정부나 소속 기관의 입장이 아닙니다.</p>
-<div class="guess"><div><p class="q" id="gq">2017년에 일하던 여자 청년 100명 중, 해마다 몇 명이 계속 일하고 있었을까요?</p>
+<main id="main">
+<header class="hero"><div class="wrap"><h1>청년의 8년, 격차는 들어간 뒤에 벌어졌다</h1>
+<div class="guess"><div><p class="lead">국가데이터처가 2017년에 22~39세였던 청년을 2024년까지 따라간 기록을 처음 내놓았습니다. 일자리로 들어가는 비율의 남녀 차이는 줄었습니다. 그런데 같은 사람을 8년 동안 지켜보면, 일자리에 남아 있는 비율의 차이는 해마다 커졌습니다.</p><p class="q" id="gq">2017년에 일하던 여자 청년 100명 중, 해마다 몇 명이 계속 일하고 있었을까요?</p>
 <div class="ctl" style="margin:0"><button class="btn p" id="gb" disabled>답 확인하기</button><button class="btn" id="gs">그리지 않고 답 보기</button></div><p class="res" id="gt" aria-live="polite">남자 청년은 100명 중 83명이었습니다. 차트 위를 왼쪽에서 오른쪽으로 끌어서 여자 청년의 선을 그려 보세요.</p></div>
 <div><p class="ft">계속 일한 청년의 비율</p><p class="dek">2017년 취업자=100%, 해마다 소득 기록이 이어진 비율</p><div id="c0"></div><p class="src">1년에 한 달이라도 근로·사업소득이 있으면 취업으로 셉니다.</p></div></div>
-</header>
+<p class="by">2026년 12월 21일 발표 자료를 개인이 분석한 글입니다. 정부나 소속 기관의 입장이 아닙니다.</p></div></header>
 
 <section id="sum" class="wrap"><h2>다섯 층으로 읽은 결과</h2>
 <ul class="sum">
-<li><b>미취업 감소는 주로 덜 나간 덕분입니다</b><span>취업자가 미취업으로 빠지는 비율이 6.5%에서 4.7%로 낮아졌습니다. 이 흐름을 미취업 비율로 환산하면 개선분의 약 85%가 여기서 나옵니다.</span></li>
-<li><b>오래 머물수록 벗어나는 사람이 줄어듭니다</b><span>미취업 청년은 첫해에 36.5%가 벗어났지만, 7년을 채운 사람 가운데 다음 해에 벗어난 비율은 13.4%였습니다.</span></li>
-<li><b>남녀 차이는 유지 단계에서 커집니다</b><span>계속 일한 비율의 차이는 1년 뒤 3.4%p에서 7년 뒤 14.2%p가 됐습니다. 미취업 탈출률의 차이는 같은 기간 8.5%p에서 3.8%p로 줄었습니다.</span></li>
-<li><b>남자는 중부권, 여자는 수도권에서 좋은 일자리에 더 들어갑니다</b><span>양질의 일자리 진입률이 가장 높은 곳이 남자는 중부권(12.3%), 여자는 수도권(8.2%)입니다.</span></li>
-<li><b>수도권 이동의 이점은 취업에서 유지되고 질에서 옅어졌습니다</b><span>옮긴 청년과 비수도권에 남은 청년의 미취업 탈출률 차이는 26.2%p로 여전히 큽니다. 양질의 일자리 진입률 차이는 2.9%p에서 1.0%p로 줄었습니다.</span></li>
+<li><a href="#size"><span class="n">6.5<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 7h11M8 2.5 12.5 7 8 11.5"/></svg><span class="sr">에서 </span>4.7<small>%</small></span><span><b>미취업 감소는 주로 덜 나간 덕분입니다</b><span class="d">취업자가 미취업으로 빠지는 비율이 6.5%에서 4.7%로 낮아졌습니다. 이 흐름을 미취업 비율로 환산하면 개선분의 약 85%가 여기서 나옵니다.</span></span></a></li>
+<li><a href="#time"><span class="n">36.5<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 7h11M8 2.5 12.5 7 8 11.5"/></svg><span class="sr">에서 </span>13.4<small>%</small></span><span><b>오래 머물수록 벗어나는 사람이 줄어듭니다</b><span class="d">미취업 청년은 첫해에 36.5%가 벗어났지만, 7년을 채운 사람 가운데 다음 해에 벗어난 비율은 13.4%였습니다.</span></span></a></li>
+<li><a href="#sex"><span class="n">3.4<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 7h11M8 2.5 12.5 7 8 11.5"/></svg><span class="sr">에서 </span>14.2<small>%p</small></span><span><b>남녀 차이는 유지 단계에서 커집니다</b><span class="d">계속 일한 비율의 차이는 1년 뒤 3.4%p에서 7년 뒤 14.2%p가 됐습니다. 미취업 탈출률의 차이는 같은 기간 8.5%p에서 3.8%p로 줄었습니다.</span></span></a></li>
+<li><a href="#region"><span class="n"><em>남</em>12.3<em class="f">여</em>8.2<small>%</small></span><span><b>남자는 중부권, 여자는 수도권에서 좋은 일자리에 더 들어갑니다</b><span class="d">양질의 일자리 진입률이 가장 높은 곳이 남자는 중부권(12.3%), 여자는 수도권(8.2%)입니다.</span></span></a></li>
+<li><a href="#move"><span class="n">2.9<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 7h11M8 2.5 12.5 7 8 11.5"/></svg><span class="sr">에서 </span>1.0<small>%p</small></span><span><b>수도권 이동의 이점은 취업에서 유지되고 질에서 옅어졌습니다</b><span class="d">옮긴 청년과 비수도권에 남은 청년의 미취업 탈출률 차이는 26.2%p로 여전히 큽니다. 양질의 일자리 진입률 차이는 2.9%p에서 1.0%p로 줄었습니다.</span></span></a></li>
 </ul></section>
 
 <section id="size" class="wrap"><h2>들어오는 청년도, 나가는 청년도 줄었습니다</h2>
 <div class="split"><div class="txt"><p>2023년과 2024년 사이 청년 1,149만 명 가운데 55만 명이 미취업에서 취업으로, 47만 명이 취업에서 미취업으로 옮겼습니다. 두 흐름의 차이는 8만 명입니다.</p><p>2017년과 2018년 사이에는 각각 81만 명과 64만 명이었습니다. 오가는 사람이 함께 줄었고, 미취업에 그대로 머문 사람도 150만 명에서 94만 명으로 줄었습니다.</p></div>
 <div class="fig"><h3 id="h1"></h3><p class="dek">점 하나가 1만 명입니다. 왼쪽은 전년, 오른쪽은 다음 해 상태입니다</p><div class="ctl"><span class="seg" id="s1" role="group" aria-label="강조할 흐름"><button data-v="a">모두</button><button data-v="ne">들어온 사람</button><button data-v="en">나간 사람</button></span><button class="btn" id="p1">멈추기</button></div><div class="ctl"><input type="range" id="y1" min="0" max="6" value="6" aria-label="연도"><span class="yr" id="y1v"></span></div><div id="c1" class="flow"></div><p class="src">원문 4쪽 인원표는 ‘탈출자’와 ‘이탈자’의 행 이름이 서로 바뀐 것으로 보입니다. 이름대로 계산하면 2024년 탈출률이 33.3%로 발표치 37.1%와 어긋나고, 바꾸면 7개 연도 모두 발표치와 0.2%p 안에서 맞습니다. 여기서는 바꿔서 그렸습니다.</p></div></div>
-<div class="split" style="margin-top:44px"><div class="txt"><p>들어오는 비율과 나가는 비율을 합치면 한 숫자로 볼 수 있습니다. 두 비율이 그대로 이어질 때 미취업이 결국 어느 수준에 머무는지를 뜻하는 ‘균형 미취업 비율’입니다.</p><p>전국 값은 15.6%에서 11.2%로 내려왔습니다. 하락분 4.4%p 가운데 약 85%는 이탈률이, 나머지는 탈출률이 만든 것으로 계산됩니다. 채용의 문이 넓어진 효과는 상대적으로 작았을 가능성이 있습니다. 아래에서 두 비율을 직접 바꿔 볼 수 있습니다.</p></div>
+<div class="split"><div class="txt"><p>들어오는 비율과 나가는 비율을 합치면 한 숫자로 볼 수 있습니다. 두 비율이 그대로 이어질 때 미취업이 결국 어느 수준에 머무는지를 뜻하는 ‘균형 미취업 비율’입니다.</p><p>전국 값은 15.6%에서 11.2%로 내려왔습니다. 하락분 4.4%p 가운데 약 85%는 이탈률이, 나머지는 탈출률이 만든 것으로 계산됩니다. 채용의 문이 넓어진 효과는 상대적으로 작았을 가능성이 있습니다. 아래에서 두 비율을 직접 바꿔 볼 수 있습니다.</p></div>
 <div class="fig"><h3>지금 흐름이 이어질 때의 미취업 비율</h3><p class="dek">이탈률 ÷ (이탈률 + 탈출률), %</p><div class="ctl"><label class="f">지역 <select id="r2"></select></label></div><div id="c2"></div><p class="src">개인 계산입니다. 전망이 아니라 그해 흐름의 세기를 비교하는 값입니다.</p></div></div>
-<div class="fig" style="margin-top:48px"><h3>두 비율을 직접 바꿔 보세요</h3><p class="dek">들어오는 비율과 나가는 비율이 달라지면 미취업 비율이 어디로 움직이는지 계산합니다. 가로축은 앞으로 지나는 햇수입니다</p>
+<div class="fig play"><h3>두 비율을 직접 바꿔 보세요</h3><p class="dek">들어오는 비율과 나가는 비율이 달라지면 미취업 비율이 어디로 움직이는지 계산합니다. 가로축은 앞으로 지나는 햇수입니다</p>
 <div class="ctl"><label class="f">출발점 <select id="gr"></select><select id="gx" aria-label="출발점 성별"><option value="T">전체</option><option value="M">남자</option><option value="F" selected>여자</option></select></label><span class="chips" id="pre"><button data-v="m">이탈률을 남자 수준으로</button><button data-v="c">이탈률을 수도권 수준으로</button><button data-v="r">처음으로</button></span></div>
-<div class="sim"><div><div class="k"><label for="se">미취업 탈출률 <output id="seo" for="se"></output></label><input type="range" id="se" min="20" max="70" step="0.1"></div><div class="k"><label for="sx">취업 이탈률 <output id="sxo" for="sx"></output></label><input type="range" id="sx" min="1" max="12" step="0.1"></div><p class="big" id="so"></p><p id="sq" class="src" style="font-size:15px;color:var(--ink)" aria-live="polite"></p></div><div id="cs"></div></div>
+<div class="sim"><div><div class="k"><label for="se">미취업 탈출률 <output id="seo" for="se"></output></label><input type="range" id="se" min="20" max="70" step="0.1"></div><div class="k"><label for="sx">취업 이탈률 <output id="sxo" for="sx"></output></label><input type="range" id="sx" min="1" max="12" step="0.1"></div><p class="big" id="so"></p><p id="sq" class="src" style="font-size:15px" aria-live="polite"></p></div><div id="cs"></div></div>
 <p class="src">두 비율이 계속 같다고 놓은 단순 계산입니다. 나이 변화, 경기, 정책 비용은 넣지 않았습니다. 2024년 값에서 출발합니다.</p></div></section>
 
 <section id="time" class="wrap"><h2>첫 두 해가 지나면 벗어나기 어려워집니다</h2>
@@ -128,9 +144,9 @@ footer{margin-top:64px;padding:26px 0 calc(56px + env(safe-area-inset-bottom));b
 <section id="region" class="wrap"><h2>들어가기 어려운 대경권, 고소득은 가장 오래 이어집니다</h2>
 <div class="txt"><p>대경권은 미취업 탈출률과 취업 지속률이 다섯 권역에서 가장 낮습니다. 그런데 고소득과 양질의 일자리를 8년간 지킨 비율은 가장 높습니다. 좋은 일자리의 수는 적고, 한번 잡으면 오래 머무는 구조일 수 있습니다.</p></div>
 <div class="fig"><h3 id="h5"></h3><p class="dek">2024년 값, %. 색은 전국 평균보다 유리한지 불리한지를 나타냅니다. 칸을 누르면 그 권역의 7년 추이가 나옵니다</p><div class="ctl"><span class="seg" id="x5" role="group" aria-label="성별"><button data-v="T">전체</button><button data-v="M">남자</button><button data-v="F">여자</button></span></div><div class="heat2"><div><table id="heat"></table><p class="key"><span>불리</span><i></i><span>유리</span></p><p class="src">색의 진하기는 지표마다 전국과 가장 크게 벌어진 권역을 기준으로 맞췄습니다. 권역 값은 그 지역에 계속 산 사람만, 전국 값은 옮긴 사람까지 포함합니다.</p></div><div id="tr"><h3 id="ht"></h3><p class="dek" id="hd" aria-live="polite"></p><div id="ct"></div></div></div></div>
-<div class="split" style="margin-top:48px"><div class="txt"><p>좋은 일자리로 들어가는 길은 남녀가 다릅니다. 남자의 진입률은 중부권과 동남권이 수도권보다 높습니다. 여자는 수도권이 가장 높고 나머지 권역은 모두 7%에 못 미칩니다.</p><p>그래서 남녀 차이는 수도권에서 2.8%p, 중부권과 동남권에서 5.5%p 이상입니다. 제조업 비중이 큰 지역에서 차이가 더 크게 나타난 셈입니다.</p></div>
+<div class="split" style="margin-top:clamp(56px,7vw,96px)"><div class="txt"><p>좋은 일자리로 들어가는 길은 남녀가 다릅니다. 남자의 진입률은 중부권과 동남권이 수도권보다 높습니다. 여자는 수도권이 가장 높고 나머지 권역은 모두 7%에 못 미칩니다.</p><p>그래서 남녀 차이는 수도권에서 2.8%p, 중부권과 동남권에서 5.5%p 이상입니다. 제조업 비중이 큰 지역에서 차이가 더 크게 나타난 셈입니다.</p></div>
 <div class="fig"><h3>양질의 일자리에 새로 들어간 비율</h3><p class="dek">고용이 안정적이고 소득이 중위의 1.5배를 넘는 일자리, %</p><div class="ctl"><input type="range" id="y6" min="0" max="6" value="6" aria-label="연도"><span class="yr" id="y6v"></span></div><div id="c6"></div></div></div>
-<div class="fig" style="margin-top:48px"><h3>지표 두 개를 골라 7년의 움직임을 보세요</h3><p class="dek">점은 권역별 남녀 청년, 꼬리는 지나온 길입니다. 점이나 권역 이름을 누르면 이름이 붙습니다</p>
+<div class="fig play"><h3>지표 두 개를 골라 7년의 움직임을 보세요</h3><p class="dek">점은 권역별 남녀 청년, 꼬리는 지나온 길입니다. 점이나 권역 이름을 누르면 이름이 붙습니다</p>
 <div class="ctl"><label class="f">가로 <select id="bx"></select></label><label class="f">세로 <select id="by"></select></label><span class="chips" id="bc" role="group" aria-label="이름을 붙일 권역"></span></div>
 <div class="ctl"><button class="btn" id="bp">7년 재생</button><input type="range" id="bt" min="0" max="6" step="0.01" value="6" aria-label="연도"><span class="yr" id="bv"></span></div><div id="c9"></div>
 <p class="src">축은 0에서 시작하지 않습니다. 고른 지표의 7년 최솟값과 최댓값에 맞췄습니다.</p></div></section>
@@ -143,7 +159,7 @@ footer{margin-top:64px;padding:26px 0 calc(56px + env(safe-area-inset-bottom));b
 
 <section id="duo" class="wrap"><h2>두 청년의 8년을 나란히 놓아 보세요</h2>
 <div class="txt"><p>출발 상태와 두 사람의 조건을 고르고 연도를 옮기면, 100명 중 몇 명이 같은 상태에 남아 있는지 볼 수 있습니다.</p></div>
-<div class="fig"><div class="ctl"><label class="f">2017년 상태 <select id="d8"><option value="estay">취업</option><option value="qstay">양질의 일자리</option><option value="hstay">고소득</option><option value="lstay">저소득</option><option value="ustay">고용 불안정 저소득</option><option value="nstay">미취업</option></select></label></div>
+<div class="fig play"><div class="ctl"><label class="f">2017년 상태 <select id="d8"><option value="estay">취업</option><option value="qstay">양질의 일자리</option><option value="hstay">고소득</option><option value="lstay">저소득</option><option value="ustay">고용 불안정 저소득</option><option value="nstay">미취업</option></select></label></div>
 <div class="ctl"><button class="btn" id="p8">8년 재생</button><input type="range" id="y8" min="0" max="7" value="7" aria-label="연도"><span class="yr" id="y8v"></span></div>
 <div class="duo" id="c8"></div><p class="src" id="t8" aria-live="polite" style="font-size:16px;color:var(--ink);margin-top:20px"></p></div></section>
 
@@ -179,11 +195,11 @@ const hide=()=>tip.style.opacity=0;addEventListener('scroll',hide,{passive:true}
 function draw(el,o){const op=el.querySelector("details")?.open,W=el.clientWidth,H=o.h||300,n=o.x.length,mr=o.mr||88,ml=4,t=16,b=28,sx=i=>ml+34+(W-ml-34-mr)*i/(n-1),sy=v=>t+(H-t-b)*(1-v/o.max);
 let s='';for(let v=0;v<=o.max+.01;v+=o.step)s+=`<line x1="${ml}" x2="${W-mr+8}" y1="${sy(v)}" y2="${sy(v)}" stroke="${v?'var(--grid)':'var(--ink)'}"/>`+(v?`<text class="t" x="${ml}" y="${sy(v)-4}">${v}${v+o.step>o.max+.01?'%':''}</text>`:'');
 const skip=(W-mr)/n<42?2:1;o.x.forEach((x,i)=>{if((n-1-i)%skip==0)s+=`<text class="t" text-anchor="middle" x="${sx(i)}" y="${H-8}">${String(x).length==4&&W<520?'’'+String(x).slice(2):x}</text>`});
-const S=o.s;if(o.gap&&S.length>1)s+=`<path d="M${S[0].v.map((v,i)=>sx(i)+' '+sy(v)).join('L')}L${S[1].v.map((v,i)=>sx(i)+' '+sy(v)).reverse().join('L')}Z" fill="var(--deep)"/>`+[0,n-1].map(i=>`<line x1="${sx(i)}" x2="${sx(i)}" y1="${sy(S[0].v[i])}" y2="${sy(S[1].v[i])}" stroke="var(--ink)" stroke-dasharray="2 3"/>`).join('');
+const S=o.s;if(o.gap&&S.length>1)s+=`<path d="M${S[0].v.map((v,i)=>sx(i)+' '+sy(v)).join('L')}L${S[1].v.map((v,i)=>sx(i)+' '+sy(v)).reverse().join('L')}Z" fill="var(--deep)"${o.fade?' class="gapin"':""}/>`+[0,n-1].map(i=>`<line x1="${sx(i)}" x2="${sx(i)}" y1="${sy(S[0].v[i])}" y2="${sy(S[1].v[i])}" stroke="var(--ink)" stroke-dasharray="2 3"/>`).join('');
 S.filter(q=>q.bg).forEach(q=>s+=`<path d="M${q.v.map((v,i)=>sx(i)+' '+sy(v)).join('L')}" fill="none" stroke="var(--mute)" stroke-opacity=".5" stroke-width="1.5"/>`);
-S.filter(q=>!q.bg).forEach(q=>{s+=`<path ${q.draw?'class="draw" pathLength="1" stroke-dasharray="1"':q.dash?'stroke-dasharray="3 5"':''} d="M${q.v.map((v,i)=>sx(i)+' '+sy(v)).join('L')}" fill="none" stroke="${q.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${sx(n-1)}" cy="${sy(q.v[n-1])}" r="4.5" fill="${q.c}" stroke="var(--paper)" stroke-width="2"/>`});
-let L=S.filter(q=>!q.bg).map(q=>({q,y:sy(q.v[n-1])})).sort((a,b)=>a.y-b.y);for(let k=0;k<9;k++)for(let i=1;i<L.length;i++){const g=(o.lh||34)-(L[i].y-L[i-1].y);if(g>0){L[i].y+=g/2;L[i-1].y-=g/2}}
-L.forEach(({q,y})=>{s+=`<text class="b" x="${W-mr+14}" y="${y}">${f1(q.v[n-1])}</text><text class="t" x="${W-mr+14}" y="${y+15}" style="font-size:12.5px">${q.s||q.n}</text>`});
+S.filter(q=>!q.bg).forEach(q=>{s+=`<path ${q.draw?'class="draw" pathLength="1" stroke-dasharray="1"':q.dash?'stroke-dasharray="3 5"':''} d="M${q.v.map((v,i)=>sx(i)+' '+sy(v)).join('L')}" fill="none" stroke="${q.c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${sx(n-1)}" cy="${sy(q.v[n-1])}" r="4.5" fill="${q.c}" stroke="var(--paper)" stroke-width="2"/>`});
+let L=S.filter(q=>!q.bg).map(q=>({q,y:sy(q.v[n-1])})).sort((a,b)=>a.y-b.y);for(let k=0;k<9;k++)for(let i=1;i<L.length;i++){const g=(o.lh||38)-(L[i].y-L[i-1].y);if(g>0){L[i].y+=g/2;L[i-1].y-=g/2}}
+L.forEach(({q,y})=>{s+=`<text class="v" x="${W-mr+14}" y="${y+1}">${f1(q.v[n-1])}</text><text class="t" x="${W-mr+14}" y="${y+17}">${q.s||q.n}</text>`});
 el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" tabindex="0" role="img" aria-label="${o.label}. 화살표 키로 연도별 값을 읽을 수 있습니다">${s}<g class="cx" style="display:none"><line y1="${t}" y2="${H-b}" stroke="var(--ink)"/>${S.map(q=>`<circle r="4.5" fill="${q.c}" stroke="var(--paper)" stroke-width="2"/>`).join('')}</g></svg>`+(o.tbl===false?'':`<details><summary>표로 보기</summary><div class="tw"><table><tr><th>구분</th>${o.x.map(x=>`<th>${x}</th>`).join('')}</tr>${S.map(q=>`<tr><th scope="row">${q.n}</th>${q.v.map(v=>`<td>${f1(v)}</td>`).join('')}</tr>`).join('')}</table></div></details>`);
 if(op)el.querySelector('details').open=true;const g=el.querySelector('svg'),cx=g.querySelector('.cx');let cur=n-1;
 const mark=i=>{if(i==null)return cx.style.display='none';cx.style.display='';cx.firstChild.setAttribute('x1',sx(i));cx.firstChild.setAttribute('x2',sx(i));cx.querySelectorAll('circle').forEach((c,j)=>{c.setAttribute('cx',sx(i));c.setAttribute('cy',sy(S[j].v[i]))})},peers=()=>(o.link?.()||[]).filter(e=>e!=el&&e._mark);el._mark=mark;
@@ -195,32 +211,33 @@ g.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefaul
 const RM=matchMedia('(prefers-reduced-motion:reduce)');
 function line(el,o){const a=el._v,b=o.s.map(q=>q.v),sig=[o.s.length,o.x.length,o.max].join();cancelAnimationFrame(el._r);const same=a&&el._s==sig&&!RM.matches&&!o.now&&JSON.stringify(a)!=JSON.stringify(b);el._v=b;el._s=sig;if(!same)return draw(el,o);
 const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/420),e=1-(1-k)**3;draw(el,k<1?{...o,s:o.s.map((q,j)=>({...q,v:q.v.map((v,i)=>a[j][i]+(v-a[j][i])*e)}))}:o);if(k<1)el._r=requestAnimationFrame(f)};f(t0)}
-const seg=(id,val,fn)=>{const g=$(id),set=v=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));set(val);g.onclick=e=>{const b=e.target.closest('button');if(b){set(b.dataset.v);fn(b.dataset.v)}}};
+const SG=[],rf=()=>document.querySelectorAll('input[type=range]').forEach(r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%'));
+const seg=(id,val,fn)=>{const g=$(id),pos=()=>{const b=g.querySelector('[aria-pressed=true]');g.style.setProperty('--x',b.offsetLeft+'px');g.style.setProperty('--w',b.offsetWidth+'px')},set=v=>{g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));pos()};SG.push(pos);set(val);g.onclick=e=>{const b=e.target.closest('button');if(b){set(b.dataset.v);fn(b.dataset.v)}}};
 const Y8=[2017,...Y],lv=v=>[100,...v];
 
 /* 0 손으로 그리기 */
-const G=[100,...Array(7).fill(null)];let ans=false,first=false,ki=0;
+const G=[100,...Array(7).fill(null)];let ans=false,first=false,ki=0;const HH=()=>innerWidth>820?470:340;
 function setG(i,v){if(i<1)return;v=Math.max(0,Math.min(100,v));let p=i-1;while(G[p]==null)p--;for(let j=p+1;j<i;j++)G[j]=G[p]+(v-G[p])*(j-p)/(i-p);G[i]=v;for(let j=1;j<8;j++)if(G[j]!=null)G[j]=j<i?Math.max(G[j],v):j>i?Math.min(G[j],v):v;$('#gb').disabled=G[7]==null;c0()}
-function c0(){const m=lv(D.estay.전국.M),el=$('#c0');if(ans){const s=[{n:'남자',c:'var(--m)',v:m},{n:'여자',c:'var(--f)',v:lv(D.estay.전국.F),draw:first}];if(G[7]!=null)s.push({n:'내 그림',c:'var(--mute)',v:G,dash:1});line(el,{x:Y8,s,max:100,step:25,h:340,mr:70,lh:33,now:1,label:'계속 일한 청년의 비율. 남자는 2024년 83.3%, 여자는 69.1%'});first=false;return}
-const W=el.clientWidth,H=340,mr=70,x=i=>38+(W-38-mr)*i/7,y=v=>16+(H-44)*(1-v/100),P=G.map((v,i)=>v==null?null:x(i)+' '+y(v)).filter(Boolean),last=P.length-1,foc=document.activeElement==el.firstElementChild;
-el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" tabindex="0" role="application" aria-label="여자 청년의 선 그리기. 좌우 화살표로 연도, 위아래 화살표로 비율을 정합니다"><rect x="${x(0)}" y="16" width="${x(7)-x(0)}" height="${H-44}" fill="var(--deep)" opacity=".55"/>${[0,25,50,75,100].map(v=>`<line x1="4" x2="${x(7)+8}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'var(--grid)':'var(--ink)'}"/>${v?`<text class="t" x="4" y="${y(v)-4}">${v}${v==100?'%':''}</text>`:''}`).join('')}${Y8.map((q,i)=>W<520&&!(i%2)?'':`<text class="t" x="${x(i)}" y="${H-8}" text-anchor="middle">${W<520?'’'+String(q).slice(2):q}</text>`).join('')}
-<path d="M${m.map((v,i)=>x(i)+' '+y(v)).join('L')}" fill="none" stroke="var(--m)" stroke-width="2.5"/><text class="b" x="${x(7)+14}" y="${y(m[7])}">83.3</text><text class="t" x="${x(7)+14}" y="${y(m[7])+15}">남자</text>
-${last?`<path d="M${P.join('L')}" fill="none" stroke="var(--f)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`:`<text x="${(x(0)+x(7))/2}" y="${y(38)}" text-anchor="middle" style="font-size:16px" class="b">여기를 끌어서 그려 보세요</text><path d="M${x(1)} ${y(28)}H${x(6)}m-9 -6l9 6l-9 6" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`}
+function c0(){const m=lv(D.estay.전국.M),el=$('#c0');if(ans){const s=[{n:'남자',c:'var(--m)',v:m},{n:'여자',c:'var(--f)',v:lv(D.estay.전국.F),draw:first}];if(G[7]!=null)s.push({n:'내 그림',c:'var(--mute)',v:G,dash:1});line(el,{x:Y8,s,max:100,step:25,h:HH(),mr:70,now:1,gap:1,fade:first,label:'계속 일한 청년의 비율. 남자는 2024년 83.3%, 여자는 69.1%'});first=false;return}
+const W=el.clientWidth,H=HH(),mr=70,x=i=>38+(W-38-mr)*i/7,y=v=>16+(H-44)*(1-v/100),P=G.map((v,i)=>v==null?null:x(i)+' '+y(v)).filter(Boolean),last=P.length-1,foc=document.activeElement==el.firstElementChild;
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" tabindex="0" role="application" aria-label="여자 청년의 선 그리기. 좌우 화살표로 연도, 위아래 화살표로 비율을 정합니다"><rect x="${x(0)}" y="16" width="${x(7)-x(0)}" height="${H-44}" fill="var(--deep)" opacity=".55"/>${[0,25,50,75,100].map(v=>`<line x1="4" x2="${x(7)+8}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'var(--grid)':'var(--ink)'}"/>${v?`<text class="t" x="4" y="${y(v)-(v==100?13:4)}">${v}${v==100?'%':''}</text>`:''}`).join('')}${Y8.map((q,i)=>W<520&&!(i%2)?'':`<text class="t" x="${x(i)}" y="${H-8}" text-anchor="middle">${W<520?'’'+String(q).slice(2):q}</text>`).join('')}
+<path d="M${m.map((v,i)=>x(i)+' '+y(v)).join('L')}" fill="none" stroke="var(--m)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(7)}" cy="${y(m[7])}" r="4.5" fill="var(--m)" stroke="var(--paper)" stroke-width="2"/><text class="v" x="${x(7)+14}" y="${y(m[7])+1}">83.3</text><text class="t" x="${x(7)+14}" y="${y(m[7])+17}">남자</text>
+${last?`<path d="M${P.join('L')}" fill="none" stroke="var(--f)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`:`<text x="${(x(0)+x(7))/2}" y="${y(38)}" text-anchor="middle" style="font-size:17px" class="b">여기를 끌어서 그려 보세요</text><path class="hint" pathLength="1" stroke-dasharray="1" d="M${x(1)} ${y(28)}H${x(6)}m-9 -7l9 7l-9 7" fill="none" stroke="var(--f)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`}
 ${G.map((v,i)=>v==null?'':`<circle cx="${x(i)}" cy="${y(v)}" r="${i==last?8:4}" fill="var(--f)" stroke="var(--paper)" stroke-width="2"/>`).join('')}${last?`<text class="b" x="${x(last)+(last==7?14:0)}" y="${last==7?Math.max(y(G[7])+5,y(m[7])+36):y(G[last])+26}" text-anchor="${last==7?'start':'middle'}">${Math.round(G[last])}명</text>`:''}</svg>`;
 const g=el.firstElementChild;if(foc)g.focus();g.onkeydown=e=>{const k=e.key;if(k=='ArrowRight'||k=='ArrowLeft')ki=Math.max(1,Math.min(7,ki+(k=='ArrowRight'?1:-1)));else if(k=='ArrowUp'||k=='ArrowDown')setG(ki,(G[ki]??G.slice(0,ki).filter(v=>v!=null).pop())+(k=='ArrowUp'?1:-1));else return;e.preventDefault();$('#live').textContent=`${Y8[ki]}년 ${G[ki]==null?'아직 비어 있음':Math.round(G[ki])+'명'}`}}
-{const el=$('#c0');let dn=false;const put=e=>{const r=el.getBoundingClientRect(),W=el.clientWidth;setG(Math.max(0,Math.min(7,Math.round((e.clientX-r.left-38)/((W-108)/7)))),100*(1-(e.clientY-r.top-16)/296))};el.style.touchAction='pan-y';el.addEventListener('pointerdown',e=>{if(ans)return;dn=true;el.setPointerCapture(e.pointerId);put(e)});el.addEventListener('pointermove',e=>dn&&!ans&&put(e));['pointerup','pointercancel'].forEach(k=>el.addEventListener(k,()=>dn=false))}
+{const el=$('#c0');let dn=false;const put=e=>{const r=el.getBoundingClientRect(),W=el.clientWidth;setG(Math.max(0,Math.min(7,Math.round((e.clientX-r.left-38)/((W-108)/7)))),100*(1-(e.clientY-r.top-16)/(HH()-44)))};el.style.touchAction='pan-y';el.addEventListener('pointerdown',e=>{if(ans)return;dn=true;el.setPointerCapture(e.pointerId);put(e)});el.addEventListener('pointermove',e=>dn&&!ans&&put(e));['pointerup','pointercancel'].forEach(k=>el.addEventListener(k,()=>dn=false))}
 function reveal(){ans=first=true;c0();const t='2024년까지 계속 일한 여자 청년은 100명 중 <b>69명</b>입니다. ',u=' 남자와의 차이는 첫해 3.4%p에서 7년 뒤 14.2%p로 벌어졌습니다.';if(G[7]==null)$('#gt').innerHTML=t+u;else{const f=lv(D.estay.전국.F),e=f.slice(1).reduce((s,v,i)=>s+Math.abs(v-G[i+1]),0)/7,d=Math.round(G[7])-69;$('#gt').innerHTML=t+(d?`그린 선은 끝에서 ${Math.abs(d)}명 ${d>0?'많고':'적고'}`:'끝을 정확히 맞혔고')+`, 해마다 평균 ${f1(e)}명 어긋났습니다.`+u}$('#gb').hidden=true;$('#gs').textContent='다시 그리기'}
 $('#gb').onclick=reveal;$('#gs').onclick=()=>{if(!ans)return reveal();ans=false;G.fill(null,1);$('#gb').hidden=false;$('#gb').disabled=true;$('#gs').textContent='그리지 않고 답 보기';$('#gt').textContent='차트 위를 왼쪽에서 오른쪽으로 끌어서 그려 보세요.';c0()};
 
 /* 1 흐름 */
 const P={ee:[93,95.4,97.1,95.5,96.1,96.5,95.3],nn:[15,13.9,13.6,12.4,10.9,10,9.4],ne:[8.1,7.7,7.2,7.6,7,5.9,5.5],en:[6.4,6.3,6.4,5.5,4.9,4.9,4.7]};
 function c1(){const i=+$('#y1').value,el=$('#c1'),W=el.clientWidth,H=330,k=2.05,gap=44,q=Object.fromEntries(Object.entries(P).map(([a,v])=>[a,v[i]*10])),lw=W<460?66:92,x0=lw,x1=W-lw,h=v=>v*k/10;
-$('#y1v').textContent=`${Y[i]-1}→${Y[i]}년`;$('#h1').textContent=`들어온 청년 ${q.ne.toFixed(0)}만 명, 나간 청년 ${q.en.toFixed(0)}만 명`;
+rf();$('#y1v').textContent=`${Y[i]-1}→${Y[i]}년`;$('#h1').textContent=`들어온 청년 ${q.ne.toFixed(0)}만 명, 나간 청년 ${q.en.toFixed(0)}만 명`;
 const T=6,le=T,ln=T+h(q.ee+q.en)+gap,re=T,rn=T+h(q.ee+q.ne)+gap,band=(y0,y1,v,c,t)=>{const m=(x0+x1)/2;return`<path data-t="${t}" d="M${x0+8} ${y0}C${m} ${y0} ${m} ${y1} ${x1-8} ${y1}L${x1-8} ${y1+h(v)}C${m} ${y1+h(v)} ${m} ${y0+h(v)} ${x0+8} ${y0+h(v)}Z" fill="${c}" fill-opacity=".22"/>`},n=(x,y,v)=>`<rect x="${x}" y="${y}" width="8" height="${h(v)}" fill="var(--ink)"/>`,lab=(x,y,a,t,v)=>`<text class="b" x="${x}" y="${y}" text-anchor="${a}">${t}</text><text class="t" x="${x}" y="${y+17}" text-anchor="${a}">${Math.round(v).toLocaleString()}만</text>`;
-const mid=v=>v/2;FL={x0:x0+8,x1:x1-8,W,H,b:{ee:[le,re,h(q.ee),q.ee],nn:[ln,rn+h(q.en),h(q.nn),q.nn],en:[le+h(q.ee),rn,h(q.en),q.en],ne:[ln+h(q.nn),re+h(q.ee),h(q.ne),q.ne]}};el.innerHTML=`<canvas></canvas><svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="취업 유지 ${q.ee.toFixed(0)}만, 미취업에서 취업 ${q.ne.toFixed(0)}만, 취업에서 미취업 ${q.en.toFixed(0)}만, 미취업 유지 ${q.nn.toFixed(0)}만 명">${band(le,re,q.ee,'#C9A78F','취업 유지 '+q.ee.toFixed(0)+'만 명')}${band(ln+h(0),rn+h(q.en),q.nn,'#9A7B68','미취업 유지 '+q.nn.toFixed(0)+'만 명')}${band(le+h(q.ee),rn,q.en,'var(--s3)','취업에서 미취업으로 '+q.en.toFixed(0)+'만 명')}${band(ln+h(q.nn),re+h(q.ee),q.ne,'var(--s2)','미취업에서 취업으로 '+q.ne.toFixed(0)+'만 명')}
-${n(x0,le,q.ee+q.en)}${n(x0,ln,q.nn+q.ne)}${n(x1-8,re,q.ee+q.ne)}${n(x1-8,rn,q.en+q.nn)}${lab(x0-8,le+mid(h(q.ee)),'end','취업',q.ee+q.en)}${lab(x0-8,ln+mid(h(q.nn+q.ne)),'end','미취업',q.nn+q.ne)}${lab(x1+8,re+mid(h(q.ee)),'start','취업',q.ee+q.ne)}${lab(x1+8,rn+mid(h(q.nn+q.en)),'start','미취업',q.nn+q.en)}<text x="${(x0+x1)/2}" y="${le+h(q.ee)/2}" text-anchor="middle" class="b" style="paint-order:stroke;stroke:#F1DFD0;stroke-width:6px">계속 취업 ${q.ee.toFixed(0)}만</text><text x="${(x0+x1)/2}" y="${H-10}" text-anchor="middle"><tspan fill="var(--s2)">■</tspan> 들어옴 ${q.ne.toFixed(0)}만   <tspan fill="var(--s3)">■</tspan> 나감 ${q.en.toFixed(0)}만</text></svg>`;
+const mid=v=>v/2;FL={x0:x0+8,x1:x1-8,W,H,b:{ee:[le,re,h(q.ee),q.ee],nn:[ln,rn+h(q.en),h(q.nn),q.nn],en:[le+h(q.ee),rn,h(q.en),q.en],ne:[ln+h(q.nn),re+h(q.ee),h(q.ne),q.ne]}};el.innerHTML=`<canvas></canvas><svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="취업 유지 ${q.ee.toFixed(0)}만, 미취업에서 취업 ${q.ne.toFixed(0)}만, 취업에서 미취업 ${q.en.toFixed(0)}만, 미취업 유지 ${q.nn.toFixed(0)}만 명">${band(le,re,q.ee,'#AFBCCB','취업 유지 '+q.ee.toFixed(0)+'만 명')}${band(ln+h(0),rn+h(q.en),q.nn,'#74849A','미취업 유지 '+q.nn.toFixed(0)+'만 명')}${band(le+h(q.ee),rn,q.en,'var(--s3)','취업에서 미취업으로 '+q.en.toFixed(0)+'만 명')}${band(ln+h(q.nn),re+h(q.ee),q.ne,'var(--s2)','미취업에서 취업으로 '+q.ne.toFixed(0)+'만 명')}
+${n(x0,le,q.ee+q.en)}${n(x0,ln,q.nn+q.ne)}${n(x1-8,re,q.ee+q.ne)}${n(x1-8,rn,q.en+q.nn)}${lab(x0-8,le+mid(h(q.ee)),'end','취업',q.ee+q.en)}${lab(x0-8,ln+mid(h(q.nn+q.ne)),'end','미취업',q.nn+q.ne)}${lab(x1+8,re+mid(h(q.ee)),'start','취업',q.ee+q.ne)}${lab(x1+8,rn+mid(h(q.nn+q.en)),'start','미취업',q.nn+q.en)}<text x="${(x0+x1)/2}" y="${le+h(q.ee)/2}" text-anchor="middle" class="b" style="paint-order:stroke;stroke:#E9EEF4;stroke-width:6px">계속 취업 ${q.ee.toFixed(0)}만</text><text x="${(x0+x1)/2}" y="${H-10}" text-anchor="middle"><tspan fill="var(--s2)">■</tspan> 들어옴 ${q.ne.toFixed(0)}만   <tspan fill="var(--s3)">■</tspan> 나감 ${q.en.toFixed(0)}만</text></svg>`;
 el.querySelectorAll('path').forEach(p=>{p.onpointermove=p.onpointerdown=e=>showTip(p.dataset.t,e.clientX,e.clientY);p.onpointerleave=hide});const cv=el.querySelector('canvas'),r=Math.min(2,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;cv.style.cssText=`width:${W}px;height:${H}px`;FL.c=cv.getContext('2d');FL.c.scale(r,r);dots(0)}
-let FL,fk='a',fp=!RM.matches,fs=false,ft=0,fr=0;const RN=Array.from({length:1300},(_,i)=>[.5+Math.sin(i*127.1+3.7)*43758.5453%1/2,(i*.61803)%1]),FC={ee:'#C9A78F',nn:'#8A6A57',en:'#B8730A',ne:'#0A8A66'};
+let FL,fk='a',fp=!RM.matches,fs=false,ft=0,fr=0;const RN=Array.from({length:1300},(_,i)=>[.5+Math.sin(i*127.1+3.7)*43758.5453%1/2,(i*.61803)%1]),FC={ee:'#AFBCCB',nn:'#5F6F85',en:'#B8730A',ne:'#0A8A66'};
 function dots(dt){const c=FL.c,w=FL.x1-FL.x0;ft+=dt/7000;c.clearRect(0,0,FL.W,FL.H);for(const k of['ee','nn','en','ne']){const [a,b,hh,n]=FL.b[k],hot=k=='ne'||k=='en';c.globalAlpha=fk=='a'||fk==k?1:.13;c.fillStyle=FC[k];const R=hot?2.6:1.7;for(let i=0;i<Math.round(n);i++){const t=(RN[i][0]+ft)%1,o=R+RN[i][1]*Math.max(0,hh-2*R),m=1-t,x=FL.x0+w*(1.5*m*m*t+1.5*m*t*t+t*t*t),y=a+(b-a)*(3*m*t*t+t*t*t)+o;c.beginPath();c.arc(x,y,R,0,7);c.fill()}}c.globalAlpha=1}
 let fl=0;const floop=t=>{dots(Math.min(50,t-fl));fl=t;fr=fp&&fs?requestAnimationFrame(floop):0},fgo=()=>{if(fp&&fs&&!fr){fl=performance.now();fr=requestAnimationFrame(floop)}$('#p1').textContent=fp?'멈추기':'움직이기'};
 $('#p1').onclick=()=>{fp=!fp;fgo()};new IntersectionObserver(e=>{fs=e[0].isIntersecting;fgo()}).observe($('#c1'));seg('#s1','a',v=>{fk=v;dots(0)});$('#y1').oninput=c1;
@@ -232,7 +249,7 @@ $('#r2').onchange=c2;
 
 /* 2-1 시뮬레이터 */
 $('#gr').innerHTML=$('#r2').innerHTML;const eq=(e,x)=>x/(x+e)*100;
-function sim(){const g=$('#gr').value,k=$('#gx').value,e0=D.esc[g][k][6],x0=D.exit[g][k][6],e=+$('#se').value,x=+$('#sx').value,u0=eq(e0,x0),u1=eq(e,x),d=u1-u0;$('#seo').textContent=f1(e)+'%';$('#sxo').textContent=f1(x)+'%';let u=u0;const pa=[u0];for(let i=0;i<10;i++){u=u*(1-e/100)+(100-u)*x/100;pa.push(u)}
+function sim(){const g=$('#gr').value,k=$('#gx').value,e0=D.esc[g][k][6],x0=D.exit[g][k][6],e=+$('#se').value,x=+$('#sx').value,u0=eq(e0,x0),u1=eq(e,x),d=u1-u0;rf();$('#seo').textContent=f1(e)+'%';$('#sxo').textContent=f1(x)+'%';let u=u0;const pa=[u0];for(let i=0;i<10;i++){u=u*(1-e/100)+(100-u)*x/100;pa.push(u)}
 $('#so').innerHTML=Math.abs(d)<.05?`균형 미취업 비율 <b>${f1(u0)}%</b>`:`균형 미취업 비율 ${f1(u0)}% → <b>${f1(u1)}%</b>`;const eqv=x0>1?e0/(x0-1):0;
 $('#sq').textContent=(Math.abs(d)<.05?'막대를 움직여 보세요. ':`100명 중 약 ${f1(Math.abs(d))}명이 ${d<0?'줄어드는':'늘어나는'} 셈입니다. `)+`${g} ${SX[k]}의 2024년 흐름에서는 이탈률을 1%p 낮추는 것과 탈출률을 ${f1(eqv)}%p 높이는 것이 같은 결과를 냅니다.`;
 line($('#cs'),{x:Array.from({length:11},(_,i)=>i),tx:i=>i?i+'년 뒤':'출발',s:[{n:'바꾼 흐름',c:'var(--s1)',v:pa},{n:'지금 흐름',c:'var(--mute)',v:pa.map(()=>u0),dash:1}],max:40,step:10,h:290,mr:78,now:SN,label:`${g} ${SX[k]} 미취업 비율의 10년 경로. ${f1(u0)}%에서 ${f1(pa[10])}%로`})}
@@ -257,12 +274,12 @@ line($('#ct'),{x:st?Y8:Y,s:[{n:hr,c:{T:'var(--ink)',M:'var(--m)',F:'var(--f)'}[h
 $('#heat').onclick=e=>{const b=e.target.closest('button');if(!b)return;hk=b.dataset.k;hr=b.dataset.r;$('#heat').querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q==b));ct()};
 function c5(x){hx=x;const best=RG.map(()=>0);let h=`<caption class="sr">권역별 지표 10종</caption><thead><tr><th><span class="sr">지표</span></th><th scope="col">전국</th>${RG.map(r=>`<th scope="col">${r}</th>`).join('')}</tr></thead><tbody>`;
 HK.forEach(([g,ks])=>{h+=`<tr class="st"><td colspan="7">${g}</td></tr>`;ks.forEach(([k,n,d])=>{const nat=D[k].전국[x][6],vs=RG.map(r=>D[k][r][x][6]),df=vs.map(v=>+((v-nat)*d).toFixed(1)),mx=Math.max(...df.map(Math.abs))||1;df.forEach((v,i)=>v>0&&best[i]++);
-h+=`<tr><th scope="row">${n}</th><td class="n">${f1(nat)}</td>`+vs.map((v,i)=>{const t=df[i]/mx;return`<td style="background:${mix([242,227,214],t<0?[217,138,78]:[95,163,166],Math.abs(t))}" ><button data-k="${k}" data-r="${RG[i]}" aria-pressed="${k==hk&&RG[i]==hr}" aria-label="${RG[i]} ${n} ${f1(v)}%, 추이 보기">${f1(v)}</button></td>`}).join('')+'</tr>'})});
+h+=`<tr><th scope="row">${n}</th><td class="n">${f1(nat)}</td>`+vs.map((v,i)=>{const t=df[i]/mx;return`<td style="background:${mix([238,242,246],t<0?[239,160,94]:[88,176,169],Math.abs(t))}" ><button data-k="${k}" data-r="${RG[i]}" aria-pressed="${k==hk&&RG[i]==hr}" aria-label="${RG[i]} ${n} ${f1(v)}%, 추이 보기">${f1(v)}</button></td>`}).join('')+'</tr>'})});
 $('#heat').innerHTML=h+'</tbody>';const lo=best.map((b,i)=>[b,RG[i]]).sort((a,b)=>b[0]-a[0]);$('#h5').textContent=`${lo.filter(q=>q[0]==lo[0][0]).map(q=>q[1]).join('·')}은 ${lo[0][0]}개 지표에서 ${x=='T'?'':SX[x]+' '}전국 평균보다 유리합니다`;ct()}
 seg('#x5','T',c5);
 
 /* 6 권역 남녀 */
-function c6(){const i=+$('#y6').value,el=$('#c6'),W=el.clientWidth,rh=50,H=RG.length*rh+34,l=62,sx=v=>l+(W-l-46)*v/15;$('#y6v').textContent=Y[i]+'년';let s=[0,5,10,15].map(v=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="22" y2="${H-8}" stroke="${v?'var(--grid)':'var(--ink)'}"/><text class="t" x="${sx(v)}" y="13" text-anchor="${v==15?'end':'middle'}">${v}${v==15?'%':''}</text>`).join('');
+function c6(){const i=+$('#y6').value,el=$('#c6'),W=el.clientWidth,rh=50,H=RG.length*rh+34,l=62,sx=v=>l+(W-l-46)*v/15;rf();$('#y6v').textContent=Y[i]+'년';let s=[0,5,10,15].map(v=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="22" y2="${H-8}" stroke="${v?'var(--grid)':'var(--ink)'}"/><text class="t" x="${sx(v)}" y="13" text-anchor="${v==15?'end':'middle'}">${v}${v==15?'%':''}</text>`).join('');
 RG.forEach((r,j)=>{const y=22+j*rh+rh/2,m=D.qin[r].M[i],f=D.qin[r].F[i];s+=`<g><text class="b" x="0" y="${y+5}">${r}</text><line x1="${sx(f)}" x2="${sx(m)}" y1="${y}" y2="${y}" stroke="var(--mute)" stroke-width="2"/><circle cx="${sx(f)}" cy="${y}" r="7" fill="var(--f)"/><circle cx="${sx(m)}" cy="${y}" r="7" fill="var(--m)"/><text x="${sx(f)-12}" y="${y+5}" text-anchor="end">${j?'':'여자 '}${f1(f)}</text><text x="${sx(m)+12}" y="${y+5}">${f1(m)}${j?'':' 남자'}</text><text class="t" x="${(sx(f)+sx(m))/2}" y="${y-8}" text-anchor="middle" style="font-size:12px">${f1(m-f)}%p</text></g>`});
 el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${Y[i]}년 권역별 양질의 일자리 진입률. ${RG.map(r=>`${r} 남자 ${D.qin[r].M[i]} 여자 ${D.qin[r].F[i]}`).join(', ')}">${s}</svg>`}
 $('#y6').oninput=c6;
@@ -271,7 +288,7 @@ $('#y6').oninput=c6;
 const IN=HK.flatMap(g=>g[1]),bs=new Set(['수도권','대경권']);['bx','by'].forEach((i,j)=>$('#'+i).innerHTML=IN.map(k=>`<option value="${k[0]}" ${k[0]==['esc','qin'][j]?'selected':''}>${k[1]}</option>`).join(''));
 $('#bc').innerHTML=RG.map(r=>`<button data-r="${r}">${r}</button>`).join('');
 function c9(){const kx=$('#bx').value,ky=$('#by').value,t=+$('#bt').value,el=$('#c9'),W=el.clientWidth,H=Math.min(460,Math.max(340,W*.62)),L=40,R=16,T=26,B=44,ext=k=>{const a=RG.flatMap(r=>[...D[k][r].M,...D[k][r].F]),lo=Math.min(...a),hi=Math.max(...a),p=(hi-lo)*.09;return[Math.max(0,lo-p),hi+p]},tk=([a,b])=>{const s=[1,2,5,10,20,25].find(s=>(b-a)/s<=6);return Array.from({length:Math.floor(b/s)-Math.ceil(a/s)+1},(_,i)=>(Math.ceil(a/s)+i)*s)},ex=ext(kx),ey=ext(ky),sx=v=>L+(W-L-R)*(v-ex[0])/(ex[1]-ex[0]),sy=v=>H-B-(H-T-B)*(v-ey[0])/(ey[1]-ey[0]),at=(v,t)=>{const i=Math.floor(t);return i>5?v[6]+(t-6)*0:v[i]+(v[i+1]-v[i])*(t-i)},nm=k=>IN.find(q=>q[0]==k)[1];
-$('#bv').textContent=Y[Math.round(t)]+'년';let s=tk(ex).map(v=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="${T}" y2="${H-B}" stroke="var(--grid)"/><text class="t" x="${sx(v)}" y="${H-B+17}" text-anchor="middle">${v}</text>`).join('')+tk(ey).map(v=>`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--grid)"/><text class="t" x="${L-8}" y="${sy(v)+4}" text-anchor="end">${v}</text>`).join('')+`<text x="${W-R}" y="${H-6}" text-anchor="end">${nm(kx)} (%)</text><text x="0" y="13">${nm(ky)} (%)</text>`;
+rf();$('#bv').textContent=Y[Math.round(t)]+'년';let s=tk(ex).map(v=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="${T}" y2="${H-B}" stroke="var(--grid)"/><text class="t" x="${sx(v)}" y="${H-B+17}" text-anchor="middle">${v}</text>`).join('')+tk(ey).map(v=>`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--grid)"/><text class="t" x="${L-8}" y="${sy(v)+4}" text-anchor="end">${v}</text>`).join('')+`<text x="${W-R}" y="${H-6}" text-anchor="end">${nm(kx)} (%)</text><text x="0" y="13">${nm(ky)} (%)</text>`;
 const P=RG.flatMap(r=>['M','F'].map(k=>({r,k,x:at(D[kx][r][k],t),y:at(D[ky][r][k],t),on:bs.has(r)}))).sort((a,b)=>a.on-b.on);P.forEach(p=>{const n=Math.floor(t),pt=Array.from({length:n+1},(_,i)=>sx(D[kx][p.r][p.k][i])+' '+sy(D[ky][p.r][p.k][i]));pt.push(sx(p.x)+' '+sy(p.y));const c=p.k=='M'?'var(--m)':'var(--f)';s+=`<path d="M${pt.join('L')}" fill="none" stroke="${c}" stroke-width="${p.on?2:1}" stroke-opacity="${p.on?.6:.22}" stroke-linejoin="round"/>`});
 P.forEach((p,i)=>{const c=p.k=='M'?'var(--m)':'var(--f)';s+=`<circle class="d" data-i="${i}" cx="${sx(p.x)}" cy="${sy(p.y)}" r="${p.on?9:7}" fill="${c}" fill-opacity="${p.on?1:.4}" stroke="var(--paper)" stroke-width="2"/>`});
 const Q=P.filter(p=>p.on).map(p=>({p,x:sx(p.x),y:sy(p.y)+4})).sort((a,b)=>a.y-b.y);for(let z=0;z<8;z++)for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++)if(Math.abs(Q[i].x-Q[j].x)<98){const g=17-(Q[j].y-Q[i].y);if(g>0&&g<34){Q[j].y+=g/2;Q[i].y-=g/2}}
@@ -292,12 +309,13 @@ seg('#o7','b',v=>{o7=v;c7()});seg('#x7','T',v=>{x7=v;c7()});
 /* 8 두 청년 */
 const op=(a,v)=>a.map(([k,n])=>`<option value="${k}" ${k==v?'selected':''}>${n}</option>`).join(''),W8=[['수도권','M'],['대경권','F']];
 $('#c8').innerHTML=W8.map((w,i)=>`<div><div class="who"><select aria-label="${i+1}번째 지역" data-i="${i}" data-j="0">${op(['전국',...RG].map(r=>[r,r]),w[0])}</select><select aria-label="${i+1}번째 성별" data-i="${i}" data-j="1">${op([['M','남자'],['F','여자'],['T','전체']],w[1])}</select></div><div class="dots" aria-hidden="true">${'<i></i>'.repeat(100)}</div><p class="cnt"></p></div>`).join('');
-const CL={M:'var(--m)',F:'var(--f)',T:'var(--ink)'};function c8(){const k=$('#d8').value,y=+$('#y8').value,n=$('#d8').selectedOptions[0].text;$('#y8v').textContent=Y8[y]+'년';const vals=W8.map((w,i)=>{const v=lv(D[k][w[0]][w[1]])[y],r=Math.round(v),b=$('#c8').children[i];b.querySelector('.dots').style.setProperty('--c',CL[w[1]]);b.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('x',j>=r));b.querySelector('.cnt').innerHTML=`100명 중<br><b>${r}명</b>`;return v});
+const CL={M:'var(--m)',F:'var(--f)',T:'var(--ink)'};function c8(){const k=$('#d8').value,y=+$('#y8').value,n=$('#d8').selectedOptions[0].text;rf();$('#y8v').textContent=Y8[y]+'년';const vals=W8.map((w,i)=>{const v=lv(D[k][w[0]][w[1]])[y],r=Math.round(v),b=$('#c8').children[i];b.querySelector('.dots').style.setProperty('--c',CL[w[1]]);b.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('x',j>=r));b.querySelector('.cnt').innerHTML=`100명 중<br><b>${r}명</b>`;return v});
 const d=vals[0]-vals[1],nm=w=>w[0]+' '+SX[w[1]];$('#t8').textContent=y==0?`2017년에는 두 집단 모두 100명이 ${n} 상태입니다.`:Math.abs(d)<.05?`${Y8[y]}년까지 ${n} 상태가 이어진 비율은 두 집단이 ${f1(vals[0])}%로 같습니다.`:`${Y8[y]}년까지 ${n} 상태가 이어진 비율은 ${nm(W8[0])} ${f1(vals[0])}%, ${nm(W8[1])} ${f1(vals[1])}%로 ${f1(Math.abs(d))}%p 차이가 납니다.`}
 $('#c8').onchange=e=>{const s=e.target;W8[s.dataset.i][s.dataset.j]=s.value;c8()};$('#d8').onchange=c8;let tm;const stop=()=>{clearInterval(tm);tm=0;$('#p8').textContent='8년 재생';$('#t8').setAttribute('aria-live','polite')};$('#y8').oninput=()=>{stop();c8()};
 $('#p8').onclick=()=>{if(tm)return stop();$('#y8').value=0;c8();$('#p8').textContent='멈추기';$('#t8').setAttribute('aria-live','off');tm=setInterval(()=>{const v=+$('#y8').value+1;$('#y8').value=v;if(v>=7)stop();c8()},800)};
 
-function all(){c0();c1();c2();c3();c4();c6();c7();c9();sim()}s0();all();c5('T');c8();
-let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;all();ct()}});
+function all(){SG.forEach(f=>f());c0();c1();c2();c3();c4();c6();c7();c9();sim()}s0();all();c5('T');c8();
+let w=innerWidth;document.fonts?.ready.then(()=>SG.forEach(f=>f()));addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;all();ct()}});
+new IntersectionObserver(e=>$('nav.top').classList.toggle('lt',!e[0].isIntersecting),{rootMargin:'-50px 0px 0px'}).observe($('.hero'));
 const ln=[...document.querySelectorAll('nav.top a[href^="#"]')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ln.forEach(l=>{const on=l.hash=='#'+e.target.id;l.classList.toggle('on',on);if(on){l.setAttribute('aria-current','true');const b=l.closest('.wrap');b.scrollLeft=l.offsetLeft-b.clientWidth/2+l.offsetWidth/2}else l.removeAttribute('aria-current')})}),{rootMargin:'-35% 0px -60% 0px'});document.querySelectorAll('section').forEach(s=>io.observe(s));
 </script></body></html>
