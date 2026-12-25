@@ -20,7 +20,7 @@ nav.top{position:sticky;top:0;z-index:20;background:#0F1B2D;color:#fff;transitio
 nav.top.lt{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 nav.top .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav.top .wrap::-webkit-scrollbar{display:none}
 nav.top a{flex:none;color:inherit;opacity:.72;text-decoration:none;font-size:14.5px;font-weight:500;padding:13px 11px;transition:opacity .15s ease}
-nav.top a.on{opacity:1;font-weight:700;box-shadow:inset 0 -2px 0 currentColor}nav.top a:first-child{padding-left:0;padding-right:18px;opacity:1;font-weight:700}
+nav.top a.on{opacity:1;font-weight:700;box-shadow:inset 0 -2px 0 currentColor}nav.top a:first-child{padding-left:0}
 @media(max-width:700px){nav.top .wrap{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 44px),transparent);padding-right:44px}}
 h1,h2,h3{text-wrap:balance}
 h1{font-size:clamp(38px,7.3vw,88px);line-height:1.1;font-weight:800;letter-spacing:-.04em;margin:0}
@@ -105,7 +105,7 @@ footer{margin-top:clamp(84px,10vw,128px);padding:32px 0 calc(56px + env(safe-are
 .logo{font-family:"D-DIN","DIN Alternate","Barlow","Arial Narrow",var(--sans);font-weight:700;letter-spacing:.22em;font-size:15px;color:var(--ink)}.logo sup{color:#D62828;letter-spacing:0}
 </style></head><body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<nav class="top" aria-label="페이지 안내"><div class="wrap"><a href="../">← Analytics</a><a href="#sum">요약</a><a href="#size">규모</a><a href="#time">기간</a><a href="#sex">성별</a><a href="#region">지역</a><a href="#move">이동</a><a href="#duo">비교</a><a href="#ask">질문</a><a href="#note">주의</a></div></nav>
+<nav class="top" aria-label="페이지 안내"><div class="wrap"><a href="#sum">요약</a><a href="#size">규모</a><a href="#time">기간</a><a href="#sex">성별</a><a href="#region">지역</a><a href="#move">이동</a><a href="#duo">비교</a><a href="#ask">질문</a><a href="#note">주의</a></div></nav>
 <main id="main">
 <header class="hero"><div class="wrap"><h1>청년의 8년, 격차는 들어간 뒤에 벌어졌다</h1>
 <div class="guess"><div><p class="lead">국가데이터처가 2017년에 22~39세였던 청년을 2024년까지 따라간 기록을 처음 내놓았습니다. 일자리로 들어가는 비율의 남녀 차이는 줄었습니다. 그런데 같은 사람을 8년 동안 지켜보면, 일자리에 남아 있는 비율의 차이는 해마다 커졌습니다.</p><p class="q" id="gq">2017년에 일하던 여자 청년 100명 중, 해마다 몇 명이 계속 일하고 있었을까요?</p>
