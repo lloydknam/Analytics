@@ -1,5 +1,5 @@
 const D=CO2,C=D.c,Y0=D.y0,Y1=D.y1,N=Y1-Y0,$=s=>document.querySelector(s),R=Math.PI/180;
-const RAMP=['#F5E3D3','#F0CDB0','#E6AC84','#D68555','#BC5E31'],NOD='#D9E0E0',INK='#17262D',SEL='#0A5F8C',SUB='#47595F';
+const RAMP=['#F5E3D3','#F0CDB0','#E6AC84','#D68555','#BC5E31'],NOD='#D9E0E0',INK='#17262D',SUB='#47595F';
 const M=[
  {t:'Annual',cut:[10,100,500,2000],lab:['<10 Mt','10+','100+','500+','2,000+'],max:12500,d:'What each country emitted in that year. A chimney twice as tall means twice the emissions.'},
  {t:'Per person',cut:[1,4,8,15],lab:['<1 t','1–4','4–8','8–15','15 t+'],max:50,d:'Emissions divided by population. Oil producers and North America rank high.'},
@@ -50,48 +50,48 @@ const hgt=(v,m)=>Math.min(1,v/M[m].max)*.86;
 const puff=(lit,dim)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),blob=(q,w,r,rgb,al)=>{const l=x.createRadialGradient(q,w,0,q,w,r);l.addColorStop(0,`rgba(${rgb},${al})`);l.addColorStop(.55,`rgba(${rgb},${al*.62})`);l.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=l;x.fillRect(0,0,128,128)};
  blob(66,72,54,dim,.62);
  for(let i=0;i<13;i++){const a=i*2.4,d=i?8+i*1.7:0;blob(61+Math.cos(a)*d,57+Math.sin(a)*d,23,lit,.6)}return c};
-const PUFF=puff('255,255,255','92,112,124'),PUFFS=puff('214,238,250','10,95,140');let clock=2;
+const PUFF=puff('255,255,255','92,112,124');let clock=2;
 C.forEach((c,i)=>{c.ph=(i*.618)%1;const[x,y]=c.v,l=Math.hypot(x,y)||1;c.east=[-y/l,x/l,0]});
 function smoke(L,front){if(!S.smoke)return;for(const o of L){const c=o.c,e=at(c,0,S.t),R0=K*.252*Math.sqrt(e/12500);if(R0<1.1)continue;
-  const n=Math.round(Math.min(18,6+R0*.45)),life=3.2+R0/K*9,im=c.k===S.sel?PUFFS:PUFF;
+  const n=Math.round(Math.min(18,6+R0*.45)),life=3.2+R0/K*9;
   for(let k=0;k<n;k++){const u=clock/life+k/n+c.ph,p=u-Math.floor(u),id=(Math.floor(u)*7+k*13)%17/17-.5,sw=Math.sin(p*5+k*2.1+clock*.5)*.02*p,
     dr=(.1*p+.2*p*p)*(.45+R0/K*1.5)+sw+id*.05*p,v=[c.v[0]+c.east[0]*dr,c.v[1]+c.east[1]*dr,c.v[2]+id*.07*p],l=Math.hypot(...v),q=P(v.map(a=>a/l),1+o.h+(.07+R0/K*1.05)*p**.8);
-   if((q[2]>=0)!==front)continue;const z=R0*(.3+1.15*p);g.globalAlpha=Math.min(1,p*7)*(1-p)**.9*.95;g.drawImage(im,q[0]-z,q[1]-z,z*2,z*2)}}g.globalAlpha=1}
+   if((q[2]>=0)!==front)continue;const z=R0*(.3+1.15*p);g.globalAlpha=Math.min(1,p*7)*(1-p)**.9*.95;g.drawImage(PUFF,q[0]-z,q[1]-z,z*2,z*2)}}g.globalAlpha=1}
 // 땅은 시점과 색이 그대로면 다시 그리지 않고 붙인다
 const mid=document.createElement('canvas'),mg=mid.getContext('2d');let mkey='';
 let tips=[];
 function drawDots(front){const size=Math.max(1.5,K/170);
- for(const s of[0,1]){g.fillStyle=s?SEL:'#2B3A40';g.globalAlpha=s?(front?.95:.55):(front?.42:.24);
- for(const d of dots){if((d.c.k===S.sel)!=!!s)continue;const age=S.t-d.y;if(age<0)continue;let v=d.v,r=d.r;
+ g.fillStyle='#2B3A40';g.globalAlpha=front?.42:.24;
+ for(const d of dots){const age=S.t-d.y;if(age<0)continue;let v=d.v,r=d.r;
   if(age<9){const k=age/9,q=1-(1-k)**3,a=d.c.v;v=[a[0]*(1-q)+v[0]*q,a[1]*(1-q)+v[1]*q,a[2]*(1-q)+v[2]*q];const l=Math.hypot(...v)||1;v=[v[0]/l,v[1]/l,v[2]/l];r=1+(d.r-1)*Math.min(1,k*3)}
-  const p=P(v,r);if((p[2]>=0)!==front)continue;const z=s?size*1.35:size;g.beginPath();g.arc(p[0],p[1],z/2,0,7);g.fill()}}g.globalAlpha=1}
+  const p=P(v,r);if((p[2]>=0)!==front)continue;g.beginPath();g.arc(p[0],p[1],size/2,0,7);g.fill()}g.globalAlpha=1}
 // 공장 굴뚝: 높이는 값에 정비례, 굵기는 값의 제곱근에 비례. 위로 갈수록 좁아지는 벽돌 원통에 흰 띠와 어두운 입구
-function spike(o){const{c,h}=o,sel=c.k===S.sel,m=S.m,f=Math.sqrt(Math.min(1,o.v/M[m].max)),a=P(c.v,1),b=P(c.v,1+h),w=Math.max(1.8,K*(.012+(m===1?.03:.058)*f)),w1=w*.62,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),t=Math.atan2(dy,dx),z=a[2],sq=Math.max(.1,Math.abs(z)),H2=Math.PI/2;
+function spike(o){const{c,h}=o,m=S.m,f=Math.sqrt(Math.min(1,o.v/M[m].max)),a=P(c.v,1),b=P(c.v,1+h),w=Math.max(1.8,K*(.012+(m===1?.03:.058)*f)),w1=w*.62,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),t=Math.atan2(dy,dx),z=a[2],sq=Math.max(.1,Math.abs(z)),H2=Math.PI/2;
  const near=z>=0?1:-1,rw=q=>w+(w1-w)*q; // near: 보는 쪽으로 볼록한 방향
  const ring=(q,rev)=>g.ellipse(l*q,0,rw(q)*sq,rw(q),0,rev?3*H2:H2,rev?H2:3*H2,near>0?!!rev:!rev);
  const band=(p,q)=>{g.beginPath();ring(p);ring(q,1);g.closePath()};
  g.save();g.translate(a[0],a[1]);g.rotate(t);
  g.beginPath();g.ellipse(0,0,w*sq,w,0,H2,3*H2);g.lineTo(l,-w1);g.ellipse(l,0,w1*sq,w1,0,-H2,H2);g.closePath();
  const flip=Math.cos(t)>0?1:-1,shade=cs=>{const q=g.createLinearGradient(0,-w*flip,0,w*flip);cs.forEach((x,i)=>q.addColorStop([0,.3,1][i],x));return q};
- g.fillStyle=shade(sel?['#2F86B5','#0A5F8C','#063B58']:['#A9502F','#8A3519','#43150A']);g.fill();
+ g.fillStyle=shade(['#A9502F','#8A3519','#43150A']);g.fill();
  g.strokeStyle='rgba(245,248,248,.85)';g.lineWidth=1.4;g.lineJoin='round';g.stroke();g.fill();
  if(l>9){if(w>5){g.strokeStyle='rgba(30,8,2,.32)';g.lineWidth=.6;const n=Math.floor(l/4.5);for(let i=1;i<n;i++){g.beginPath();ring(i/n);g.stroke()}}
   g.fillStyle=shade(['#FFFFFF','#F3E9E1','#A89A92']);band(.62,.73);g.fill();band(.84,.95);g.fill()}
- if(z>0){g.beginPath();g.ellipse(l,0,w1*1.08*sq,w1*1.08,0,0,7);g.fillStyle=sel?'#5FA9CE':'#B9694A';g.fill();g.beginPath();g.ellipse(l,0,w1*.74*sq,w1*.74,0,0,7);g.fillStyle='#1C0F0B';g.fill()}
+ if(z>0){g.beginPath();g.ellipse(l,0,w1*1.08*sq,w1*1.08,0,0,7);g.fillStyle='#B9694A';g.fill();g.beginPath();g.ellipse(l,0,w1*.74*sq,w1*.74,0,0,7);g.fillStyle='#1C0F0B';g.fill()}
  g.restore()}
 function draw(){K=Math.min(W*.4,H*.385)*S.z;cx=W/2;cy=H*.55;axes();proj.rotate([-S.lon,-S.lat]).scale(K).translate([cx,cy]);
  g.clearRect(0,0,W,H);const m=S.m,L=[];
  for(const c of C){const v=at(c,m,S.t);c.now=v;if(v>0&&(m!==1||okPop(c,S.t))){const h=hgt(v,m);if(h>.004||c.k===S.sel||c.E[Math.round(S.t)]>50)L.push({c,h,v,z:P(c.v,1)[2]})}}
  L.sort((a,b)=>a.z-b.z);
  const Bk=L.filter(o=>o.z<0);drawDots(false);Bk.forEach(spike);smoke(L,false);
- let key=[S.lon,S.lat,K,W,H,S.sel,m].join();for(const c of C)key+=c.now>0?cls(c.now,m):5;
+ let key=[S.lon,S.lat,K,W,H,S.picked&&S.sel,m].join();for(const c of C)key+=c.now>0?cls(c.now,m):5;
  if(key!==mkey){mkey=key;const d=cv.width/W;if(mid.width!==cv.width||mid.height!==cv.height){mid.width=cv.width;mid.height=cv.height}mg.setTransform(d,0,0,d,0,0);mg.clearRect(0,0,W,H);path.context(mg);
  mg.beginPath();mg.arc(cx,cy,K,0,7);mg.fillStyle='#BDD0D7';mg.fill();
  mg.beginPath();path(grat);mg.strokeStyle='rgba(255,255,255,.38)';mg.lineWidth=.7;mg.stroke();
  const B=[[],[],[],[],[],[]];for(const f of feats){const c=byK[f.id],v=c?c.now:0;B[v>0?cls(v,m):5].push(f)}
  B.forEach((fs,i)=>{if(!fs.length)return;mg.beginPath();fs.forEach(f=>path(f));mg.fillStyle=RAMP[i]||NOD;mg.fill()});
  mg.beginPath();path(borders);mg.strokeStyle='rgba(245,248,248,.85)';mg.lineWidth=.6;mg.stroke();
- const sf=feats.find(f=>f.id===S.sel);if(sf){mg.beginPath();path(sf);mg.strokeStyle=SEL;mg.lineWidth=1.6;mg.stroke()}
+ const sf=feats.find(f=>f.id===S.sel);if(sf&&S.picked){mg.beginPath();path(sf);mg.strokeStyle=INK;mg.lineWidth=1.3;mg.stroke()}
  mg.beginPath();mg.arc(cx,cy,K,0,7);mg.strokeStyle='rgba(23,38,45,.3)';mg.lineWidth=1;mg.stroke();
  }
  g.drawImage(mid,0,0,W,H);
@@ -128,11 +128,11 @@ function drawSel(){const c=byK[S.sel],i=Math.round(S.t),e=c.E[i],l0=ranked(0,i),
  $('#facts').innerHTML=cell('Annual',mass(e),rk?`#${rk} · ${f1(e/D.w[i]*100,1)}% of world`:'No data')+cell('Per person',fmt(val(c,1,i),1),val(c,1,i)>0?`World avg ${f1(D.w[i]/(D.wp[i]/1000),1)} t`:'No data')+cell('Cumulative',mass(c.U[i]),r2?`#${r2} · ${f1(c.U[i]/D.wu[i]*100,1)}%`:'No data');
  const w=ln.W,h=ln.H,b=h-18,m=S.m;let mx=0;for(let k=0;k<=N;k++)mx=Math.max(mx,val(c,m,k));mx=mx||1;const X=k=>k/N*(w-2)+1,Y=v=>b-v/mx*(b-20);lg.clearRect(0,0,w,h);
  lg.strokeStyle='#C3D0D4';lg.lineWidth=1;lg.beginPath();lg.moveTo(0,b+.5);lg.lineTo(w,b+.5);lg.stroke();
- lg.beginPath();let on=0;for(let k=0;k<=N;k++){const v=val(c,m,k);if(v>0){lg[on?'lineTo':'moveTo'](X(k),Y(v));on=1}else on=0}lg.strokeStyle=SEL;lg.lineWidth=2;lg.lineJoin='round';lg.stroke();
+ lg.beginPath();let on=0;for(let k=0;k<=N;k++){const v=val(c,m,k);if(v>0){lg[on?'lineTo':'moveTo'](X(k),Y(v));on=1}else on=0}lg.strokeStyle='#B9552B';lg.lineWidth=2;lg.lineJoin='round';lg.stroke();
  const k=hx??i,v=val(c,m,k);lg.strokeStyle='rgba(23,38,45,.45)';lg.lineWidth=1;lg.beginPath();lg.moveTo(X(k),16);lg.lineTo(X(k),b);lg.stroke();lg.fillStyle=INK;if(v>0){lg.beginPath();lg.arc(X(k),Y(v),4,0,7);lg.fill()}
  lg.font='600 14px Num,Txt,sans-serif';const s=`${Y0+k}: ${fmt(v,m)}`,tw=lg.measureText(s).width/2;lg.textAlign='center';lg.fillText(s,Math.max(tw,Math.min(w-tw,X(k))),12);
  lg.font='600 13px Num,sans-serif';lg.fillStyle=SUB;lg.textAlign='left';lg.fillText(Y0,0,h-3);lg.textAlign='right';lg.fillText(Y1,w,h-3);
- $('#dl').textContent=`One dot is 1,000 Mt emitted. ${c.U[i]>=1000?`Blue dots are ${c.n}: ${f1(Math.floor(c.U[i]/1000),0)}.`:`${c.n}: none yet.`}`}
+ $('#dl').textContent=`One dot is 1,000 Mt emitted. ${c.U[i]>=1000?`${c.n}: ${f1(Math.floor(c.U[i]/1000),0)} dots.`:`${c.n}: none yet.`}`}
 function table(){if(!$('#tbl').open)return;const i=Math.round(S.t);$('#tb').innerHTML=ranked(0,i).map((o,k)=>`<tr><td>${k+1}</td><td>${o.c.n}</td><td>${f1(o.v,o.v<10?2:0)}</td><td>${o.c.P[i]>0?f1(val(o.c,1,i),2):'-'}</td><td>${f1(o.c.U[i],0)}</td></tr>`).join('')}
 // ---- 갱신 고리: 바뀐 게 없으면 멈춘다
 let vis=true,ls=0,rest=0;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(cv);
@@ -154,7 +154,7 @@ function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;let
  else if(sp||(sm&&now-ls>30)){ls=now;draw()}
  if(go||sm||end)kick()}
 let redo=true;const kick=()=>{raf||=requestAnimationFrame(frame)},upd=()=>{dirty=redo=true;if(!raf)last=performance.now();kick()};
-function select(k,move){S.sel=k;$('#sel').value=k;rest=performance.now()+6000;if(move){const[lo,la]=byK[k].c;S.tour=false;fly=[((lo-S.lon+540)%360+360)%360-180,Math.max(-60,Math.min(60,la-22))-S.lat]}snap=true;upd()}
+function select(k,move){S.sel=k;S.picked=true;$('#sel').value=k;rest=performance.now()+6000;if(move){const[lo,la]=byK[k].c;S.tour=false;fly=[((lo-S.lon+540)%360+360)%360-180,Math.max(-60,Math.min(60,la-22))-S.lat]}snap=true;upd()}
 function metric(m){S.m=m;$('#seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));$('#mdesc').textContent=M[m].d;$('#leg').innerHTML=RAMP.map((c,i)=>`<div><i style="background:${c}"></i>${M[m].lab[i]}</div>`).join('');$('#rh').textContent=['Top annual emitters','Top emitters per person','Top cumulative emitters'][m];snap=true;upd()}
 // ---- 조작
 $('#play').onclick=()=>{if(!S.play&&S.t>=N){S.t=0;S.tour=true;snap=true}else if(!S.play)S.tour=true;S.play=!S.play;upd()};
