@@ -1,7 +1,7 @@
 const D=CO2,C=D.c,Y0=D.y0,Y1=D.y1,N=Y1-Y0,$=s=>document.querySelector(s),R=Math.PI/180;
 const RAMP=['#F5E3D3','#F0CDB0','#E6AC84','#D68555','#BC5E31'],NOD='#D9E0E0',INK='#17262D',SUB='#47595F';
 const M=[
- {t:'Annual',cut:[10,100,500,2000],lab:['<10 Mt','10+','100+','500+','2,000+'],max:12500,d:'What each country emitted in that year. A chimney twice as tall means twice the emissions.'},
+ {t:'Annual',cut:[10,100,500,2000],lab:['<10 Mt','10+','100+','500+','2,000+'],max:12500,d:'What each country emitted in that year. Twice the chimney volume means twice the emissions.'},
  {t:'Per person',cut:[1,4,8,15],lab:['<1 t','1–4','4–8','8–15','15 t+'],max:50,d:'Emissions divided by population. Oil producers and North America rank high.'},
  {t:'Cumulative',cut:[1000,1e4,5e4,1e5],lab:['<1,000 Mt','1,000+','10,000+','50,000+','100,000+'],max:440000,d:'Everything emitted from 1750 up to that year. Countries that industrialized first rank high.'}];
 // ---- 데이터 준비
@@ -44,7 +44,8 @@ function size(){const d=Math.min(2,devicePixelRatio||1);for(const c of[cv,$('#ar
 function axes(){const lo=S.lon*R,la=S.lat*R,cl=Math.cos(lo),sl=Math.sin(lo),cp=Math.cos(la),sp=Math.sin(la);ax=[[-sl,cl,0],[-sp*cl,-sp*sl,cp],[cp*cl,cp*sl,sp]]}
 const P=(v,r)=>[cx+K*r*(v[0]*ax[0][0]+v[1]*ax[0][1]),cy-K*r*(v[0]*ax[1][0]+v[1]*ax[1][1]+v[2]*ax[1][2]),v[0]*ax[2][0]+v[1]*ax[2][1]+v[2]*ax[2][2]];
 const cls=(v,m)=>{let i=0;while(i<4&&v>=M[m].cut[i])i++;return i};
-const hgt=(v,m)=>Math.min(1,v/M[m].max)*.86;
+// 부피가 값에 정비례: 높이와 반지름을 모두 값의 세제곱근에 비례시켜 닮은꼴로 키운다 (반지름² × 높이 ∝ 값)
+const cb3=(v,m)=>Math.cbrt(Math.min(1,v/M[m].max)),hgt=(v,m)=>cb3(v,m)*.43,rad=(v,m)=>K*cb3(v,m)*(m===1?.05:.115);
 // ---- 연기: 기둥 끝에서 피어오른다. 퍼진 넓이가 그해 배출량에 비례 (지표를 바꿔도 연기는 그해 배출)
 // 밝은 하늘에서도 보이도록 흰 덩이 아래쪽에 회청색 그늘을 깐다
 const puff=(lit,dim)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),blob=(q,w,r,rgb,al)=>{const l=x.createRadialGradient(q,w,0,q,w,r);l.addColorStop(0,`rgba(${rgb},${al})`);l.addColorStop(.55,`rgba(${rgb},${al*.62})`);l.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=l;x.fillRect(0,0,128,128)};
@@ -53,10 +54,10 @@ const puff=(lit,dim)=>{const c=document.createElement('canvas');c.width=c.height
 const PUFF=puff('255,255,255','92,112,124');let clock=2;
 C.forEach((c,i)=>{c.ph=(i*.618)%1;const[x,y]=c.v,l=Math.hypot(x,y)||1;c.east=[-y/l,x/l,0]});
 function smoke(L,front){if(!S.smoke)return;for(const o of L){const c=o.c,e=at(c,0,S.t),R0=K*.252*Math.sqrt(e/12500);if(R0<1.1)continue;
-  const n=Math.round(Math.min(18,6+R0*.45)),life=3.2+R0/K*9;
+  const n=Math.round(Math.min(18,6+R0*.45)),life=3.2+R0/K*9,w1=rad(o.v,S.m)*.7;
   for(let k=0;k<n;k++){const u=clock/life+k/n+c.ph,p=u-Math.floor(u),id=(Math.floor(u)*7+k*13)%17/17-.5,sw=Math.sin(p*5+k*2.1+clock*.5)*.02*p,
     dr=(.1*p+.2*p*p)*(.45+R0/K*1.5)+sw+id*.05*p,v=[c.v[0]+c.east[0]*dr,c.v[1]+c.east[1]*dr,c.v[2]+id*.07*p],l=Math.hypot(...v),q=P(v.map(a=>a/l),1+o.h+(.07+R0/K*1.05)*p**.8);
-   if((q[2]>=0)!==front)continue;const z=R0*(.3+1.15*p);g.globalAlpha=Math.min(1,p*7)*(1-p)**.9*.95;g.drawImage(PUFF,q[0]-z,q[1]-z,z*2,z*2)}}g.globalAlpha=1}
+   if((q[2]>=0)!==front)continue;const z=R0*(.3+1.15*p)+w1*.55*(1-p);g.globalAlpha=Math.min(1,p*7)*(1-p)**.9*.95;g.drawImage(PUFF,q[0]-z,q[1]-z,z*2,z*2)}}g.globalAlpha=1}
 // 땅은 시점과 색이 그대로면 다시 그리지 않고 붙인다
 const mid=document.createElement('canvas'),mg=mid.getContext('2d');let mkey='';
 let tips=[];
@@ -65,8 +66,8 @@ function drawDots(front){const size=Math.max(1.5,K/170);
  for(const d of dots){const age=S.t-d.y;if(age<0)continue;let v=d.v,r=d.r;
   if(age<9){const k=age/9,q=1-(1-k)**3,a=d.c.v;v=[a[0]*(1-q)+v[0]*q,a[1]*(1-q)+v[1]*q,a[2]*(1-q)+v[2]*q];const l=Math.hypot(...v)||1;v=[v[0]/l,v[1]/l,v[2]/l];r=1+(d.r-1)*Math.min(1,k*3)}
   const p=P(v,r);if((p[2]>=0)!==front)continue;g.beginPath();g.arc(p[0],p[1],size/2,0,7);g.fill()}g.globalAlpha=1}
-// 공장 굴뚝: 높이는 값에 정비례, 굵기는 값의 제곱근에 비례. 위로 갈수록 좁아지는 벽돌 원통에 흰 띠와 어두운 입구
-function spike(o){const{c,h}=o,m=S.m,f=Math.sqrt(Math.min(1,o.v/M[m].max)),a=P(c.v,1),b=P(c.v,1+h),w=Math.max(1.8,K*(.012+(m===1?.03:.058)*f)),w1=w*.62,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),t=Math.atan2(dy,dx),z=a[2],sq=Math.max(.1,Math.abs(z)),H2=Math.PI/2;
+// 공장 굴뚝: 부피가 값에 정비례. 위로 갈수록 좁아지는 벽돌 원통에 흰 띠와 어두운 입구
+function spike(o){const{c,h}=o,m=S.m,a=P(c.v,1),b=P(c.v,1+h),w=rad(o.v,m),w1=w*.7,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),t=Math.atan2(dy,dx),z=a[2],sq=Math.max(.1,Math.abs(z)),H2=Math.PI/2;
  const near=z>=0?1:-1,rw=q=>w+(w1-w)*q; // near: 보는 쪽으로 볼록한 방향
  const ring=(q,rev)=>g.ellipse(l*q,0,rw(q)*sq,rw(q),0,rev?3*H2:H2,rev?H2:3*H2,near>0?!!rev:!rev);
  const band=(p,q)=>{g.beginPath();ring(p);ring(q,1);g.closePath()};
@@ -81,7 +82,7 @@ function spike(o){const{c,h}=o,m=S.m,f=Math.sqrt(Math.min(1,o.v/M[m].max)),a=P(c
  g.restore()}
 function draw(){K=Math.min(W*.4,H*.385)*S.z;cx=W/2;cy=H*.55;axes();proj.rotate([-S.lon,-S.lat]).scale(K).translate([cx,cy]);
  g.clearRect(0,0,W,H);const m=S.m,L=[];
- for(const c of C){const v=at(c,m,S.t);c.now=v;if(v>0&&(m!==1||okPop(c,S.t))){const h=hgt(v,m);if(h>.004||c.k===S.sel||c.E[Math.round(S.t)]>50)L.push({c,h,v,z:P(c.v,1)[2]})}}
+ for(const c of C){const v=at(c,m,S.t);c.now=v;if(v>0&&(m!==1||okPop(c,S.t))){const h=hgt(v,m);if(v/M[m].max>(m===1?.02:.004)||S.picked&&c.k===S.sel)L.push({c,h,v,z:P(c.v,1)[2]})}}
  L.sort((a,b)=>a.z-b.z);
  const Bk=L.filter(o=>o.z<0);drawDots(false);Bk.forEach(spike);smoke(L,false);
  let key=[S.lon,S.lat,K,W,H,S.picked&&S.sel,m].join();for(const c of C)key+=c.now>0?cls(c.now,m):5;
@@ -97,12 +98,12 @@ function draw(){K=Math.min(W*.4,H*.385)*S.z;cx=W/2;cy=H*.55;axes();proj.rotate([
  g.drawImage(mid,0,0,W,H);
  const F=L.filter(o=>o.z>=0);F.forEach(spike);smoke(L,true);drawDots(true);
  // 이름표: 고른 나라 먼저, 다음은 큰 순서. 겹치면 뺀다
- const big=L.filter(o=>o.z>=0||Math.hypot(P(o.c.v,1+o.h)[0]-cx,P(o.c.v,1+o.h)[1]-cy)>K*1.02).sort((a,b)=>(b.c.k===S.sel)-(a.c.k===S.sel)||b.v-a.v),used=[];
+ const big=L.filter(o=>o.z>=0||Math.hypot(P(o.c.v,1+o.h)[0]-cx,P(o.c.v,1+o.h)[1]-cy)>K*1.02).sort((a,b)=>(S.picked?(b.c.k===S.sel)-(a.c.k===S.sel):0)||b.v-a.v),used=[];
  const box=$('.clock').getBoundingClientRect(),cb=cv.getBoundingClientRect();used.push([box.left-cb.left,box.top-cb.top,box.right-cb.left,box.bottom-cb.top],[W-66,H-134,W,H],[0,H-134,66,H]);
  g.textAlign='center';g.lineJoin='round';let n=0;for(const o of big){if(n>=6)break;const b=P(o.c.v,1+o.h),t1=o.c.n,t2=fmt(o.v,m);
   g.font='700 13px Txt,sans-serif';const w1=g.measureText(t1).width;g.font='600 15px Num,Txt,sans-serif';const w=Math.max(w1,g.measureText(t2).width)/2+3;
-  const lim=x=>Math.min(W-w,Math.max(w,x));let x=lim(b[0]),y=null;
-  for(const[xx,q]of b[1]-cy<K*.55?[[0,b[1]-22],[0,b[1]+20],[w+8,Math.max(33,b[1]+2)],[-w-8,Math.max(33,b[1]+2)]]:[[0,b[1]+16],[0,b[1]-22]]){x=lim(b[0]+xx);const r=[x-w,q-13,x+w,q+18];if(r[1]<18||r[3]>H-28||used.some(u=>u[0]<r[2]&&u[2]>r[0]&&u[1]<r[3]&&u[3]>r[1]))continue;y=q;used.push(r);break}
+  const pad=rad(o.v,m)*.5,lim=x=>Math.min(W-w,Math.max(w,x));let x=lim(b[0]),y=null;
+  for(const[xx,q]of b[1]-cy<K*.55?[[0,b[1]-22-pad],[0,b[1]+20],[w+8,Math.max(33,b[1]+2)],[-w-8,Math.max(33,b[1]+2)]]:[[0,b[1]+16],[0,b[1]-22-pad]]){x=lim(b[0]+xx);const r=[x-w,q-13,x+w,q+18];if(r[1]<18||r[3]>H-28||used.some(u=>u[0]<r[2]&&u[2]>r[0]&&u[1]<r[3]&&u[3]>r[1]))continue;y=q;used.push(r);break}
   if(y===null)continue;n++;
   g.strokeStyle='rgba(245,248,248,.92)';g.lineWidth=4;g.fillStyle=INK;g.font='700 13px Txt,sans-serif';g.strokeText(t1,x,y);g.fillText(t1,x,y);g.font='600 15px Num,Txt,sans-serif';g.strokeText(t2,x,y+15);g.fillText(t2,x,y+15)}
  tips=F.map(o=>({c:o.c,a:P(o.c.v,1),b:P(o.c.v,1+o.h)}))}
