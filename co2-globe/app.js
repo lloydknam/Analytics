@@ -53,7 +53,7 @@ const puff=(lit,dim)=>{const c=document.createElement('canvas');c.width=c.height
  for(let i=0;i<13;i++){const a=i*2.4,d=i?8+i*1.7:0;blob(61+Math.cos(a)*d,57+Math.sin(a)*d,23,lit,.6)}return c};
 const PUFF=puff('255,255,255','92,112,124');let clock=2;
 C.forEach((c,i)=>{c.ph=(i*.618)%1;const[x,y]=c.v,l=Math.hypot(x,y)||1;c.east=[-y/l,x/l,0]});
-function smoke(L,front){if(!S.smoke)return;for(const o of L){const c=o.c,e=at(c,0,S.t),R0=K*.252*Math.sqrt(e/12500);if(R0<1.1)continue;
+function smoke(L,front){if(!S.smoke)return;for(const o of L){const c=o.c,e=at(c,0,S.t),R0=K*.328*Math.sqrt(e/12500);if(R0<1.1)continue;
   const n=Math.round(Math.min(18,6+R0*.45)),life=3.2+R0/K*9,w1=rad(o.v,S.m)*.7;
   for(let k=0;k<n;k++){const u=clock/life+k/n+c.ph,p=u-Math.floor(u),id=(Math.floor(u)*7+k*13)%17/17-.5,sw=Math.sin(p*5+k*2.1+clock*.5)*.02*p,
     dr=(.1*p+.2*p*p)*(.45+R0/K*1.5)+sw+id*.05*p,v=[c.v[0]+c.east[0]*dr,c.v[1]+c.east[1]*dr,c.v[2]+id*.07*p],l=Math.hypot(...v),q=P(v.map(a=>a/l),1+o.h+(.07+R0/K*1.05)*p**.8);
