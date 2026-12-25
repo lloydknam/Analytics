@@ -147,15 +147,15 @@ function place(){const N=nodes(),done=[],C=Object.entries(N).filter(([k,n])=>k!=
    for(const q of done){const ox=Math.min(B[0]+w,q[0]+q[2])-Math.max(B[0],q[0]),oy=Math.min(B[1]+h,q[1]+q[3])-Math.max(B[1],q[1]);if(ox>-1&&oy>-.5)s+=40+ox*oy}
    if(s<bs)bs=s,best=[cx,cy,B]}));
   t.setAttribute('x',best[0]);t.setAttribute('y',best[1]+h*.36);done.push(best[2])})}
-let last='';
+let last='',first=true;
 function draw(){
  const v=S.after,narrow=S.f||S.q||S.s;if(last!==S.m){last=S.m;frame()}
  sel($('#st'),v);sel($('#fc'),S.f);sel($('#md'),S.m);
- dots.forEach((d,i)=>{const s=at(d);d.e.style.transform=`translate(${s[0]}px,${s[1]}px) scale(${s[2]||.001})`;d.e.style.transitionDelay=d.p===2?(i%60)*7+'ms':'0ms';d.e.classList.toggle('u',!!d.a&&S.m!=='n'&&!d.a[S.m]);d.e.style.opacity=!s[2]?0:narrow&&!(d.a&&(!S.f||d.a.f===S.f)&&(!S.s||d.a.s===S.s)&&(!S.q||hitf(d.a)))?.13:1});
+ dots.forEach((d,i)=>{const s=at(d);d.e.style.transform=`translate(${s[0]}px,${s[1]}px) scale(${s[2]||.001})`;d.e.style.transition=first?'none':'';d.e.style.transitionDelay=d.p===2?(i%60)*7+'ms':'0ms';d.e.classList.toggle('u',!!d.a&&S.m!=='n'&&!d.a[S.m]);d.e.style.opacity=!s[2]?0:narrow&&!(d.a&&(!S.f||d.a.f===S.f)&&(!S.s||d.a.s===S.s)&&(!S.q||hitf(d.a)))?.13:1});
  for(const k in nodes()){const cap=k==='수도권',l=cap?(v?[]:A.filter(a=>a.p===2&&!a.from)):A.filter(a=>a.c===k&&(v||a.p===1)),l2=l.filter(a=>!narrow||((!S.f||a.f===S.f)&&(!S.s||a.s===S.s)&&(!S.q||hitf(a))));
   const t=cap&&S.m==='n'?(narrow?'':v?166:340):l2.length?tot(l2):'',ok=t&&t!=='0'&&t!=='0억'?t:'';
   lab[k].textContent=k+(ok&&(cap||S.m==='n'||cnt[k]>=5)?' '+ok:'');lab[k].style.opacity=l2.length||cap?1:.45;hit[k].classList.toggle('on',S.c===k);hit[k].setAttribute('aria-label',k+(ok?' '+ok:''));hit[k].setAttribute('aria-pressed',S.c===k)}
- place();
+ place();if(first){map.getBoundingClientRect();first=false}
  const L=A.filter(hitf),p1=L.filter(a=>a.p===1),p2=L.filter(a=>a.p===2),o=count(L,'f'),kk=S.m==='b'?'b':'h',ln=(t,l)=>`${t} ${l.length}곳`+(sum(l,'h')?` (정원 ${ppl(sum(l,'h'))}, 예산 ${won(sum(l,'b'))}원)`:'');
  $('#pt').textContent=S.q?'검색 결과':[S.c||S.s,S.f].filter(Boolean).join(' · ')||'전체 기관';$('#all').hidden=!(S.c||S.f||S.q||S.s);
  $('#ps').innerHTML=S.c==='수도권'?`${ln('떠날 예정인 2차 대상',p2)}${S.f?'':'<br>이전 뒤 166곳이 남습니다.'}`:L.length?[p1.length&&ln('1차',p1),p2.length&&ln('2차',p2)].filter(Boolean).join('<br>')+(L.some(a=>!a.h)?`<br>값이 확인된 곳만 더했습니다. 정원 ${L.filter(a=>a.h).length}곳, 예산 ${L.filter(a=>a.b).length}곳.`:''):'맞는 기관이 없습니다. 이름을 줄여서 찾아 보세요.';
