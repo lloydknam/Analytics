@@ -1,16 +1,19 @@
 (()=>{'use strict';
 const D=DATA,A=D.agencies,$=s=>document.querySelector(s),F=['금융·공제','과학·산업','에너지·환경','국토·교통','보건·의료','복지·고용','문화·방송','농림·해양','교육·연구','행정·안전'],
-SIDO=['세종','대전','충남','충북','강원','전북','전남광주','대구','경북','부산','울산','경남','제주'],CAP='수도권',W0={x:38,y:8,w:386,h:694};
+SIDO=['세종','대전','충남','충북','강원','전북','전남광주','대구','경북','부산','울산','경남','제주'],CAP='수도권',RC={수도권:'#DE2F62',강원:'#0C9C98',충북:'#8E6CF2',충남:'#B94BD6',세종:'#5A35DB',대전:'#8A1FA8',전북:'#0B9A4A',전남광주:'#5E9A00',경북:'#EF8A00',대구:'#EC4A0A',경남:'#2B8DF2',부산:'#1F4FD8',울산:'#06A3CF',제주:'#D9378F'},W0={x:38,y:8,w:386,h:694};
 const RM=matchMedia('(prefers-reduced-motion:reduce)'),NARROW=matchMedia('(max-width:1199px)');
 const count=(l,k)=>l.reduce((o,a)=>(o[a[k]]=(o[a[k]]||0)+1,o),{}),sum=(l,k)=>l.reduce((t,a)=>t+(a[k]||0),0),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),press=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
 const won=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1).replace('.0','')+'조':Math.round(v/100).toLocaleString()+'억',ppl=v=>Math.round(v).toLocaleString()+'명',man=v=>v>=1e4?(v/1e4).toFixed(1).replace('.0','')+'만':Math.round(v).toLocaleString(),big={h:ppl,b:v=>won(v)+'원'};
-const S={m:'h',f:'',c:'',s:'',q:'',a:-1,ph:'2'};
+const S={r:1,m:'h',f:'',c:'',s:'',q:'',a:-1,ph:'2'};
+/* 지역 색: 2차는 진하게, 1차는 흰색을 섞어 연하게 */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mixc=(a,b,p)=>{const x=rgb(a),y=rgb(b);return'#'+x.map((v,i)=>Math.round(v*p+y[i]*(1-p)).toString(16).padStart(2,'0')).join('')},lum=h=>{const v=rgb(h).map(c=>(c/=255)<=.04045?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},INK='#12222C';
+const Q={};for(const k in RC){const c=RC[k];Q[k]={c,t:mixc(c,'#ffffff',.62),e:c,land:mixc(c,'#ffffff',.23),line:mixc(c,'#ffffff',.6),txt:mixc(c,INK,.5),on:1.05/(lum(c)+.05)>=4.5?'#fff':INK}}
 /* 초성 검색 */
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',norm=s=>s.replace(/[\s·]/g,'').toLowerCase(),cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?CHO[n/588|0]:c}).join('');
-A.forEach((a,i)=>{a.i=i;a.k=norm(a.n+(a.now?' '+a.now:''));a.kc=cho(a.k)});
+A.forEach((a,i)=>{a.i=i;a.col=Q[a.s];a.k=norm(a.n+(a.now?' '+a.now:''));a.kc=cho(a.k)});
 const isCho=q=>q&&[...q].every(c=>CHO.includes(c)),fits=(a,s=S)=>(!s.f||a.f===s.f)&&(!s.c||a.c===s.c||(s.c===CAP&&a.p===2&&!a.from))&&(!s.s||a.s===s.s)&&(!s.q||(isCho(s.q)?a.kc:a.k).includes(s.q));
 /* ---------- 지도 ---------- */
-const cv=$('#cv'),cx=cv.getContext('2d'),stage=$('#stage'),land=D.land.map(l=>({p:new Path2D(l.d),m:l.m})),stay=D.layout.n.stay,N=A.length,M=N+stay.length,P=6;
+const cv=$('#cv'),cx=cv.getContext('2d'),stage=$('#stage'),land=D.land.map(l=>({p:new Path2D(l.d),q:Q[l.s]})),stay=D.layout.n.stay,N=A.length,M=N+stay.length,P=6;
 // 원마다 출발 x,y · 도착 x,y · 반지름 · 진하기를 용수철로 움직인다
 const X=new Float32Array(M*P),V=new Float32Array(M*P),T=new Float32Array(M*P),CX=new Float32Array(M),CY=new Float32Array(M),CR=new Float32Array(M),PR=new Float32Array(N);
 const seed=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)},delay=A.map((a,i)=>seed(i)*.48);
@@ -18,7 +21,7 @@ const nodes={},cities=Object.keys(D.layout.h.nodes);cities.forEach(k=>nodes[k]={
 const view={x:[0,0],y:[0,0],k:[0,0]},goal={x:0,y:0,k:0};let C={},box={},w=0,h=0,home=1,dpr=1,t=0,run=0,last=0,hover=-1,settled=false,tw=null;
 const spring=(s,to,om,dt)=>{const d=s[0]-to,c=s[1]+om*d,e=Math.exp(-om*dt);s[0]=to+(d+c*dt)*e;s[1]=(s[1]-om*c*dt)*e;return Math.abs(s[0]-to)+Math.abs(s[1])*.05};
 const inout=x=>x<.5?4*x*x*x:1-(2-2*x)**3/2;
-function colors(){const g=getComputedStyle(document.documentElement);for(const k of['sea','land','cap','edge','ink','sub','p1','p2','stay','bg'])C[k]=g.getPropertyValue('--'+k).trim()}
+function colors(){const g=getComputedStyle(document.documentElement);for(const k of['ink','sub'])C[k]=g.getPropertyValue('--'+k).trim()}
 function target(snap){const L=D.layout[S.m],n=S.m==='n',hot=S.f||S.q||S.s;
  for(let i=0;i<M;i++){const o=i*P,q=i<N?L.pos[i]:null,s=q?null:stay[i-N];T[o]=q?q[3]:s[0];T[o+1]=q?q[4]:s[1];T[o+2]=q?q[0]:s[0];T[o+3]=q?q[1]:s[1];T[o+4]=q?q[2]:n?3.9:0;T[o+5]=hot&&!(q&&fits(A[i],{...S,c:''}))?.12:1}
  if(snap||RM.matches){X.set(T);V.fill(0)}
@@ -35,29 +38,40 @@ function frame(now){const dt=last?Math.min((now-last)/1000,.04):.016;last=now;le
  for(const k of cities){const q=nodes[k];for(const z of'xyr')if(spring(q[z],q.to[z],11,dt)>.03)e+=.1}
  if(!drag){const u=Math.log(view.k[0]),kk=[u,view.k[1]];const a=spring(kk,Math.log(goal.k),13,dt);view.k[0]=Math.exp(kk[0]);view.k[1]=kk[1];const b=(spring(view.x,goal.x,13,dt)+spring(view.y,goal.y,13,dt))*view.k[0];if(a>.0008||b>.12)e+=.1;else{view.k=[goal.k,0];view.x=[goal.x,0];view.y=[goal.y,0]}}
  paint();const busy=e>.02||tw||drag;if(busy)run=requestAnimationFrame(frame);else{run=0;settled=true;place();moveLabels();legend()}}
-function paint(){const k=view.k[0];cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=C.sea;cx.fillRect(0,0,w,h);
- cx.setTransform(dpr*k,0,0,dpr*k,dpr*(box.cx-view.x[0]*k),dpr*(box.cy-view.y[0]*k));cx.lineJoin='round';cx.lineWidth=1/k;cx.strokeStyle=C.edge;
- for(const l of land){cx.fillStyle=l.m?C.cap:C.land;cx.fill(l.p);cx.stroke(l.p)}
+function paint(){const k=view.k[0];cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#fff';cx.fillRect(0,0,w,h);{const g=glow();cx.imageSmoothingEnabled=true;cx.drawImage(g,sx(-60),sy(-60),g.width/g.z*k,g.height/g.z*k)}
+ cx.setTransform(dpr*k,0,0,dpr*k,dpr*(box.cx-view.x[0]*k),dpr*(box.cy-view.y[0]*k));cx.lineJoin='round';cx.lineWidth=1/k;
+ for(const l of land){cx.fillStyle=l.q.land;cx.strokeStyle=l.q.line;cx.fill(l.p);cx.stroke(l.p)}
  cx.setTransform(dpr,0,0,dpr,0,0);
  // 도시의 실제 위치
  cx.strokeStyle=C.sub;cx.fillStyle=C.sub;cx.lineWidth=1;cx.globalAlpha=.75;for(const c of cities){const q=nodes[c];if(c===CAP)continue;const d=Math.hypot(q.x[0]-q.to.x0,q.y[0]-q.to.y0);if(d>q.r[0]*.6){const a=sx(q.to.x0),b=sy(q.to.y0);cx.beginPath();cx.moveTo(a,b);cx.lineTo(sx(q.x[0]),sy(q.y[0]));cx.stroke();cx.beginPath();cx.arc(a,b,2,0,7);cx.fill()}}
+ if(S.r&&!hotSel())arrows(k);
  // 선택한 곳으로 가는 길
- cx.lineCap='round';if(S.a>=0||S.c&&S.c!==CAP){cx.strokeStyle=C.p2;for(let i=0;i<N;i++){const a=A[i];if(a.p!==2||!(S.a>=0?i===S.a:a.c===S.c&&fits(a)))continue;cx.globalAlpha=S.a>=0?.95:.3;cx.lineWidth=S.a>=0?2.4:1.2;cx.beginPath();for(let j=0;j<=20;j++){const q=path(i,j/20);cx[j?'lineTo':'moveTo'](sx(q[0]),sy(q[1]))}cx.stroke()}}
+ cx.lineCap='round';if(hotSel()){for(let i=0;i<N;i++){const a=A[i];if(a.p!==2||!(S.a>=0?i===S.a:a.c===S.c&&fits(a)))continue;cx.strokeStyle=a.col.c;cx.globalAlpha=S.a>=0?.95:.4;cx.lineWidth=S.a>=0?2.4:1.2;cx.beginPath();for(let j=0;j<=20;j++){const q=path(i,j/20);cx[j?'lineTo':'moveTo'](sx(q[0]),sy(q[1]))}cx.stroke()}}
  const n=S.m==='n';
  for(let i=0;i<M;i++){const o=i*P,p=i<N?PR[i]=inout(prog(i)):1,q=i<N?path(i,p):[X[o],X[o+1]],r=X[o+4]*k,x=CX[i]=sx(q[0]),y=CY[i]=sy(q[1]);CR[i]=r;if(r<.3||x<-r||y<-r||x>w+r||y>h+r)continue;
-  const a=A[i],col=a?a.p===1?C.p1:C.p2:C.stay;cx.globalAlpha=X[o+5];
+  const a=A[i],col=a?a.p===1?a.col.e:a.col.c:RC[CAP],fill=a?a.p===1?a.col.t:a.col.c:RC[CAP];cx.globalAlpha=X[o+5];
   if(p>0&&p<1&&a){const b=path(i,Math.max(0,p-.07));cx.strokeStyle=col;cx.globalAlpha=.3*X[o+5];cx.lineWidth=Math.max(1.2,r*1.2);cx.beginPath();cx.moveTo(sx(b[0]),sy(b[1]));cx.lineTo(x,y);cx.stroke();cx.globalAlpha=X[o+5]}
-  cx.beginPath();cx.arc(x,y,r,0,7);if(a&&!n&&!a[S.m]){cx.fillStyle=C.land;cx.fill();cx.lineWidth=Math.min(2.4,Math.max(1.3,r*.3));cx.strokeStyle=col;cx.stroke()}else{cx.fillStyle=col;cx.fill();if(r>2.4){cx.lineWidth=.9;cx.strokeStyle=C.land;cx.stroke()}}
+  cx.beginPath();cx.arc(x,y,r,0,7);if(a&&!n&&!a[S.m]){cx.fillStyle='#fff';cx.fill();cx.lineWidth=Math.min(2.4,Math.max(1.3,r*.3));cx.strokeStyle=col;cx.stroke()}else{cx.fillStyle=fill;cx.fill();if(a&&a.p===1){cx.lineWidth=r>12?1.4:.9;cx.strokeStyle=col;cx.stroke()}else if(r>2.4){cx.lineWidth=.9;cx.strokeStyle='#fff';cx.stroke()}}
   if(a&&r>21&&X[o+5]>.5)name(a,x,y,r)}
  for(const i of[hover,S.a])if(i>=0&&CR[i]>.3){cx.globalAlpha=1;cx.lineWidth=i===S.a?3:2;cx.strokeStyle=C.ink;cx.beginPath();cx.arc(CX[i],CY[i],CR[i]+(i===S.a?3.5:2),0,7);cx.stroke()}
  cx.globalAlpha=1;moveLabels()}
+// 시도 색이 바깥으로 번지는 바탕. 한 번만 그려 두고 확대·이동에 맞춰 늘린다
+let gw;function glow(){if(gw)return gw;const z=1.4,c=document.createElement('canvas'),g=c.getContext('2d'),F=4000;c.z=z;c.width=560*z;c.height=830*z;for(const l of land){g.save();g.shadowColor=l.q.c+'9c';g.shadowBlur=34*z;g.shadowOffsetX=F;g.setTransform(z,0,0,z,60*z-F,60*z);g.fillStyle='#000';g.fill(l.p);g.restore()}return gw=c}
+const hotSel=()=>S.a>=0||S.c&&S.c!==CAP;
+// 수도권에서 시도로 가는 화살표. 굵기는 그 시도로 가는 2차 기관 수
+const RT2=SIDO.map(s=>{const l=A.filter(a=>a.p===2&&a.s===s&&!a.from),n=count(l,'c');return{s,n:l.length,c:Object.keys(n).sort((a,b)=>n[b]-n[a])[0]}}).sort((a,b)=>b.n-a.n);
+function arrows(k){const f=inout(clamp(t*1.15,0,1));if(f<.02)return;const o=nodes[CAP],x0=sx(o.to.x0-4),y0=sy(o.to.y0+6),z=clamp(k/home,1,2.2),hot=S.f||S.q||S.s;cx.lineCap='butt';cx.lineJoin='round';
+ for(const g of RT2){if(hot&&!A.some(a=>a.p===2&&a.s===g.s&&fits(a)))continue;const q=nodes[g.c],ex=sx(q.x[0]),ey=sy(q.y[0]),dx=ex-x0,dy=ey-y0,bd={전북:-.2,전남광주:-.26,제주:-.27,충남:-.14,세종:-.1}[g.s]??.16,mx=(x0+ex)/2+dy*bd,my=(y0+ey)/2-dx*bd,L=Math.hypot(ex-mx,ey-my)||1,rr=q.r[0]*k+3,x1=ex-(ex-mx)/L*rr,y1=ey-(ey-my)/L*rr,wd=(1.2+Math.sqrt(g.n)*.85)*z*Math.min(1,home*1.15),hd=wd*2.1+4,at=p=>{const u=1-p;return[u*u*x0+2*u*p*mx+p*p*x1,u*u*y0+2*u*p*my+p*p*y1]};
+  const len=Math.hypot(x1-x0,y1-y0);if(len<hd*1.6)continue;const tip=at(f),b=at(Math.max(0,f-hd/len)),an=Math.atan2(tip[1]-b[1],tip[0]-b[0]),gr=cx.createLinearGradient(x0,y0,tip[0],tip[1]),c=RC[g.s],ws=cx.createLinearGradient(x0,y0,tip[0],tip[1]);ws.addColorStop(0,'#ffffff00');ws.addColorStop(.35,'#ffffff');ws.addColorStop(1,'#ffffff');gr.addColorStop(0,RC[CAP]+'40');gr.addColorStop(.18,RC[CAP]);gr.addColorStop(.6,c);gr.addColorStop(1,c);
+  const line=()=>{cx.beginPath();const e=Math.max(0,f-hd*.75/len);for(let i=0;i<=24;i++){const p=at(e*i/24);cx[i?'lineTo':'moveTo'](p[0],p[1])}cx.stroke()},head=()=>{cx.beginPath();cx.moveTo(tip[0],tip[1]);for(const s of[1,-1]){const v=an+Math.PI-s*.46;cx.lineTo(tip[0]+Math.cos(v)*hd,tip[1]+Math.sin(v)*hd)}cx.closePath()};
+  cx.globalAlpha=.85;cx.strokeStyle=ws;cx.lineWidth=wd+2.6;line();cx.strokeStyle='#fff';head();cx.lineWidth=2.6;cx.stroke();cx.globalAlpha=1;cx.strokeStyle=gr;cx.lineWidth=wd;line();cx.fillStyle=c;head();cx.fill()}}
 // 확대하면 원 안에 이름을 쓴다. 되도록 낱말 사이에서 줄을 바꾼다
 const WORD=/(?=KPS|KDN|한국|공사|공단|연구|진흥|평가|재단|위원회|공제회|서비스|보험|기술|정보|안전|관리|의료|개발|교육|기념|국민|체육|물류|시설|지원|발전|전력|산업|복지|협회|중앙회|센터|거래소|자원|교통|환경|금융|심사|적십자|수력|원자력|토지|주택|농수산|식품|유통|가스|전기|근로)/;
 function split(s,ln,per){const ok=new Set();let n=0;for(const p of s.split(WORD)){n+=p.length;ok.add(n)}const out=[];let at=0;for(let j=1;j<ln;j++){const want=at+(s.length-at)/(ln-j+1);let b=Math.round(want),d=9;for(const c of ok){const left=s.length-c;if(c>at+1&&c-at<=per&&left<=per*(ln-j)&&left>1&&Math.abs(c-want)<d)d=Math.abs(c-want),b=c}out.push(s.slice(at,b));at=b}out.push(s.slice(at));return out}
-function name(a,x,y,r){const hollow=S.m!=='n'&&!a[S.m],s=a.n;let fs=Math.min(17,r*.36);const fam=getFam();for(;fs>=10;fs-=1){const per=Math.floor(r*1.55/(fs*.93)),ln=Math.ceil(s.length/per);if(per>1&&ln*fs*1.22<r*1.35){const cut=split(s,ln,per);cx.font=`600 ${fs}px ${fam}`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=hollow?C.ink:a.p===1&&!dark()?'#fff':'#12222C';const v=r>46&&a[S.m]?big[S.m](a[S.m]):'',tot=ln+(v?1:0);for(let j=0;j<ln;j++)cx.fillText(cut[j],x,y+(j-(tot-1)/2)*fs*1.24);if(v){cx.font=`500 ${fs*.88}px ${fam}`;cx.fillText(v,x,y+(ln-(tot-1)/2)*fs*1.24+2)}return}}}
-let fam;const getFam=()=>fam||=getComputedStyle(document.body).fontFamily,DK=matchMedia('(prefers-color-scheme:dark)'),dark=()=>DK.matches;
+function name(a,x,y,r){const hollow=S.m!=='n'&&!a[S.m],s=a.n;let fs=Math.min(17,r*.36);const fam=getFam();for(;fs>=10;fs-=1){const per=Math.floor(r*1.55/(fs*.93)),ln=Math.ceil(s.length/per);if(per>1&&ln*fs*1.22<r*1.35){const cut=split(s,ln,per);cx.font=`600 ${fs}px ${fam}`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=hollow||a.p===1?INK:a.col.on;const v=r>46&&a[S.m]?big[S.m](a[S.m]):'',tot=ln+(v?1:0);for(let j=0;j<ln;j++)cx.fillText(cut[j],x,y+(j-(tot-1)/2)*fs*1.24);if(v){cx.font=`500 ${fs*.88}px ${fam}`;cx.fillText(v,x,y+(ln-(tot-1)/2)*fs*1.24+2)}return}}}
+let fam;const getFam=()=>fam||=getComputedStyle(document.body).fontFamily;
 /* 도시 이름 */
-const L={},cnt=count(A,'c');cities.sort((a,b)=>(b===CAP)-(a===CAP)||(cnt[b]||0)-(cnt[a]||0)).forEach(c=>{const b=document.createElement('button');b.type='button';if(c!==CAP&&cnt[c]<5)b.className='s';b.onclick=()=>pickCity(c);$('#labels').append(b);L[c]={b,x:0,y:1,e:0,t:'',w:0}});
+const L={},cnt=count(A,'c');cities.sort((a,b)=>(b===CAP)-(a===CAP)||(cnt[b]||0)-(cnt[a]||0)).forEach(c=>{const b=document.createElement('button');b.type='button';if(c!==CAP&&cnt[c]<5)b.className='s';b.style.setProperty('--t',Q[c===CAP?CAP:D.sido[c]].txt);b.onclick=()=>pickCity(c);$('#labels').append(b);L[c]={b,x:0,y:1,e:0,t:'',w:0}});
 const mx=document.createElement('canvas').getContext('2d');
 function texts(){const hot=S.f||S.q||S.s;let moved=0;const v={},n={};
  A.forEach((a,i)=>{if(a.p===2&&!a.from&&prog(i)>=1)moved++;if(hot&&!fits(a,{...S,c:''}))return;const at=a.p===1||prog(i)>=1?a.c:a.from||CAP;n[at]=(n[at]||0)+1;v[at]=(v[at]||0)+(S.m==='n'?1:a[S.m]||0)});
@@ -80,7 +94,7 @@ function place(){const k=view.k[0],done=[],H=26;for(const c of cities)L[c].sh=fa
   if(bs>=16&&l.t!==c&&c!==S.c){l.sh=true;l.t=c;l.b.textContent=c;mx.font=`700 ${l.b.classList.contains('s')?11.5:13}px ${getFam()}`;l.w=mx.measureText(c).width+10;look()}
   l.x=b[0];l.y=b[1];l.e=b[2];const hide=bs>=(l.b.classList.contains('s')&&!l.b.classList.contains('hid')?15:l.b.classList.contains('s')?13:60)&&c!==S.c;l.b.classList.toggle('hid',hide);l.b.classList.toggle('over',c!==CAP&&!b[0]&&!b[1]);l.b.tabIndex=hide?-1:0;if(!hide)done.push([b[3],b[4],l.w,H]);l.b.setAttribute('aria-pressed',S.c===c)}}
 function moveLabels(){if(!settled||tw)texts();const k=view.k[0];for(const c of cities){const l=L[c],q=nodes[c],r=q.r[0]*k,x=sx(q.x[0])+l.x*(r+l.e+1+l.w/2)-l.w/2,y=sy(q.y[0])+l.y*(r+l.e+10)-13;l.b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}}
-function legend(){const k=view.k[0],m=S.m;$('#k0').innerHTML=m==='n'?'<i class="d"></i>수도권 잔류':'<i class="d u"></i>값 없음';
+function legend(){const k=view.k[0],m=S.m;$('#k0').innerHTML=m==='n'?'<i class="d st"></i>수도권 잔류':'<i class="d u"></i>값 없음';
  if(m==='n'){$('#szk').textContent='원 하나가 기관 한 곳입니다';return}
  const all=m==='h'?[[100,'100명'],[500,'500명'],[2000,'2천 명'],[5000,'5천 명'],[20000,'2만 명']]:[[1e4,'100억원'],[1e5,'1천억원'],[1e6,'1조원'],[1e7,'10조원'],[1e8,'100조원']],lim=NARROW.matches?44:62,ok=all.map(([v,s])=>[2*D.k[m]*Math.sqrt(v)*k,s]).filter(a=>a[0]>=6&&a[0]<=lim).slice(-(NARROW.matches?2:3));
  $('#szk').innerHTML=ok.map(([d,s])=>`<span><i style="width:${d}px;height:${d}px"></i>${s}</span>`).join('')}
@@ -102,6 +116,7 @@ function icon(){$('#pi').setAttribute('d',tw?'M5 4h3.6v12H5zM11.4 4H15v12h-3.6z'
 function toT(v,ms=2600){if(RM.matches||ms===0){tw=null;setT(v)}else if(Math.abs(v-t)>.001)tw={from:t,to:v,ms:ms*Math.max(.25,Math.abs(v-t))};icon();wake()}
 range.oninput=()=>{auto=0;tw=null;setT(range.value/1000);icon();wake()};
 $('#play').onclick=()=>{auto=0;if(tw){tw=null;icon();wake();return}if(t>=1)setT(0);toT(1)};document.querySelectorAll('.ends button').forEach(b=>b.onclick=()=>{auto=0;toT(+b.dataset.t,1500)});
+$('#rt').onclick=()=>{S.r^=1;rtb();wake()};const rtb=()=>$('#rt').setAttribute('aria-pressed',!!S.r);
 /* 손과 마우스 */
 let drag=null;const pts=new Map(),pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 const near=(x,y,slop)=>{let b=-1,d=slop;for(let i=0;i<N;i++){if(CR[i]<.3||X[i*P+5]<.5)continue;const q=Math.hypot(CX[i]-x,CY[i]-y)-CR[i];if(q<d)d=q,b=i}return b};
@@ -149,7 +164,7 @@ function list(){press($('#fc'),S.f);press($('#md'),S.m);const l=A.filter(a=>fits
  $('#pt').textContent=S.q?`검색 결과 ${l.length}곳`:[S.c||S.s,S.f].filter(Boolean).join(' ')||'전체 기관';$('#all').hidden=!(any||S.a>=0);
  const shown=ph==='0'?l:p[ph],k=S.m==='b'?'b':'h',o=k==='h'?'b':'h',hn=shown.filter(a=>a.h).length,bn=shown.filter(a=>a.b).length;
  $('#ps').textContent=shown.length?(hn?`정원 ${ppl(sum(shown,'h'))}(${hn}곳), 예산 ${bn?won(sum(shown,'b'))+'원':'값 없음'}${bn?`(${bn}곳)`:''}. 값이 확인된 곳만 더했습니다.`:'ALIO에 인원과 예산이 없는 기관입니다.')+(S.c===CAP&&!S.f?' 이전 뒤 수도권에는 166곳이 남습니다.':''):'맞는 기관이 없습니다. 이름을 줄이거나 초성으로 찾아 보세요.';
- $('#pl').innerHTML=[...shown].sort((a,b)=>(b[k]||0)-(a[k]||0)||a.n.localeCompare(b.n)).map(a=>`<li><button type="button" data-i="${a.i}" aria-pressed="${a.i===S.a}"><span class="n">${a.n}</span><span class="v">${a[k]?big[k](a[k]):'값 없음'}</span><small><i class="d p${a.p}"></i>${a.p}차, ${a.c}, ${a.f}</small><span class="w">${a[o]?big[o](a[o]):''}</span></button></li>`).join('')}
+ $('#pl').innerHTML=[...shown].sort((a,b)=>(b[k]||0)-(a[k]||0)||a.n.localeCompare(b.n)).map(a=>`<li><button type="button" data-i="${a.i}" aria-pressed="${a.i===S.a}"><span class="n">${a.n}</span><span class="v">${a[k]?big[k](a[k]):'값 없음'}</span><small><i class="d${a.p===1?' t':''}" style="--c:${a.col.c}"></i>${a.p}차, ${a.c}, ${a.f}</small><span class="w">${a[o]?big[o](a[o]):''}</span></button></li>`).join('')}
 function sync(o={}){card();list();target();if(!o.keep)$('#body').scrollTop=0;if(o.move!==false)reveal();if(settled)place();
  const u=new URLSearchParams();if(S.m!=='h')u.set('m',S.m);for(const k of['c','s','f'])if(S[k])u.set(k,S[k]);if(S.a>=0)u.set('a',A[S.a].p+A[S.a].n);history.replaceState(null,'',u.size?'#'+u:location.pathname+location.search)}
 function pick(i,move=true){auto=0;S.a=i;if(A[i].p===2&&t<1)toT(1,1500);openSheet();sync({move})}
@@ -165,25 +180,25 @@ function toStage(){stage.scrollIntoView({behavior:RM.matches?'auto':'smooth',blo
 /* ---------- 분석 ---------- */
 let hp=2;const share=p=>{const l=A.filter(a=>a.p===p);return Math.round(SIDO.reduce((s,r)=>s+Math.max(0,...Object.values(count(l.filter(a=>a.s===r),'f'))),0)/l.length*100)};
 $('#h-heat').textContent=`2차는 비슷한 기관끼리 더 모았습니다. 지역별 최다 분야 비중이 ${share(1)}%에서 ${share(2)}%로 올랐습니다`;
-function heat(){press($('#hp'),hp);const l=A.filter(a=>!hp||a.p===hp),m={};l.forEach(a=>m[a.s+a.f]=(m[a.s+a.f]||0)+1);const mxv=Math.max(...Object.values(m)),col=hp===2?'--p2':hp===1?'--p1':'--sub',top=s=>{const v=F.map(f=>m[s+f]||0),x=Math.max(...v);return x?v.indexOf(x)-x/100:99},rows=[...SIDO].sort((a,b)=>top(a)-top(b));
- $('#heat').innerHTML=`<thead><tr><td></td>${F.map(f=>`<th scope="col">${f.replace('·','·<wbr>')}</th>`).join('')}<th scope="col">계</th></tr></thead><tbody>${rows.map(s=>`<tr><th scope="row">${s}</th>${F.map(f=>{const v=m[s+f]||0,q=v/mxv;return v?`<td><button type="button" style="background:color-mix(in srgb,var(${col}) ${(8+q*52).toFixed()}%,var(--bg));font-weight:${q>.5?750:500}" aria-label="${s} ${f} ${v}곳, 지도에서 보기" data-s="${s}" data-f="${f}">${v}</button></td>`:'<td class="z">0</td>'}).join('')}<td><b>${l.filter(a=>a.s===s).length}</b></td></tr>`).join('')}</tbody>`}
+function heat(){press($('#hp'),hp);const l=A.filter(a=>!hp||a.p===hp),m={};l.forEach(a=>m[a.s+a.f]=(m[a.s+a.f]||0)+1);const mxv=Math.max(...Object.values(m)),top=s=>{const v=F.map(f=>m[s+f]||0),x=Math.max(...v);return x?v.indexOf(x)-x/100:99},rows=[...SIDO].sort((a,b)=>top(a)-top(b));
+ $('#heat').innerHTML=`<thead><tr><td></td>${F.map(f=>`<th scope="col">${f.replace('·','·<wbr>')}</th>`).join('')}<th scope="col">계</th></tr></thead><tbody>${rows.map(s=>`<tr><th scope="row">${s}</th>${F.map(f=>{const v=m[s+f]||0,q=v/mxv;return v?`<td><button type="button" style="background:color-mix(in srgb,${RC[s]} ${(12+q*48).toFixed()}%,var(--bg));font-weight:${q>.5?750:500}" aria-label="${s} ${f} ${v}곳, 지도에서 보기" data-s="${s}" data-f="${f}">${v}</button></td>`:'<td class="z">0</td>'}).join('')}<td><b>${l.filter(a=>a.s===s).length}</b></td></tr>`).join('')}</tbody>`}
 on('#hp',v=>{hp=+v;heat()});on('#heat',(v,b)=>{Object.assign(S,{f:b.dataset.f,s:b.dataset.s,c:'',q:'',a:-1,ph:String(hp)});$('#q').value='';auto=0;toT(hp===1?t:1,0);toStage();openSheet();sync()});heat();
 let rm='h';const RT={h:['2차 기관의 정원은 경북이 가장 많습니다','시도별 기관 정원, 2차가 많은 순입니다. 경북은 한국도로공사서비스와 우체국시설관리단처럼 전국에서 일하는 인력이 큰 몫을 차지합니다.'],b:['2차 예산의 절반은 세종으로 갑니다','시도별 기관 예산, 2차가 많은 순입니다. 세종 31조원 가운데 27조원은 예금보험공사 한 곳의 지출입니다.'],n:['두 번을 합치면 세종이 46곳으로 가장 많습니다','시도별 배치 기관 수, 누계가 많은 순입니다. 1차에는 혁신도시 밖 개별이전 22곳이 들어 있습니다.']};
-function bars(){press($('#rm'),rm);$('#h-rb').textContent=RT[rm][0];$('#d-rb').textContent=RT[rm][1];const n=rm==='n',f=(s,p)=>{const l=A.filter(a=>a.s===s&&a.p===p);return n?l.length:sum(l,rm)},R=SIDO.map(s=>[s,f(s,1),f(s,2)]).sort((a,b)=>n?b[1]+b[2]-a[1]-a[2]:b[2]-a[2]),u=rm==='h'?v=>man(v)+'명':v=>won(v)+'원',mxv=n?46:Math.max(...R.flatMap(q=>[q[1],q[2]])),bar=(v,c)=>v?`<span style="width:${v/mxv*100}%;background:var(${c})"></span>`:'';
- $('#rb').innerHTML=R.map(([s,a,b])=>`<button type="button" class="br" data-s="${s}" aria-label="${s}, 2차 ${n?b+'곳':u(b)}, 1차 ${a?n?a+'곳':u(a):'없음'}, 지도에서 보기"><b>${s}</b>${n?`<span class="t">${bar(b,'--p2')}${bar(a,'--p1')}</span><em>${b}+${a}=${a+b}</em>`:`<span><span class="t th">${bar(b,'--p2')}</span><span class="t th">${bar(a,'--p1')}</span></span><em>${u(b)}<br>${a?u(a):'없음'}</em>`}</button>`).join('')}
+function bars(){press($('#rm'),rm);$('#h-rb').textContent=RT[rm][0];$('#d-rb').textContent=RT[rm][1];const n=rm==='n',f=(s,p)=>{const l=A.filter(a=>a.s===s&&a.p===p);return n?l.length:sum(l,rm)},R=SIDO.map(s=>[s,f(s,1),f(s,2)]).sort((a,b)=>n?b[1]+b[2]-a[1]-a[2]:b[2]-a[2]),u=rm==='h'?v=>man(v)+'명':v=>won(v)+'원',mxv=n?46:Math.max(...R.flatMap(q=>[q[1],q[2]])),bar=(v,c)=>v?`<span style="width:${v/mxv*100}%;background:${c}"></span>`:'';
+ $('#rb').innerHTML=R.map(([s,a,b])=>`<button type="button" class="br" data-s="${s}" aria-label="${s}, 2차 ${n?b+'곳':u(b)}, 1차 ${a?n?a+'곳':u(a):'없음'}, 지도에서 보기"><b>${s}</b>${n?`<span class="t">${bar(b,Q[s].c)}${bar(a,Q[s].t)}</span><em>${b}+${a}=${a+b}</em>`:`<span><span class="t th">${bar(b,Q[s].c)}</span><span class="t th">${bar(a,Q[s].t)}</span></span><em>${u(b)}<br>${a?u(a):'없음'}</em>`}</button>`).join('')}
 on('#rm',v=>{rm=v;bars()});on('#rb',(v,b)=>{Object.assign(S,{f:'',s:b.dataset.s,c:'',q:'',a:-1,m:rm,ph:'2'});$('#q').value='';auto=0;toT(1,0);toStage();openSheet();sync()});bars();
 let SP=[];function scat(){const el=$('#sc'),W=Math.max(300,el.clientWidth),H=W<600?440:520,l=50,b=34,l2=A.filter(a=>a.p===2&&a.h&&a.b),X=v=>l+(Math.log10(v)-1.4)/2.45*(W-l-14),Y=v=>H-b-(Math.log10(v)-3.6)/4*(H-b-12);SP=l2.map(a=>[X(a.h),Y(a.b),a.i]);
  const lb=W<600?['예금보험공사','한국도로공사서비스','한국마사회','대한무역투자진흥공사','한국원산지정보원']:['예금보험공사','서민금융진흥원','한국지역난방공사','한국도로공사서비스','한국마사회','우체국시설관리단','대한무역투자진흥공사','한국원산지정보원','과학기술사업화진흥원','한국해외인프라도시개발지원공사'];
- el.innerHTML=`<svg class="sc" viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="2차 대상 127곳의 인원과 예산. 예산은 예금보험공사 27조원, 인원은 한국도로공사서비스 5,244명이 가장 큽니다. 기관별 값은 위쪽 기관 목록에 있습니다.">${[[1e4,'100억'],[1e5,'1천억'],[1e6,'1조'],[1e7,'10조']].map(([v,s])=>`<line x1="${l}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${s}</text>`).join('')}${[[100,'100명'],[1000,'1천 명'],[5000,'5천 명']].map(([v,s])=>`<line y1="12" y2="${H-b}" x1="${X(v)}" x2="${X(v)}"/><text x="${X(v)}" y="${H-b+22}" text-anchor="middle">${s}</text>`).join('')}${SP.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill-opacity=".85"/>`).join('')}<circle id="sh" r="8" cx="-999" cy="0" style="fill:none;stroke:var(--ink);stroke-width:2"/>${l2.filter(a=>lb.includes(a.n)).map(a=>{const e=X(a.h)>W*.6;return`<text class="nm" x="${X(a.h)+(e?-10:10)}" y="${Y(a.b)+4}" text-anchor="${e?'end':'start'}">${a.n}</text>`}).join('')}</svg>`;
+ el.innerHTML=`<svg class="sc" viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="2차 대상 127곳의 인원과 예산. 예산은 예금보험공사 27조원, 인원은 한국도로공사서비스 5,244명이 가장 큽니다. 기관별 값은 위쪽 기관 목록에 있습니다.">${[[1e4,'100억'],[1e5,'1천억'],[1e6,'1조'],[1e7,'10조']].map(([v,s])=>`<line x1="${l}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${s}</text>`).join('')}${[[100,'100명'],[1000,'1천 명'],[5000,'5천 명']].map(([v,s])=>`<line y1="12" y2="${H-b}" x1="${X(v)}" x2="${X(v)}"/><text x="${X(v)}" y="${H-b+22}" text-anchor="middle">${s}</text>`).join('')}${SP.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${A[p[2]].col.c}" fill-opacity=".88"/>`).join('')}<circle id="sh" r="8" cx="-999" cy="0" style="fill:none;stroke:var(--ink);stroke-width:2"/>${l2.filter(a=>lb.includes(a.n)).map(a=>{const e=X(a.h)>W*.6;return`<text class="nm" x="${X(a.h)+(e?-10:10)}" y="${Y(a.b)+4}" text-anchor="${e?'end':'start'}">${a.n}</text>`}).join('')}</svg>`;
  const at=e=>{const r=el.firstChild.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let m=26,q=null;for(const p of SP){const d=Math.hypot(p[0]-x,p[1]-y);if(d<m)m=d,q=p}return q};
  el.onpointermove=e=>{if(e.pointerType!=='mouse')return;const p=at(e),s=$('#sh');s.setAttribute('cx',p?p[0]:-999);s.setAttribute('cy',p?p[1]:0);p?tip(A[p[2]],e):untip()};el.onpointerleave=()=>{untip();$('#sh').setAttribute('cx',-999)};el.onclick=e=>{const p=at(e);if(!p)return;untip();Object.assign(S,{f:'',s:'',c:'',q:''});$('#q').value='';toStage();pick(p[2])}}
-$('#pb').innerHTML=[['전남광주',6923],['개별이전',6263],['강원',6118],['경북',5561],['전북',5300],['경남',4080],['세종',4073],['부산',3262],['울산',3179],['대구',3122],['충북',3116],['제주',703]].map(([s,v])=>`<div class="br"><b>${s}</b><div class="t"><span style="width:${v/6923*100}%;background:var(--p1)"></span></div><em>${v.toLocaleString()}</em></div>`).join('');
-$('#sb').innerHTML=[['수도권 시설을 관리·운영',52,'인천국제공항공사, 국립중앙박물관, 한국방송공사'],['경제수도 서울 육성에 필요',18,'산업은행·수출입은행·기업은행과 자회사, 금융감독원, 한국무역보험공사'],['학생·환자가 있는 학교·병원',16,'서울대, 인천대, 국립중앙의료원, 국립암센터'],['이용자 접근성을 고려',10,'한국장애인고용공단, 대한장애인체육회'],['민간 자율성이 높거나 공적 기능이 제한적',8,'한국생산성본부, 한국정보통신기술협회'],['수도권 폐기물 매립지에 위치',4,'한국환경공단, 국립환경과학원'],['법령상 이전 대상이 아님',58,'중소기업중앙회, 극지연구소']].map(([s,v,x])=>`<div class="br w"><b>${s}</b><div class="t"><span style="width:${v/58*100}%;background:var(--stay)"></span></div><em>${v}곳</em><small>${x}</small></div>`).join('');
+$('#pb').innerHTML=[['전남광주',6923],['개별이전',6263],['강원',6118],['경북',5561],['전북',5300],['경남',4080],['세종',4073],['부산',3262],['울산',3179],['대구',3122],['충북',3116],['제주',703]].map(([s,v])=>`<div class="br"><b>${s}</b><div class="t"><span style="width:${v/6923*100}%;background:${RC[s]||'#6B7C88'}"></span></div><em>${v.toLocaleString()}</em></div>`).join('');
+$('#sb').innerHTML=[['수도권 시설을 관리·운영',52,'인천국제공항공사, 국립중앙박물관, 한국방송공사'],['경제수도 서울 육성에 필요',18,'산업은행·수출입은행·기업은행과 자회사, 금융감독원, 한국무역보험공사'],['학생·환자가 있는 학교·병원',16,'서울대, 인천대, 국립중앙의료원, 국립암센터'],['이용자 접근성을 고려',10,'한국장애인고용공단, 대한장애인체육회'],['민간 자율성이 높거나 공적 기능이 제한적',8,'한국생산성본부, 한국정보통신기술협회'],['수도권 폐기물 매립지에 위치',4,'한국환경공단, 국립환경과학원'],['법령상 이전 대상이 아님',58,'중소기업중앙회, 극지연구소']].map(([s,v,x])=>`<div class="br w"><b>${s}</b><div class="t"><span style="width:${v/58*100}%;background:var(--hot)"></span></div><em>${v}곳</em><small>${x}</small></div>`).join('');
 /* ---------- 시작 ---------- */
 let auto=1;colors();{const u=new URLSearchParams(location.hash.slice(1));if('hbn'.includes(u.get('m')||'-'))S.m=u.get('m');const c=u.get('c'),s=u.get('s'),f=u.get('f'),a=u.get('a');if(nodes[c])S.c=c;if(SIDO.includes(s))S.s=s;if(F.includes(f))S.f=f;if(a)S.a=A.findIndex(q=>q.p+q.n===a);if(S.c||S.s||S.f||S.a>=0)auto=0}
-resize();setT(auto?0:1);mode();target(true);fly(homeGoal(),true);card();list();icon();paint();place();moveLabels();legend();scat();if(!auto){if(S.c||S.a>=0||S.s)openSheet();sync()}
+rtb();resize();setT(auto?0:1);mode();target(true);fly(homeGoal(),true);card();list();icon();paint();place();moveLabels();legend();scat();if(!auto){if(S.c||S.a>=0||S.s)openSheet();sync()}
 let rz,ow=innerWidth;new ResizeObserver(()=>{const wide=Math.abs(innerWidth-ow)>1,was=resize(),z=goal.k/was;ow=innerWidth;mode();if(sheet.open)slide(snaps().half);if(z<1.05&&!S.c&&!S.s&&S.a<0)fly(homeGoal(),true);else{goal.k=view.k[0]=home*z;wake()}paint();wake();if(wide){clearTimeout(rz);rz=setTimeout(scat,120)}}).observe(stage);
-DK.addEventListener('change',()=>{colors();wake()});document.fonts?.ready.then(()=>{cities.forEach(c=>L[c].t='');wake()});
+document.fonts?.ready.then(()=>{cities.forEach(c=>L[c].t='');wake()});
 // 처음 한 번 이전 과정을 보여 준다. 먼저 손대면 멈춘다
 if(auto)setTimeout(()=>{if(auto&&t===0)toT(1)},900);
 window.__map={S,view,goal,get t(){return t},home:()=>home,at:i=>[CX[i],CY[i],CR[i]],get settled(){return settled},sheet};
