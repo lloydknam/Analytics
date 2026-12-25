@@ -1,7 +1,7 @@
 const D=CO2,C=D.c,Y0=D.y0,Y1=D.y1,N=Y1-Y0,$=s=>document.querySelector(s),R=Math.PI/180;
-const RAMP=['#F5E3D3','#F0CDB0','#E6AC84','#D68555','#BC5E31'],NOD='#D9E0E0',INK='#17262D',SEL='#0A5F8C',SUB='#47595F';
+const RAMP=['#F2D3CB','#E59C8E','#CB4A3C','#990F12','#4F0408'],NOD='#D9E0E0',INK='#17262D',SEL='#0A5F8C',SUB='#47595F';
 const M=[
- {t:'그해 배출',cut:[10,100,500,2000],lab:['~0.1억톤','~1억톤','~5억톤','~20억톤','20억톤~'],max:12500,d:'한 해 동안 나라 전체가 내보낸 양이에요. 기둥이 두 배 높으면 배출도 두 배예요.'},
+ {t:'그해 배출',cut:[10,100,500,2000],lab:['~0.1억톤','~1억톤','~5억톤','~20억톤','20억톤~'],max:12500,d:'한 해 동안 나라 전체가 내보낸 양이에요. 원뿔이 두 배 높으면 배출도 두 배예요.'},
  {t:'1인당',cut:[1,4,8,15],lab:['~1톤','~4톤','~8톤','~15톤','15톤~'],max:50,d:'인구로 나눈 값이에요. 산유국과 북미가 높고, 인구가 많은 나라는 낮아져요.'},
  {t:'누적',cut:[1000,1e4,5e4,1e5],lab:['~10억톤','~100억톤','~500억톤','~1천억톤','1천억톤~'],max:440000,d:'1750년부터 그해까지 모두 더한 값이에요. 먼저 산업화한 나라가 높아요.'}];
 // ---- 데이터 준비
@@ -44,11 +44,11 @@ function size(){const d=Math.min(2,devicePixelRatio||1);for(const c of[cv,$('#ar
 function axes(){const lo=S.lon*R,la=S.lat*R,cl=Math.cos(lo),sl=Math.sin(lo),cp=Math.cos(la),sp=Math.sin(la);ax=[[-sl,cl,0],[-sp*cl,-sp*sl,cp],[cp*cl,cp*sl,sp]]}
 const P=(v,r)=>[cx+K*r*(v[0]*ax[0][0]+v[1]*ax[0][1]),cy-K*r*(v[0]*ax[1][0]+v[1]*ax[1][1]+v[2]*ax[1][2]),v[0]*ax[2][0]+v[1]*ax[2][1]+v[2]*ax[2][2]];
 const cls=(v,m)=>{let i=0;while(i<4&&v>=M[m].cut[i])i++;return i};
-const hgt=(v,m)=>Math.min(1,v/M[m].max)*.72;
+const hgt=(v,m)=>Math.min(1,v/M[m].max)*.86;
 // ---- 연기: 기둥 끝에서 피어오른다. 퍼진 넓이가 그해 배출량에 비례 (지표를 바꿔도 연기는 그해 배출)
 const puff=rgb=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');
  for(let i=0;i<15;i++){const a=i*2.4,d=i?6+i*1.35:0,q=48+Math.cos(a)*d,w=48+Math.sin(a)*d,l=x.createRadialGradient(q,w,0,q,w,21);l.addColorStop(0,`rgba(${rgb},.2)`);l.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=l;x.fillRect(0,0,96,96)}return c};
-const PUFF=puff('58,56,56'),PUFFS=puff('10,95,140');let clock=2;
+const PUFF=puff('38,30,30'),PUFFS=puff('10,95,140');let clock=2;
 C.forEach((c,i)=>{c.ph=(i*.618)%1;const[x,y]=c.v,l=Math.hypot(x,y)||1;c.east=[-y/l,x/l,0]});
 function smoke(L,front){if(!S.smoke)return;for(const o of L){const c=o.c,e=at(c,0,S.t),R0=K*.21*Math.sqrt(e/12500);if(R0<1.1)continue;
   const n=Math.round(Math.min(18,6+R0*.45)),life=3.2+R0/K*9,im=c.k===S.sel?PUFFS:PUFF;
@@ -63,9 +63,16 @@ function drawDots(front){const size=Math.max(1.5,K/170);
  for(const d of dots){if((d.c.k===S.sel)!=!!s)continue;const age=S.t-d.y;if(age<0)continue;let v=d.v,r=d.r;
   if(age<9){const k=age/9,q=1-(1-k)**3,a=d.c.v;v=[a[0]*(1-q)+v[0]*q,a[1]*(1-q)+v[1]*q,a[2]*(1-q)+v[2]*q];const l=Math.hypot(...v)||1;v=[v[0]/l,v[1]/l,v[2]/l];r=1+(d.r-1)*Math.min(1,k*3)}
   const p=P(v,r);if((p[2]>=0)!==front)continue;const z=s?size*1.35:size;g.beginPath();g.arc(p[0],p[1],z/2,0,7);g.fill()}}g.globalAlpha=1}
-function spike(o){const{c,h}=o,a=P(c.v,1),b=P(c.v,1+h),w=Math.max(1.7,K*.017);let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy);
- const nx=l>.01?-dy/l*w:w,ny=l>.01?dx/l*w:0;g.beginPath();g.moveTo(a[0]-nx,a[1]-ny);g.lineTo(b[0]-nx*.4,b[1]-ny*.4);g.lineTo(b[0]+nx*.4,b[1]+ny*.4);g.lineTo(a[0]+nx,a[1]+ny);
- g.arc(a[0],a[1],w,Math.atan2(ny,nx),Math.atan2(ny,nx)+Math.PI);g.closePath();g.fillStyle=c.k===S.sel?SEL:'#5C1A0A';g.fill();g.strokeStyle='#F5F8F8';g.lineWidth=.8;g.stroke()}
+// 원뿔: 높이는 값에 정비례, 굵기는 값의 제곱근에 비례. 큰 배출국 둘레에는 붉은 빛이 맥박처럼 번진다
+const GLOW=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),l=x.createRadialGradient(64,64,0,64,64,64);l.addColorStop(0,'rgba(255,20,0,.85)');l.addColorStop(.35,'rgba(200,0,0,.42)');l.addColorStop(1,'rgba(140,0,0,0)');x.fillStyle=l;x.fillRect(0,0,128,128);return c})();
+function spike(o){const{c,h}=o,sel=c.k===S.sel,f=Math.sqrt(Math.min(1,o.v/M[S.m].max)),a=P(c.v,1),b=P(c.v,1+h),w=Math.max(1.8,K*(.011+(S.m===1?.036:.085)*f)),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),t=Math.atan2(dy,dx),sq=Math.max(.12,Math.abs(a[2]));
+ if(f>(S.m===1?.6:.2)&&!sel){const z=K*.42*f*(1+.1*Math.sin(clock*2.6+c.ph*6));g.globalAlpha=.75;g.drawImage(GLOW,a[0]-z,a[1]-z,z*2,z*2);g.globalAlpha=1}
+ // 밑면은 시선 각도만큼 눌린 타원, 옆면은 꼭짓점에서 타원에 그은 접선
+ const e=w*sq,k=l>e?e/l:1,ux=e*k,uy=w*Math.sqrt(1-k*k);
+ g.save();g.translate(a[0],a[1]);g.rotate(t);g.beginPath();
+ if(l>e){const q=Math.atan2(uy/w,ux/e);g.moveTo(l,0);g.lineTo(ux,uy);g.ellipse(0,0,e,w,0,q,2*Math.PI-q);g.closePath()}else g.ellipse(0,0,e,w,0,0,7);
+ const flip=Math.cos(t)>0?1:-1,G1=g.createLinearGradient(0,-w*flip,0,w*flip);(sel?['#4FB4E6','#0A5F8C','#04304A']:['#FF4A36','#C40410','#3A0003']).forEach((q,i)=>G1.addColorStop([.05,.42,1][i],q));
+ g.fillStyle=G1;g.fill();g.strokeStyle=sel?'#E9F4FA':'rgba(255,214,206,.75)';g.lineWidth=.7;g.lineJoin='round';g.stroke();g.restore()}
 function draw(){K=Math.min(W*.4,H*.385)*S.z;cx=W/2;cy=H*.55;axes();proj.rotate([-S.lon,-S.lat]).scale(K).translate([cx,cy]);
  g.clearRect(0,0,W,H);const m=S.m,L=[];
  for(const c of C){const v=at(c,m,S.t);c.now=v;if(v>0&&(m!==1||okPop(c,S.t))){const h=hgt(v,m);if(h>.004||c.k===S.sel||c.E[Math.round(S.t)]>50)L.push({c,h,v,z:P(c.v,1)[2]})}}
@@ -99,7 +106,7 @@ function pick(x,y){let best=null,bd=9;for(const o of tips){const[ax1,ay]=o.a,dx=
 // ---- 시간축
 const ar=$('#area'),ag=ar.getContext('2d');
 function drawArea(){const w=ar.W,h=ar.H,b=h-16,X=i=>i/N*(w-2)+1,Y=v=>b-v/39500*(b-4);ag.clearRect(0,0,w,h);const shape=n=>{ag.beginPath();ag.moveTo(0,b);const e=Math.floor(n);for(let i=0;i<=e;i++)ag.lineTo(X(i),Y(D.w[i]));const j=Math.min(N,e+1),v=D.w[e]+(D.w[j]-D.w[e])*(n-e);ag.lineTo(X(n),Y(v));ag.lineTo(X(n),b);ag.closePath();return v};
- shape(N);ag.fillStyle='#C9D5D8';ag.fill();const v=shape(S.t);ag.fillStyle='#B9552B';ag.fill();
+ shape(N);ag.fillStyle='#C9D5D8';ag.fill();const v=shape(S.t);ag.fillStyle='#A30D12';ag.fill();
  ag.strokeStyle=INK;ag.lineWidth=2;ag.beginPath();ag.moveTo(X(S.t),0);ag.lineTo(X(S.t),b);ag.stroke();ag.fillStyle=INK;ag.beginPath();ag.arc(Math.max(5,Math.min(w-5,X(S.t))),Y(v),5,0,7);ag.fill();
  ag.font='600 13px Num,sans-serif';ag.fillStyle=SUB;for(const y of[1850,1900,1950,Y1]){ag.textAlign=y===1850?'left':y===Y1?'right':'center';ag.fillText(y,X(y-Y0),h-2)}}
 // ---- 순위
