@@ -2,8 +2,8 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>공공기관 174곳, 어디로 가나 · Analytics</title>
 <meta name="description" content="1차 153곳과 2차 176곳, 공공기관 지방이전을 인원과 예산에 비례하는 원으로 그린 지도. 이전 과정을 움직여 보고, 확대해서 기관 하나하나를 찾아볼 수 있습니다.">
-<link rel="icon" href="assets/favicon.svg"><meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#DCE7EC"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C171E">
+<link rel="icon" href="assets/favicon.svg"><meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <link rel="preload" href="assets/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="stage" id="stage">
@@ -12,10 +12,10 @@
 <div class="intro"><div class="bar"><a class="back" href="../"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>Analytics</a>
 <button class="find" id="find" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg>기관 찾기</button></div>
 <h1>공공기관 174곳, 어디로 가나</h1>
-<p class="lead">원 하나가 기관 한 곳입니다. 1차로 옮긴 153곳 위에 2026년 12월 23일 발표된 2차 이전을 겹쳤습니다.</p></div>
+<p class="lead">원 하나가 기관 한 곳, 색은 지역입니다. 1차 153곳은 연하게, 2026년 12월 발표된 2차는 진하게 칠했습니다.</p></div>
 <div class="dock" id="dock">
 <div class="lg"><div class="key"><span><i class="d p1"></i>1차</span><span><i class="d p2"></i>2차</span><span id="k0"></span></div><div class="szk" id="szk"></div></div>
-<div class="seg" id="md" role="group" aria-label="원 크기 기준"><button data-v="h">인원</button><button data-v="b">예산</button><button data-v="n">기관 수</button></div>
+<div class="rowm"><div class="seg" id="md" role="group" aria-label="원 크기 기준"><button data-v="h">인원</button><button data-v="b">예산</button><button data-v="n">기관 수</button></div><button class="route" id="rt" aria-label="2차 이전 경로 표시"><i></i>경로</button></div>
 <div class="time"><button class="play" id="play" aria-label="이전 과정 재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="pi" d="M6 3.5v13l10.5-6.5z"/></svg></button>
 <div class="tr"><input type="range" id="t" min="0" max="1000" value="0" step="1" aria-label="2차 이전 과정"><div class="ends"><button data-t="0">지금</button><span id="ro"></span><button data-t="1">이전 뒤</button></div></div></div></div>
 <div class="zoom" role="group" aria-label="지도 확대"><button id="zi" aria-label="확대"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button><button id="zo" aria-label="축소"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><button id="zh" aria-label="전국 보기" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M16 8V4h-4M4 12v4h4M16 12v4h-4"/></svg></button></div>
@@ -33,7 +33,7 @@
 <section class="sec"><div><h2 id="h-rb"></h2><p class="dek" id="d-rb"></p><div class="seg" id="rm" role="group" aria-label="비교 기준"><button data-v="h">인원</button><button data-v="b">예산</button><button data-v="n">기관 수</button></div></div><div><p class="key"><span><i class="d p2"></i>2차</span><span><i class="d p1"></i>1차</span></p><div class="bars" id="rb"></div></div></section>
 <section class="sec"><div><h2>2차에서 예산은 예금보험공사, 인원은 한국도로공사서비스가 가장 큽니다</h2><p class="dek">인원과 예산이 모두 확인된 127곳입니다. 위로 갈수록 예산이, 오른쪽으로 갈수록 인원이 많습니다. 세로 눈금은 한 칸에 열 배입니다. 점을 누르면 지도에서 보여 줍니다.</p></div><div id="sc"></div></section>
 <section class="sec"><div><h2>기관은 늘었는데 옮기는 사람은 줄었습니다</h2><p class="dek">2차의 지역별 이동 인원은 공개되지 않았습니다. 정부는 기관별로 수도권에 남을 부서를 심사해야 한다는 이유를 들었습니다.</p>
-<table class="nums"><thead><tr><td></td><th scope="col"><i class="d p1"></i>1차</th><th scope="col"><i class="d p2"></i>2차</th></tr></thead><tbody><tr><th scope="row">기관</th><td>153곳</td><td>174곳</td></tr><tr><th scope="row">종사자</th><td>51,700명</td><td>약 35,000명</td></tr><tr><th scope="row">기관당 평균</th><td>338명</td><td>약 200명</td></tr></tbody></table></div>
+<table class="nums"><thead><tr><td></td><th scope="col">1차</th><th scope="col">2차</th></tr></thead><tbody><tr><th scope="row">기관</th><td>153곳</td><td>174곳</td></tr><tr><th scope="row">종사자</th><td>51,700명</td><td>약 35,000명</td></tr><tr><th scope="row">기관당 평균</th><td>338명</td><td>약 200명</td></tr></tbody></table></div>
 <div><h3>1차 이전 인원</h3><p class="dek">혁신도시·세종·개별이전별, 명</p><div class="bars" id="pb"></div></div></section>
 <section class="sec"><div><h2>수도권 340곳 가운데 166곳은 남습니다</h2><p class="dek">108곳은 여섯 가지 잔류 기준에 해당했고, 58곳은 법령상 이전 대상이 아니었습니다.</p></div><div class="two" id="sb"></div></section>
 </main>
@@ -43,6 +43,7 @@
 <li>1차 기관 이름은 이전 당시 기준이라 지금과 다를 수 있습니다. 정부는 최근 발표에서 1차 규모를 150곳, 약 5만 2천 명으로 적었습니다.</li>
 <li>2차 기관의 도시는 발표에 청주·천안·계룡·영천으로 적힌 곳만 그대로 쓰고, 나머지는 해당 시도의 혁신도시나 예정지에 놓았습니다. 실제 입지는 이전계획에서 달라질 수 있습니다.</li>
 <li>이전 과정을 움직여 볼 때 기관이 나가는 순서는 임의로 정했습니다. 실제 이전 순서나 시기와 관계가 없습니다.</li>
+<li>화살표는 수도권에서 시도별로 2차 기관이 가장 많이 가는 도시를 가리키고, 굵을수록 그 시도로 가는 2차 기관이 많습니다.</li>
 <li>원 무리는 겹치지 않게 조금씩 밀어 그렸습니다. 가는 선의 끝이 도시의 실제 위치입니다.</li>
 <li>인원은 전국 지사와 현장 인력을 포함한 기관 전체의 정원입니다. 실제로 옮기는 사람 수가 아닙니다. 정부가 밝힌 2차 이동 인원은 모두 합쳐 약 3만 5천 명인데, 정원은 확인된 128곳만 더해도 4만 9천 명입니다.</li>
 <li>예산은 2026년 지출합계입니다. 보험급여, 연금, 대출, 부채 상환처럼 거쳐 가는 돈이 들어 있어 지역에서 쓰는 돈과 다릅니다. 기금계정은 빠져 있어 공무원연금공단처럼 작게 나오는 곳이 있습니다.</li>
