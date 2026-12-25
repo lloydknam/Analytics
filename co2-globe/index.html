@@ -18,14 +18,14 @@ header{grid-column:1/-1}
 h1{margin:0;font-size:clamp(23px,3.2vw,32px);line-height:1.25;letter-spacing:-.02em;font-weight:750}
 header p{margin:4px 0 0;color:var(--sub);max-width:60ch}
 .stage{position:sticky;top:8px;min-width:0;align-self:start}
-#globe{display:block;width:100%;height:min(76vh,740px);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#globe{display:block;-webkit-mask-image:linear-gradient(transparent,#000 26px);mask-image:linear-gradient(transparent,#000 26px);width:100%;height:min(76vh,740px);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 #globe.drag{cursor:grabbing}
 .clock{position:absolute;left:0;top:10px;pointer-events:none;text-shadow:0 0 5px var(--sky),0 0 5px var(--sky)}
 #year{font-size:clamp(54px,8vw,92px);line-height:.9;letter-spacing:-.02em}
 #wtot{margin-top:6px;font-size:14px;color:var(--sub)}#wtot b{color:var(--ink);font-weight:650}
 #story{position:absolute;left:0;right:0;bottom:4px;min-height:24px;text-align:center;font-weight:600;pointer-events:none;transition:opacity .3s}
 .zoom{position:absolute;right:0;bottom:34px;display:flex;flex-direction:column;gap:6px}
-#smk{position:absolute;left:0;bottom:34px;width:48px;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;cursor:pointer;font-size:14px;font-weight:650;color:var(--sub)}#smk[aria-pressed=true]{background:var(--ink);color:#fff}
+.opt{position:absolute;left:0;bottom:34px;display:flex;flex-direction:column;gap:6px}.opt button{width:48px;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;cursor:pointer;font-size:14px;font-weight:650;color:var(--sub)}.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
 .zoom button{width:44px;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;font-size:20px;cursor:pointer}
 .ctrl{display:flex;align-items:center;gap:12px;margin-top:8px}
 #play{flex:none;width:54px;height:54px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center}
@@ -71,7 +71,7 @@ footer{grid-column:1/-1;margin-top:22px;text-align:center}footer img{width:min(3
 <section class="stage" aria-label="CO₂ 지구본">
  <canvas id="globe" role="img" aria-label="나라별 CO₂ 배출량을 기둥 높이로 나타낸 지구본. 같은 값은 순위와 아래 표에서 볼 수 있어요."></canvas>
  <div class="clock"><div id="year" class="num">1850</div><div id="wtot"></div></div>
- <button id="smk" aria-pressed="true" aria-label="연기 보이기">연기</button><div class="zoom"><button id="zi" aria-label="확대">+</button><button id="zo" aria-label="축소">−</button></div>
+ <div class="opt"><button id="spn" aria-pressed="true" aria-label="재생 뒤 자동 회전">회전</button><button id="smk" aria-pressed="true" aria-label="연기 보이기">연기</button></div><div class="zoom"><button id="zi" aria-label="확대">+</button><button id="zo" aria-label="축소">−</button></div>
  <div id="story" aria-live="polite"></div>
 </section>
 <aside>
@@ -97,5 +97,5 @@ footer{grid-column:1/-1;margin-top:22px;text-align:center}footer img{width:min(3
 <p>자료: <a href="https://github.com/owid/co2-data">Our World in Data</a>, Global Carbon Project 「Global Carbon Budget 2026」(2026년 11월 반영). 지도: Natural Earth. 국경 표시는 원자료를 따랐고 특정 입장을 뜻하지 않아요.</p></section>
 <footer><a href="https://github.com/lloydknam"><img src="assets/lockup-light.svg" alt="LLOYD'S BALCONY LAB* · with claude · GitHub(@lloydknam)"></a><p>*아직 실험 중</p></footer>
 </main><div id="tip" class="num"></div>
-<script src="vendor/geo.js"></script><script src="data/data.js"></script><script src="app.js?v=2"></script>
+<script src="vendor/geo.js"></script><script src="data/data.js"></script><script src="app.js?v=3"></script>
 </body></html>

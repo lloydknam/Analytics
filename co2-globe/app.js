@@ -32,7 +32,7 @@ for(let i=1;i<=N;i++){const k=C.filter(c=>c.E[i]>byK.KOR.E[i]).length+1;if(k<=10
 story.push([N,`한 해 ${mass(D.w[N])}, 지금까지 ${mass(D.wu[N])}`]);story.sort((a,b)=>a[0]-b[0]);
 // ---- 상태
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const S={t:reduce?N:0,m:0,play:!reduce,sp:1,sel:'KOR',tour:true,lon:0,lat:18,z:1,hv:null,smoke:true};
+const S={t:reduce?N:0,m:0,play:!reduce,sp:1,sel:'KOR',tour:true,lon:0,lat:18,z:1,hv:null,smoke:true,spin:!reduce};
 // 재생 중 시점: 배출 중심이 옮겨 간 길을 따라간다 (기둥이 옆으로 서 보이게 비스듬히)
 const TOUR=[[0,30,6],[25,10,6],[42,-45,4],[75,-55,3],[105,-52,3],[125,-15,3],[143,40,2],[160,64,2],[175,78,2]];
 const tour=t=>{let i=0;while(i<TOUR.length-2&&t>TOUR[i+1][0])i++;const a=TOUR[i],b=TOUR[i+1];let k=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));k=k*k*(3-2*k);return[a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]};
@@ -85,11 +85,11 @@ function draw(){K=Math.min(W*.4,H*.385)*S.z;cx=W/2;cy=H*.55;axes();proj.rotate([
  const F=L.filter(o=>o.z>=0);F.forEach(spike);smoke(L,true);drawDots(true);
  // 이름표: 고른 나라 먼저, 다음은 큰 순서. 겹치면 뺀다
  const big=L.filter(o=>o.z>=0||Math.hypot(P(o.c.v,1+o.h)[0]-cx,P(o.c.v,1+o.h)[1]-cy)>K*1.02).sort((a,b)=>(b.c.k===S.sel)-(a.c.k===S.sel)||b.v-a.v),used=[];
- const box=$('.clock').getBoundingClientRect(),cb=cv.getBoundingClientRect();used.push([box.left-cb.left,box.top-cb.top,box.right-cb.left,box.bottom-cb.top],[W-66,H-134,W,H],[0,H-84,66,H]);
+ const box=$('.clock').getBoundingClientRect(),cb=cv.getBoundingClientRect();used.push([box.left-cb.left,box.top-cb.top,box.right-cb.left,box.bottom-cb.top],[W-66,H-134,W,H],[0,H-134,66,H]);
  g.textAlign='center';g.lineJoin='round';let n=0;for(const o of big){if(n>=6)break;const b=P(o.c.v,1+o.h),t1=o.c.n,t2=fmt(o.v,m);
   g.font='700 13px Txt,sans-serif';const w1=g.measureText(t1).width;g.font='600 15px Num,Txt,sans-serif';const w=Math.max(w1,g.measureText(t2).width)/2+3;
   const x=Math.min(W-w,Math.max(w,b[0]));let y=null;
-  for(const q of b[1]-cy<K*.55?[b[1]-22,b[1]+20]:[b[1]+16,b[1]-22]){const r=[x-w,q-13,x+w,q+18];if(r[1]<0||r[3]>H-28||used.some(u=>u[0]<r[2]&&u[2]>r[0]&&u[1]<r[3]&&u[3]>r[1]))continue;y=q;used.push(r);break}
+  for(const q of b[1]-cy<K*.55?[b[1]-22,b[1]+20]:[b[1]+16,b[1]-22]){const r=[x-w,q-13,x+w,q+18];if(r[1]<18||r[3]>H-28||used.some(u=>u[0]<r[2]&&u[2]>r[0]&&u[1]<r[3]&&u[3]>r[1]))continue;y=q;used.push(r);break}
   if(y===null)continue;n++;
   g.strokeStyle='rgba(245,248,248,.92)';g.lineWidth=4;g.fillStyle=INK;g.font='700 13px Txt,sans-serif';g.strokeText(t1,x,y);g.fillText(t1,x,y);g.font='600 15px Num,Txt,sans-serif';g.strokeText(t2,x,y+15);g.fillText(t2,x,y+15)}
  tips=F.map(o=>({c:o.c,a:P(o.c.v,1),b:P(o.c.v,1+o.h)}))}
@@ -122,12 +122,15 @@ function drawSel(){const c=byK[S.sel],i=Math.round(S.t),e=c.E[i],l0=ranked(0,i),
  $('#dl').textContent=`점 하나는 배출 10억톤. ${c.U[i]>=1000?`파란 점 ${f1(Math.floor(c.U[i]/1000),0)}개가 ${c.n} 몫`:`${josa(c.n,'은','는')} 아직 10억톤 미만`}이에요.`}
 function table(){if(!$('#tbl').open)return;const i=Math.round(S.t);$('#tb').innerHTML=ranked(0,i).map((o,k)=>`<tr><td>${k+1}</td><td>${o.c.n}</td><td>${f1(o.v,o.v<10?2:0)}</td><td>${o.c.P[i]>0?f1(val(o.c,1,i),2):'-'}</td><td>${f1(o.c.U[i],0)}</td></tr>`).join('')}
 // ---- 갱신 고리: 바뀐 게 없으면 멈춘다
-let vis=true,ls=0;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(cv);
+let vis=true,ls=0,rest=0;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(cv);
 let dirty=true,last=0,raf=0,snap=true,ly=-1,fly=null;
 const IC={p:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M12 5V1L6 6l6 5V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z"/></svg>'};
 function ui(){const b=$('#play'),k=S.play?'s':S.t>=N?'r':'p';if(b.k!==k){b.k=k;b.innerHTML=IC[k];b.setAttribute('aria-label',{s:'멈추기',p:'재생',r:'처음부터 다시 재생'}[k])}}
 function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;let go=false;
  const sm=S.smoke&&!reduce&&vis;if(sm)clock+=dt;
+ // 재생이 끝나면 자전하며 전역을 보여 준다. 손대면 멈췄다가 잠시 뒤 다시 돈다
+ const end=S.spin&&vis&&!S.play&&S.t>=N,sp=end&&!fly&&!pt.size&&now>rest&&tip.style.opacity!=='1';
+ if(sp){S.lon-=dt*10;S.lat+=(12-S.lat)*(1-Math.exp(-dt*.6))}
  if(S.play){S.t=Math.min(N,S.t+dt*(S.t<90?9:5)*S.sp);if(S.t>=N)S.play=false;go=dirty=true}
  if(fly){const k=reduce?1:1-Math.exp(-dt*6);S.lon+=fly[0]*k;S.lat+=fly[1]*k;fly[0]*=1-k;fly[1]*=1-k;if(Math.hypot(...fly)<.1)fly=null;go=dirty=true}
  else if(S.tour&&S.play){const[a,b]=tour(S.t),k=1-Math.exp(-dt*3);S.lon+=(((a-S.lon+540)%360+360)%360-180)*k;S.lat+=(b-S.lat)*k}
@@ -135,16 +138,17 @@ function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;let
   $('#year').textContent=Y0+i;
   if(ly!==i||redo){ly=i;redo=false;$('#wtot').innerHTML=`세계 <b>${mass(D.w[i])}</b><br>누적 <b>${mass(D.wu[i])}</b>`;$('#scrub').value=i;$('#scrub').setAttribute('aria-valuetext',Y0+i+'년');drawSel();if(!S.play)table();
    const s=story.filter(q=>q[0]<=i&&i-q[0]<(q[0]===N?1:9)).at(-1),e=$('#story'),x=s?`${Y0+s[0]} ${s[1]}`:'';if(s&&e.textContent!==x)e.textContent=x;e.style.opacity=s?1:0}}
- else if(sm&&now-ls>30){ls=now;draw()}
- if(go||sm)kick()}
+ else if(sp||(sm&&now-ls>30)){ls=now;draw()}
+ if(go||sm||end)kick()}
 let redo=true;const kick=()=>{raf||=requestAnimationFrame(frame)},upd=()=>{dirty=redo=true;if(!raf)last=performance.now();kick()};
-function select(k,move){S.sel=k;$('#sel').value=k;if(move){const[lo,la]=byK[k].c;S.tour=false;fly=[((lo-S.lon+540)%360+360)%360-180,Math.max(-60,Math.min(60,la-22))-S.lat]}snap=true;upd()}
+function select(k,move){S.sel=k;$('#sel').value=k;rest=performance.now()+6000;if(move){const[lo,la]=byK[k].c;S.tour=false;fly=[((lo-S.lon+540)%360+360)%360-180,Math.max(-60,Math.min(60,la-22))-S.lat]}snap=true;upd()}
 function metric(m){S.m=m;$('#seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));$('#mdesc').textContent=M[m].d;$('#leg').innerHTML=RAMP.map((c,i)=>`<div><i style="background:${c}"></i>${M[m].lab[i]}</div>`).join('');$('#rh').textContent=['그해 배출 순위','1인당 배출 순위','누적 배출 순위'][m];snap=true;upd()}
 // ---- 조작
 $('#play').onclick=()=>{if(!S.play&&S.t>=N){S.t=0;S.tour=true;snap=true}else if(!S.play)S.tour=true;S.play=!S.play;upd()};
 $('#speed').onclick=e=>{S.sp={1:2,2:.5,.5:1}[S.sp];e.target.textContent=S.sp+'배'};
 const sc=$('#scrub');sc.min=0;sc.max=N;sc.oninput=()=>{S.play=false;S.t=+sc.value;upd()};
 $('#seg').onclick=e=>{if(e.target.dataset.m)metric(+e.target.dataset.m)};
+$('#spn').setAttribute('aria-pressed',S.spin);$('#spn').onclick=e=>{S.spin=!S.spin;rest=0;e.currentTarget.setAttribute('aria-pressed',S.spin);upd()};
 $('#smk').onclick=e=>{S.smoke=!S.smoke;e.currentTarget.setAttribute('aria-pressed',S.smoke);upd()};
 const zoom=k=>{S.z=Math.max(.8,Math.min(5,S.z*k));upd()};$('#zi').onclick=()=>zoom(1.35);$('#zo').onclick=()=>zoom(1/1.35);
 cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(Math.exp(-e.deltaY*.004))},{passive:false});
@@ -155,8 +159,8 @@ cv.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p){if(e.pointerType!=='mous
  const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;
  if(pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(d/pd);pd=d;moved=99;return}
  moved+=Math.abs(dx)+Math.abs(dy);if(moved<6)return;S.tour=false;cv.classList.add('drag');const k=57.3/K;S.lon-=dx*k;S.lat=Math.max(-85,Math.min(85,S.lat+dy*k));dirty=true;if(!raf)last=performance.now();kick()};
-cv.onpointerup=e=>{if(pt.delete(e.pointerId)&&moved<6&&!pt.size){const c=pick(...loc(e));if(c)select(c.k)}pd=0;cv.classList.remove('drag')};
-cv.onpointercancel=e=>{pt.delete(e.pointerId);pd=0;cv.classList.remove('drag')};cv.onpointerleave=()=>tip.style.opacity=0;
+cv.onpointerup=e=>{rest=performance.now()+3000;if(pt.delete(e.pointerId)&&moved<6&&!pt.size){const c=pick(...loc(e));if(c)select(c.k)}pd=0;cv.classList.remove('drag')};
+cv.onpointercancel=e=>{rest=performance.now()+3000;pt.delete(e.pointerId);pd=0;cv.classList.remove('drag')};cv.onpointerleave=()=>tip.style.opacity=0;
 const hov=e=>{const r=ln.getBoundingClientRect();hx=Math.max(0,Math.min(N,Math.round((e.clientX-r.left)/r.width*N)));drawSel()};ln.onpointermove=ln.onpointerdown=hov;ln.onpointerleave=()=>{hx=null;drawSel()};
 $('#sel').innerHTML=[...C].sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(c=>`<option value="${c.k}">${c.n}</option>`).join('');$('#sel').onchange=e=>select(e.target.value,true);
 $('#tbl').ontoggle=table;addEventListener('resize',()=>{size();snap=true;upd()});document.fonts.ready.then(upd);
