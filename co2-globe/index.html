@@ -69,7 +69,7 @@ footer{grid-column:1/-1;margin-top:22px;text-align:center}footer img{width:min(3
 <header><a class="back" href="../">← Analytics</a><h1>175 years of CO₂ on a globe</h1>
 <p>Chimneys and smoke show each year’s emissions. Floating dots show the total so far. Drag or tap to explore.</p></header>
 <section class="stage" aria-label="CO₂ globe">
- <canvas id="globe" role="img" aria-label="Globe with chimney height showing CO₂ emissions by country. The same values are in the ranking and the table below."></canvas>
+ <canvas id="globe" role="img" aria-label="Globe with chimney volume showing CO₂ emissions by country. The same values are in the ranking and the table below."></canvas>
  <div class="clock"><div id="year" class="num">1850</div><div id="wtot"></div></div>
  <div class="opt"><button id="spn" aria-pressed="true" aria-label="Rotate automatically after playback">Spin</button><button id="smk" aria-pressed="true" aria-label="Show smoke">Smoke</button></div><div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
  <div id="story" aria-live="polite"></div>
@@ -92,12 +92,12 @@ footer{grid-column:1/-1;margin-top:22px;text-align:center}footer img{width:min(3
 <li>Emissions are counted where they are produced, so those from making exports belong to the producing country. The world total includes international aviation and shipping; country figures do not.</li>
 <li>Past values are estimates mapped to today’s borders. Soviet emissions, for example, are split among Russia, Ukraine and others. Cumulative totals start in 1750.</li>
 <li>Playback runs a little faster before 1940, when emissions were small.</li>
-<li>Compare chimneys by height, which is proportional to the value. Larger values also get wider chimneys, but width is not proportional.</li>
+<li>Compare chimneys by volume, which is proportional to the value. Height and radius grow together, so eight times the emissions looks twice as tall and twice as wide. Countries under 50 Mt a year, or about 1,800 Mt in the cumulative view, have no chimney.</li>
 <li>Smoke always shows annual emissions, whichever measure you pick, and spreads wider where emissions are higher. It does not model real wind or dispersion.</li>
 <li>Dots count everything emitted. Oceans and land absorb roughly half, so this is not the amount in the air today. Where a dot floats has no meaning.</li>
-<li>In the per-person view, chimneys and ranking cover only countries with at least 1 million people that year, and chimneys are capped at 50 t. Kuwait’s 365 t in 1991 comes from the Gulf War oil fires.</li></ul>
+<li>In the per-person view, chimneys and ranking cover only countries with at least 1 million people that year. Chimneys start at 1 t and are capped at 50 t. Kuwait’s 365 t in 1991 comes from the Gulf War oil fires.</li></ul>
 <p>Data: <a href="https://github.com/owid/co2-data">Our World in Data</a>, based on the Global Carbon Project’s Global Carbon Budget 2026 (updated November 2026). Map: Natural Earth. Borders follow the source data and do not imply any position.</p></section>
 <footer><a href="https://github.com/lloydknam"><img src="assets/lockup-light.svg" alt="LLOYD'S BALCONY LAB* · with claude · GitHub(@lloydknam)"></a><p>*still experimenting</p></footer>
 </main><div id="tip" class="num"></div>
-<script src="vendor/geo.js"></script><script src="data/data.js?v=2"></script><script src="app.js?v=9"></script>
+<script src="vendor/geo.js"></script><script src="data/data.js?v=2"></script><script src="app.js?v=10"></script>
 </body></html>
