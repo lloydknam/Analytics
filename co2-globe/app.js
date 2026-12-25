@@ -46,15 +46,17 @@ const P=(v,r)=>[cx+K*r*(v[0]*ax[0][0]+v[1]*ax[0][1]),cy-K*r*(v[0]*ax[1][0]+v[1]*
 const cls=(v,m)=>{let i=0;while(i<4&&v>=M[m].cut[i])i++;return i};
 const hgt=(v,m)=>Math.min(1,v/M[m].max)*.86;
 // ---- 연기: 기둥 끝에서 피어오른다. 퍼진 넓이가 그해 배출량에 비례 (지표를 바꿔도 연기는 그해 배출)
-const puff=rgb=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');
- for(let i=0;i<15;i++){const a=i*2.4,d=i?6+i*1.35:0,q=48+Math.cos(a)*d,w=48+Math.sin(a)*d,l=x.createRadialGradient(q,w,0,q,w,21);l.addColorStop(0,`rgba(${rgb},.2)`);l.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=l;x.fillRect(0,0,96,96)}return c};
-const PUFF=puff('38,30,30'),PUFFS=puff('10,95,140');let clock=2;
+// 밝은 하늘에서도 보이도록 흰 덩이 아래쪽에 회청색 그늘을 깐다
+const puff=(lit,dim)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),blob=(q,w,r,rgb,al)=>{const l=x.createRadialGradient(q,w,0,q,w,r);l.addColorStop(0,`rgba(${rgb},${al})`);l.addColorStop(.55,`rgba(${rgb},${al*.62})`);l.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=l;x.fillRect(0,0,128,128)};
+ blob(66,72,54,dim,.62);
+ for(let i=0;i<13;i++){const a=i*2.4,d=i?8+i*1.7:0;blob(61+Math.cos(a)*d,57+Math.sin(a)*d,23,lit,.6)}return c};
+const PUFF=puff('255,255,255','92,112,124'),PUFFS=puff('214,238,250','10,95,140');let clock=2;
 C.forEach((c,i)=>{c.ph=(i*.618)%1;const[x,y]=c.v,l=Math.hypot(x,y)||1;c.east=[-y/l,x/l,0]});
-function smoke(L,front){if(!S.smoke)return;for(const o of L){const c=o.c,e=at(c,0,S.t),R0=K*.21*Math.sqrt(e/12500);if(R0<1.1)continue;
+function smoke(L,front){if(!S.smoke)return;for(const o of L){const c=o.c,e=at(c,0,S.t),R0=K*.252*Math.sqrt(e/12500);if(R0<1.1)continue;
   const n=Math.round(Math.min(18,6+R0*.45)),life=3.2+R0/K*9,im=c.k===S.sel?PUFFS:PUFF;
   for(let k=0;k<n;k++){const u=clock/life+k/n+c.ph,p=u-Math.floor(u),id=(Math.floor(u)*7+k*13)%17/17-.5,sw=Math.sin(p*5+k*2.1+clock*.5)*.02*p,
-    dr=(.1*p+.2*p*p)*(.45+R0/K*1.5)+sw+id*.05*p,v=[c.v[0]+c.east[0]*dr,c.v[1]+c.east[1]*dr,c.v[2]+id*.07*p],l=Math.hypot(...v),q=P(v.map(a=>a/l),1+o.h+(.06+R0/K*1.05)*p**.8);
-   if((q[2]>=0)!==front)continue;const z=R0*(.3+1.15*p);g.globalAlpha=Math.min(1,p*7)*(1-p)**1.25*.85;g.drawImage(im,q[0]-z,q[1]-z,z*2,z*2)}}g.globalAlpha=1}
+    dr=(.1*p+.2*p*p)*(.45+R0/K*1.5)+sw+id*.05*p,v=[c.v[0]+c.east[0]*dr,c.v[1]+c.east[1]*dr,c.v[2]+id*.07*p],l=Math.hypot(...v),q=P(v.map(a=>a/l),1+o.h+(.07+R0/K*1.05)*p**.8);
+   if((q[2]>=0)!==front)continue;const z=R0*(.3+1.15*p);g.globalAlpha=Math.min(1,p*7)*(1-p)**.9*.95;g.drawImage(im,q[0]-z,q[1]-z,z*2,z*2)}}g.globalAlpha=1}
 // 땅은 시점과 색이 그대로면 다시 그리지 않고 붙인다
 const mid=document.createElement('canvas'),mg=mid.getContext('2d');let mkey='';
 let tips=[];
