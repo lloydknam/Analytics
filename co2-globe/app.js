@@ -1,9 +1,9 @@
 const D=CO2,C=D.c,Y0=D.y0,Y1=D.y1,N=Y1-Y0,$=s=>document.querySelector(s),R=Math.PI/180;
 const RAMP=['#F5E3D3','#F0CDB0','#E6AC84','#D68555','#BC5E31'],NOD='#D9E0E0',INK='#17262D',SEL='#0A5F8C',SUB='#47595F';
 const M=[
- {t:'Annual',cut:[10,100,500,2000],lab:['<10 Mt','10–100','100–500','0.5–2 Gt','2 Gt+'],max:12500,d:'What each country emitted in that year. A chimney twice as tall means twice the emissions.'},
+ {t:'Annual',cut:[10,100,500,2000],lab:['<10 Mt','10+','100+','500+','2,000+'],max:12500,d:'What each country emitted in that year. A chimney twice as tall means twice the emissions.'},
  {t:'Per person',cut:[1,4,8,15],lab:['<1 t','1–4','4–8','8–15','15 t+'],max:50,d:'Emissions divided by population. Oil producers and North America rank high.'},
- {t:'Cumulative',cut:[1000,1e4,5e4,1e5],lab:['<1 Gt','1–10','10–50','50–100','100 Gt+'],max:440000,d:'Everything emitted from 1750 up to that year. Countries that industrialized first rank high.'}];
+ {t:'Cumulative',cut:[1000,1e4,5e4,1e5],lab:['<1,000 Mt','1,000+','10,000+','50,000+','100,000+'],max:440000,d:'Everything emitted from 1750 up to that year. Countries that industrialized first rank high.'}];
 // ---- 데이터 준비
 const vec=(lo,la)=>{lo*=R;la*=R;const c=Math.cos(la);return[c*Math.cos(lo),c*Math.sin(lo),Math.sin(la)]};
 const byK={};let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -18,7 +18,7 @@ const val=(c,m,i)=>m===0?c.E[i]:m===2?c.U[i]:c.P[i]>0?c.E[i]/c.P[i]:0;
 const at=(c,m,t)=>{const i=Math.min(N,Math.floor(t)),j=Math.min(N,i+1),a=val(c,m,i);return a+(val(c,m,j)-a)*(t-i)};
 const okPop=(c,t)=>c.P[Math.round(t)]>=1;
 const f1=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const mass=v=>v>=1e5?f1(v/1e3,0)+' Gt':v>=1e3?f1(v/1e3,1)+' Gt':v>=100?f1(v,0)+' Mt':v>=1?f1(v,1)+' Mt':v>=.01?f1(v*1e3,0)+' kt':v>0?'<10 kt':'–';
+const mass=v=>v>=100?f1(v,0)+' Mt':v>=1?f1(v,1)+' Mt':v>=.01?f1(v,2)+' Mt':v>0?'<0.01 Mt':'–';
 const fmt=(v,m)=>m===1?(v>0?f1(v,1)+' t':'–'):mass(v);
 const abbr=c=>({USA:'US',GBR:'UK'})[c.k]||c.n;
 const ranked=(m,t)=>C.map(c=>({c,v:at(c,m,t)})).filter(x=>x.v>0&&(m!==1||okPop(x.c,t))).sort((a,b)=>b.v-a.v);
@@ -29,7 +29,7 @@ for(let m of[0,2]){let lead=lead1(m,0);for(let i=1;i<=N;i++){const n=lead1(m,i);
  if(hold){story.push([i,`${abbr(n)} passes ${abbr(lead)} in ${m?'total':'annual'} CO₂`]);lead=n}}}}
 for(let i=1;i<=N;i++){const k=C.filter(c=>c.E[i]>byK.KOR.E[i]).length+1;if(k<=10){story.push([i,'South Korea enters the top 10 emitters']);break}}
 [[1932,'Great Depression, 1929–32'],[1945,'World War II ends'],[1981,'After the second oil shock'],[2009,'Global financial crisis'],[2020,'COVID-19']].forEach(([y,s])=>{const i=y-Y0,b=y===1932?i-3:i-1,x=Math.round((D.w[i]/D.w[b]-1)*100);story.push([i,`${s}: world ${x}%`.replace('world -','world −')])});
-story.push([N,`${mass(D.w[N])} this year, ${f1(D.wu[N]/1e3,0)} Gt so far`]);story.sort((a,b)=>a[0]-b[0]);
+story.push([N,`${mass(D.w[N])} this year, ${mass(D.wu[N])} so far`]);story.sort((a,b)=>a[0]-b[0]);
 // ---- 상태
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const S={t:reduce?N:0,m:0,play:!reduce,sp:1,sel:'KOR',tour:true,lon:0,lat:18,z:1,hv:null,smoke:true,spin:!reduce};
@@ -118,7 +118,7 @@ function drawArea(){const w=ar.W,h=ar.H,b=h-16,X=i=>i/N*(w-2)+1,Y=v=>b-v/39500*(
 // ---- 순위
 const rows={};let rankPos={};
 function drawRank(snap){const l=ranked(S.m,S.t),mx=l[0]?.v||1,show=l.slice(0,10),si=l.findIndex(o=>o.c.k===S.sel);if(si>=10)show[9]=l[si];
- const el=$('#rank'),seen={},bw=Math.max(40,el.clientWidth-(innerWidth<=900?208:196));
+ const el=$('#rank'),seen={},bw=Math.max(40,el.clientWidth-(innerWidth<=900?236:228));
  show.forEach((o,i)=>{const k=o.c.k;seen[k]=1;let r=rows[k];if(!r){r=rows[k]=document.createElement('button');r.className='row';r.innerHTML='<span class="r num"></span><span class="n"></span><span class="b"><i></i><span class="v num"></span></span>';r.onclick=()=>select(k,true);r._r=r.children[0];r._n=r.children[1];r._b=r.querySelector('i');r._v=r.querySelector('.v');r._n.textContent=o.c.n;r._y=i*31;el.append(r)}
   r._t=i*31;r._r.textContent=l.indexOf(o)+1;r._v.textContent=fmt(o.v,S.m);r._b.style.width=o.v/mx*bw+'px';r.setAttribute('aria-pressed',k===S.sel)});
  let mv=false;for(const k in rows){const r=rows[k];if(!seen[k]){r.remove();delete rows[k];continue}if(snap||reduce)r._y=r._t;else{r._y+=(r._t-r._y)*.22;if(Math.abs(r._t-r._y)<.4)r._y=r._t;else mv=true}r.style.transform=`translateY(${r._y}px)`}return mv}
@@ -132,7 +132,7 @@ function drawSel(){const c=byK[S.sel],i=Math.round(S.t),e=c.E[i],l0=ranked(0,i),
  const k=hx??i,v=val(c,m,k);lg.strokeStyle='rgba(23,38,45,.45)';lg.lineWidth=1;lg.beginPath();lg.moveTo(X(k),16);lg.lineTo(X(k),b);lg.stroke();lg.fillStyle=INK;if(v>0){lg.beginPath();lg.arc(X(k),Y(v),4,0,7);lg.fill()}
  lg.font='600 14px Num,Txt,sans-serif';const s=`${Y0+k}: ${fmt(v,m)}`,tw=lg.measureText(s).width/2;lg.textAlign='center';lg.fillText(s,Math.max(tw,Math.min(w-tw,X(k))),12);
  lg.font='600 13px Num,sans-serif';lg.fillStyle=SUB;lg.textAlign='left';lg.fillText(Y0,0,h-3);lg.textAlign='right';lg.fillText(Y1,w,h-3);
- $('#dl').textContent=`One dot is 1 Gt emitted. ${c.U[i]>=1000?`Blue dots are ${c.n}: ${f1(Math.floor(c.U[i]/1000),0)}.`:`${c.n} is still below 1 Gt.`}`}
+ $('#dl').textContent=`One dot is 1,000 Mt emitted. ${c.U[i]>=1000?`Blue dots are ${c.n}: ${f1(Math.floor(c.U[i]/1000),0)}.`:`${c.n}: none yet.`}`}
 function table(){if(!$('#tbl').open)return;const i=Math.round(S.t);$('#tb').innerHTML=ranked(0,i).map((o,k)=>`<tr><td>${k+1}</td><td>${o.c.n}</td><td>${f1(o.v,o.v<10?2:0)}</td><td>${o.c.P[i]>0?f1(val(o.c,1,i),2):'-'}</td><td>${f1(o.c.U[i],0)}</td></tr>`).join('')}
 // ---- 갱신 고리: 바뀐 게 없으면 멈춘다
 let vis=true,ls=0,rest=0;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(cv);
