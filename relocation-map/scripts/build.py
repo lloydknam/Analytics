@@ -42,12 +42,13 @@ assert len({(a['n'],a['p']) for a in A})==len(A)
 # 지도
 K=125;W,H=600,740
 def P(x,y): return ((x-125.6)*K*math.cos(math.radians(36)), (38.72-y)*K)
+REG={'11':'수도권','23':'수도권','31':'수도권','21':'부산','22':'대구','24':'전남광주','25':'대전','26':'울산','29':'세종','32':'강원','33':'충북','34':'충남','35':'전북','36':'전남광주','37':'경북','38':'경남','39':'제주'}
 geo=json.load(open(sys.argv[1]));clip=box(125.9,33,129.7,38.7);land=[]
 for f in geo['features']:
     g=shape(f['geometry']).buffer(0).intersection(clip).simplify(.0035)
     gs=[q for q in getattr(g,'geoms',[g]) if q.geom_type=='Polygon' and q.area>.004]
     d=''.join('M'+'L'.join('%.1f %.1f'%P(*p) for p in q.exterior.coords)+'Z' for q in gs)
-    land.append(dict(d=d,m=f['properties']['code'] in('11','23','31')))
+    land.append(dict(d=d,s=REG[f['properties']['code']]))
 # 도시별 원 무리. 기준마다(개수·인원·예산) 원 크기와 배치를 미리 계산한다
 S=4.75;GAP=.7
 def fib(n): return [(S*math.sqrt(i+.5)*math.cos(i*2.39996),S*math.sqrt(i+.5)*math.sin(i*2.39996)) for i in range(n)]
