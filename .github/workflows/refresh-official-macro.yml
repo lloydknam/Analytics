@@ -3,7 +3,7 @@ name: Refresh official macro data
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "47 21 * * *"   # 매일 06:47 KST
 
 permissions:
   contents: write
