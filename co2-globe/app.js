@@ -1,9 +1,9 @@
 const D=CO2,C=D.c,Y0=D.y0,Y1=D.y1,N=Y1-Y0,$=s=>document.querySelector(s),R=Math.PI/180;
 const RAMP=['#F5E3D3','#F0CDB0','#E6AC84','#D68555','#BC5E31'],NOD='#D9E0E0',INK='#17262D',SUB='#47595F';
 const M=[
- {t:'Annual',cut:[10,100,500,2000],lab:['<10 Mt','10+','100+','500+','2,000+'],max:12500,d:'What each country emitted in that year. Twice the chimney volume means twice the emissions.'},
- {t:'Per person',cut:[1,4,8,15],lab:['<1 t','1–4','4–8','8–15','15 t+'],max:50,d:'Emissions divided by population. Oil producers and North America rank high.'},
- {t:'Cumulative',cut:[1000,1e4,5e4,1e5],lab:['<1,000 Mt','1,000+','10,000+','50,000+','100,000+'],max:440000,d:'Everything emitted from 1750 up to that year. Countries that industrialized first rank high.'}];
+ {t:'그해 배출',cut:[10,100,500,2000],lab:['~0.1억톤','~1억톤','~5억톤','~20억톤','20억톤~'],max:12500,d:'한 해 동안 나라 전체가 내보낸 양이에요. 굴뚝 부피가 두 배면 배출도 두 배예요.'},
+ {t:'1인당',cut:[1,4,8,15],lab:['~1톤','~4톤','~8톤','~15톤','15톤~'],max:50,d:'인구로 나눈 값이에요. 산유국과 북미가 높고, 인구가 많은 나라는 낮아져요.'},
+ {t:'누적',cut:[1000,1e4,5e4,1e5],lab:['~10억톤','~100억톤','~500억톤','~1천억톤','1천억톤~'],max:440000,d:'1750년부터 그해까지 모두 더한 값이에요. 먼저 산업화한 나라가 높아요.'}];
 // ---- 데이터 준비
 const vec=(lo,la)=>{lo*=R;la*=R;const c=Math.cos(la);return[c*Math.cos(lo),c*Math.sin(lo),Math.sin(la)]};
 const byK={};let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -17,19 +17,19 @@ dots.forEach(d=>{const z=2*rnd()-1,a=2*Math.PI*rnd(),s=Math.sqrt(1-z*z);d.v=[s*M
 const val=(c,m,i)=>m===0?c.E[i]:m===2?c.U[i]:c.P[i]>0?c.E[i]/c.P[i]:0;
 const at=(c,m,t)=>{const i=Math.min(N,Math.floor(t)),j=Math.min(N,i+1),a=val(c,m,i);return a+(val(c,m,j)-a)*(t-i)};
 const okPop=(c,t)=>c.P[Math.round(t)]>=1;
-const f1=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const mass=v=>v>=100?f1(v,0)+' Mt':v>=1?f1(v,1)+' Mt':v>=.01?f1(v,2)+' Mt':v>0?'<0.01 Mt':'–';
-const fmt=(v,m)=>m===1?(v>0?f1(v,1)+' t':'–'):mass(v);
-const abbr=c=>({USA:'US',GBR:'UK'})[c.k]||c.n;
+const f1=(v,d)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mass=v=>v>=1e6?f1(v/1e6,2)+'조톤':v>=1e5?f1(v/100,0)+'억톤':v>=100?f1(v/100,1)+'억톤':v>=.01?f1(v*100,0)+'만톤':v>0?'1만톤 미만':'–';
+const fmt=(v,m)=>m===1?(v>0?f1(v,1)+'톤':'–'):mass(v);
+const josa=(w,a,b)=>{const k=(w.charCodeAt(w.length-1)-44032)%28;return w+(k>0?a:b)};
 const ranked=(m,t)=>C.map(c=>({c,v:at(c,m,t)})).filter(x=>x.v>0&&(m!==1||okPop(x.c,t))).sort((a,b)=>b.v-a.v);
 // ---- 이야기: 데이터에서 직접 뽑은 순간
 const lead1=(m,i)=>C.reduce((a,c)=>val(c,m,i)>val(a,m,i)?c:a),story=[];
-story.push([0,`The UK emits ${Math.round(byK.GBR.E[0]/D.w[0]*100)}% of the world’s CO₂`]);
+story.push([0,`세계 배출의 ${Math.round(byK.GBR.E[0]/D.w[0]*100)}%가 영국에서 나왔어요`]);
 for(let m of[0,2]){let lead=lead1(m,0);for(let i=1;i<=N;i++){const n=lead1(m,i);if(n!==lead){let hold=true;for(let j=i;j<Math.min(N,i+4);j++)if(lead1(m,j)!==n)hold=false;
- if(hold){story.push([i,`${abbr(n)} passes ${abbr(lead)} in ${m?'total':'annual'} CO₂`]);lead=n}}}}
-for(let i=1;i<=N;i++){const k=C.filter(c=>c.E[i]>byK.KOR.E[i]).length+1;if(k<=10){story.push([i,'South Korea enters the top 10 emitters']);break}}
-[[1932,'Great Depression, 1929–32'],[1945,'World War II ends'],[1981,'After the second oil shock'],[2009,'Global financial crisis'],[2020,'COVID-19']].forEach(([y,s])=>{const i=y-Y0,b=y===1932?i-3:i-1,x=Math.round((D.w[i]/D.w[b]-1)*100);story.push([i,`${s}: world ${x}%`.replace('world -','world −')])});
-story.push([N,`${mass(D.w[N])} this year, ${mass(D.wu[N])} so far`]);story.sort((a,b)=>a[0]-b[0]);
+ if(hold){story.push([i,`${josa(n.n,'이','가')} ${josa(lead.n,'을','를')} 넘어 ${m?'누적':'그해'} 배출 1위`]);lead=n}}}}
+for(let i=1;i<=N;i++){const k=C.filter(c=>c.E[i]>byK.KOR.E[i]).length+1;if(k<=10){story.push([i,'한국, 처음으로 배출 10위 안에']);break}}
+[[1932,'대공황으로 3년 내리 감소'],[1945,'2차 대전이 끝난 해'],[1981,'2차 석유파동 뒤 감소'],[2009,'세계 금융위기'],[2020,'코로나19']].forEach(([y,s])=>{const i=y-Y0,b=y===1932?i-3:i-1,x=Math.round((D.w[i]/D.w[b]-1)*100);story.push([i,`${s}, 세계 배출 ${x}%`.replace('출 -','출 −')])});
+story.push([N,`한 해 ${mass(D.w[N])}, 지금까지 ${mass(D.wu[N])}`]);story.sort((a,b)=>a[0]-b[0]);
 // ---- 상태
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const S={t:reduce?N:0,m:0,play:!reduce,sp:1,sel:'KOR',tour:true,lon:0,lat:18,z:1,hv:null,smoke:true,spin:!reduce};
@@ -119,27 +119,27 @@ function drawArea(){const w=ar.W,h=ar.H,b=h-16,X=i=>i/N*(w-2)+1,Y=v=>b-v/39500*(
 // ---- 순위
 const rows={};let rankPos={};
 function drawRank(snap){const l=ranked(S.m,S.t),mx=l[0]?.v||1,show=l.slice(0,10),si=l.findIndex(o=>o.c.k===S.sel);if(si>=10)show[9]=l[si];
- const el=$('#rank'),seen={},bw=Math.max(40,el.clientWidth-(innerWidth<=900?236:228));
+ const el=$('#rank'),seen={},bw=Math.max(40,el.clientWidth-(innerWidth<=900?208:196));
  show.forEach((o,i)=>{const k=o.c.k;seen[k]=1;let r=rows[k];if(!r){r=rows[k]=document.createElement('button');r.className='row';r.innerHTML='<span class="r num"></span><span class="n"></span><span class="b"><i></i><span class="v num"></span></span>';r.onclick=()=>select(k,true);r._r=r.children[0];r._n=r.children[1];r._b=r.querySelector('i');r._v=r.querySelector('.v');r._n.textContent=o.c.n;r._y=i*31;el.append(r)}
   r._t=i*31;r._r.textContent=l.indexOf(o)+1;r._v.textContent=fmt(o.v,S.m);r._b.style.width=o.v/mx*bw+'px';r.setAttribute('aria-pressed',k===S.sel)});
  let mv=false;for(const k in rows){const r=rows[k];if(!seen[k]){r.remove();delete rows[k];continue}if(snap||reduce)r._y=r._t;else{r._y+=(r._t-r._y)*.22;if(Math.abs(r._t-r._y)<.4)r._y=r._t;else mv=true}r.style.transform=`translateY(${r._y}px)`}return mv}
 // ---- 고른 나라
 const ln=$('#line'),lg=ln.getContext('2d');let hx=null;
 function drawSel(){const c=byK[S.sel],i=Math.round(S.t),e=c.E[i],l0=ranked(0,i),rk=l0.findIndex(o=>o.c===c)+1,l1=ranked(1,i),r1=l1.findIndex(o=>o.c===c)+1,l2=ranked(2,i),r2=l2.findIndex(o=>o.c===c)+1,cell=(t,v,s)=>`<div><dt>${t}</dt><dd class="num">${v}<small>${s}</small></dd></div>`;
- $('#facts').innerHTML=cell('Annual',mass(e),rk?`#${rk} · ${f1(e/D.w[i]*100,1)}% of world`:'No data')+cell('Per person',fmt(val(c,1,i),1),val(c,1,i)>0?`World avg ${f1(D.w[i]/(D.wp[i]/1000),1)} t`:'No data')+cell('Cumulative',mass(c.U[i]),r2?`#${r2} · ${f1(c.U[i]/D.wu[i]*100,1)}%`:'No data');
+ $('#facts').innerHTML=cell('그해 배출',mass(e),rk?`${rk}위 · 세계의 ${f1(e/D.w[i]*100,1)}%`:'기록 없음')+cell('1인당',fmt(val(c,1,i),1),val(c,1,i)>0?`세계 평균 ${f1(D.w[i]/(D.wp[i]/1000),1)}톤`:'기록 없음')+cell('누적',mass(c.U[i]),r2?`${r2}위 · ${f1(c.U[i]/D.wu[i]*100,1)}%`:'기록 없음');
  const w=ln.W,h=ln.H,b=h-18,m=S.m;let mx=0;for(let k=0;k<=N;k++)mx=Math.max(mx,val(c,m,k));mx=mx||1;const X=k=>k/N*(w-2)+1,Y=v=>b-v/mx*(b-20);lg.clearRect(0,0,w,h);
  lg.strokeStyle='#C3D0D4';lg.lineWidth=1;lg.beginPath();lg.moveTo(0,b+.5);lg.lineTo(w,b+.5);lg.stroke();
  lg.beginPath();let on=0;for(let k=0;k<=N;k++){const v=val(c,m,k);if(v>0){lg[on?'lineTo':'moveTo'](X(k),Y(v));on=1}else on=0}lg.strokeStyle='#B9552B';lg.lineWidth=2;lg.lineJoin='round';lg.stroke();
  const k=hx??i,v=val(c,m,k);lg.strokeStyle='rgba(23,38,45,.45)';lg.lineWidth=1;lg.beginPath();lg.moveTo(X(k),16);lg.lineTo(X(k),b);lg.stroke();lg.fillStyle=INK;if(v>0){lg.beginPath();lg.arc(X(k),Y(v),4,0,7);lg.fill()}
- lg.font='600 14px Num,Txt,sans-serif';const s=`${Y0+k}: ${fmt(v,m)}`,tw=lg.measureText(s).width/2;lg.textAlign='center';lg.fillText(s,Math.max(tw,Math.min(w-tw,X(k))),12);
+ lg.font='600 14px Num,Txt,sans-serif';const s=`${Y0+k}년 ${fmt(v,m)}`,tw=lg.measureText(s).width/2;lg.textAlign='center';lg.fillText(s,Math.max(tw,Math.min(w-tw,X(k))),12);
  lg.font='600 13px Num,sans-serif';lg.fillStyle=SUB;lg.textAlign='left';lg.fillText(Y0,0,h-3);lg.textAlign='right';lg.fillText(Y1,w,h-3);
- $('#dl').textContent=`One dot is 1,000 Mt emitted. ${c.U[i]>=1000?`${c.n}: ${f1(Math.floor(c.U[i]/1000),0)} dots.`:`${c.n}: none yet.`}`}
+ $('#dl').textContent=`점 하나는 배출 10억톤. ${c.U[i]>=1000?`${c.n} 몫은 ${f1(Math.floor(c.U[i]/1000),0)}개`:`${c.n} 몫은 아직 없어요`}${c.U[i]>=1000?'예요.':'.'}`}
 function table(){if(!$('#tbl').open)return;const i=Math.round(S.t);$('#tb').innerHTML=ranked(0,i).map((o,k)=>`<tr><td>${k+1}</td><td>${o.c.n}</td><td>${f1(o.v,o.v<10?2:0)}</td><td>${o.c.P[i]>0?f1(val(o.c,1,i),2):'-'}</td><td>${f1(o.c.U[i],0)}</td></tr>`).join('')}
 // ---- 갱신 고리: 바뀐 게 없으면 멈춘다
 let vis=true,ls=0,rest=0;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(cv);
 let dirty=true,last=0,raf=0,snap=true,ly=-1,fly=null;
 const IC={p:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M12 5V1L6 6l6 5V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z"/></svg>'};
-function ui(){const b=$('#play'),k=S.play?'s':S.t>=N?'r':'p';if(b.k!==k){b.k=k;b.innerHTML=IC[k];b.setAttribute('aria-label',{s:'Pause',p:'Play',r:'Play again from the start'}[k])}}
+function ui(){const b=$('#play'),k=S.play?'s':S.t>=N?'r':'p';if(b.k!==k){b.k=k;b.innerHTML=IC[k];b.setAttribute('aria-label',{s:'멈추기',p:'재생',r:'처음부터 다시 재생'}[k])}}
 function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;let go=false;
  const sm=S.smoke&&!reduce&&vis;if(sm)clock+=dt;
  // 재생이 끝나면 자전하며 전역을 보여 준다. 손대면 멈췄다가 잠시 뒤 다시 돈다
@@ -150,16 +150,16 @@ function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;let
  else if(S.tour&&S.play){const[a,b]=tour(S.t),k=1-Math.exp(-dt*3);S.lon+=(((a-S.lon+540)%360+360)%360-180)*k;S.lat+=(b-S.lat)*k}
  if(dirty){dirty=false;draw();drawArea();const i=Math.round(S.t);if(drawRank(snap))go=dirty=true;snap=false;ui();
   $('#year').textContent=Y0+i;
-  if(ly!==i||redo){ly=i;redo=false;$('#wtot').innerHTML=`World <b>${mass(D.w[i])}</b><br>Total <b>${mass(D.wu[i])}</b>`;$('#scrub').value=i;$('#scrub').setAttribute('aria-valuetext',Y0+i);drawSel();if(!S.play)table();
-   const s=story.filter(q=>q[0]<=i&&i-q[0]<(q[0]===N?1:9)).at(-1),e=$('#story'),x=s?`${Y0+s[0]}: ${s[1]}`:'';if(s&&e.textContent!==x)e.textContent=x;e.style.opacity=s?1:0}}
+  if(ly!==i||redo){ly=i;redo=false;$('#wtot').innerHTML=`세계 <b>${mass(D.w[i])}</b><br>누적 <b>${mass(D.wu[i])}</b>`;$('#scrub').value=i;$('#scrub').setAttribute('aria-valuetext',Y0+i+'년');drawSel();if(!S.play)table();
+   const s=story.filter(q=>q[0]<=i&&i-q[0]<(q[0]===N?1:9)).at(-1),e=$('#story'),x=s?`${Y0+s[0]}년 ${s[1]}`:'';if(s&&e.textContent!==x)e.textContent=x;e.style.opacity=s?1:0}}
  else if(sp||(sm&&now-ls>30)){ls=now;draw()}
  if(go||sm||end)kick()}
 let redo=true;const kick=()=>{raf||=requestAnimationFrame(frame)},upd=()=>{dirty=redo=true;if(!raf)last=performance.now();kick()};
 function select(k,move){S.sel=k;S.picked=true;$('#sel').value=k;rest=performance.now()+6000;if(move){const[lo,la]=byK[k].c;S.tour=false;fly=[((lo-S.lon+540)%360+360)%360-180,Math.max(-60,Math.min(60,la-22))-S.lat]}snap=true;upd()}
-function metric(m){S.m=m;$('#seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));$('#mdesc').textContent=M[m].d;$('#leg').innerHTML=RAMP.map((c,i)=>`<div><i style="background:${c}"></i>${M[m].lab[i]}</div>`).join('');$('#rh').textContent=['Top annual emitters','Top emitters per person','Top cumulative emitters'][m];snap=true;upd()}
+function metric(m){S.m=m;$('#seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));$('#mdesc').textContent=M[m].d;$('#leg').innerHTML=RAMP.map((c,i)=>`<div><i style="background:${c}"></i>${M[m].lab[i]}</div>`).join('');$('#rh').textContent=['그해 배출 순위','1인당 배출 순위','누적 배출 순위'][m];snap=true;upd()}
 // ---- 조작
 $('#play').onclick=()=>{if(!S.play&&S.t>=N){S.t=0;S.tour=true;snap=true}else if(!S.play)S.tour=true;S.play=!S.play;upd()};
-$('#speed').onclick=e=>{S.sp={1:2,2:.5,.5:1}[S.sp];e.target.textContent=S.sp+'×'};
+$('#speed').onclick=e=>{S.sp={1:2,2:.5,.5:1}[S.sp];e.target.textContent=S.sp+'배'};
 const sc=$('#scrub');sc.min=0;sc.max=N;sc.oninput=()=>{S.play=false;S.t=+sc.value;upd()};
 $('#seg').onclick=e=>{if(e.target.dataset.m)metric(+e.target.dataset.m)};
 $('#spn').setAttribute('aria-pressed',S.spin);$('#spn').onclick=e=>{S.spin=!S.spin;rest=0;e.currentTarget.setAttribute('aria-pressed',S.spin);upd()};
@@ -176,7 +176,7 @@ cv.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p){if(e.pointerType!=='mous
 cv.onpointerup=e=>{rest=performance.now()+3000;if(pt.delete(e.pointerId)&&moved<6&&!pt.size){const c=pick(...loc(e));if(c)select(c.k)}pd=0;cv.classList.remove('drag')};
 cv.onpointercancel=e=>{rest=performance.now()+3000;pt.delete(e.pointerId);pd=0;cv.classList.remove('drag')};cv.onpointerleave=()=>tip.style.opacity=0;
 const hov=e=>{const r=ln.getBoundingClientRect();hx=Math.max(0,Math.min(N,Math.round((e.clientX-r.left)/r.width*N)));drawSel()};ln.onpointermove=ln.onpointerdown=hov;ln.onpointerleave=()=>{hx=null;drawSel()};
-$('#sel').innerHTML=[...C].sort((a,b)=>a.n.localeCompare(b.n,'en')).map(c=>`<option value="${c.k}">${c.n}</option>`).join('');$('#sel').onchange=e=>select(e.target.value,true);
+$('#sel').innerHTML=[...C].sort((a,b)=>a.n.localeCompare(b.n,'ko')).map(c=>`<option value="${c.k}">${c.n}</option>`).join('');$('#sel').onchange=e=>select(e.target.value,true);
 $('#tbl').ontoggle=table;addEventListener('resize',()=>{size();snap=true;upd()});document.fonts.ready.then(upd);
 // 확인용: ?y=2025&m=2 로 멈춘 장면을 연다
 const q=new URLSearchParams(location.search);if(q.has('y')){S.t=Math.max(0,Math.min(N,(+q.get('y')||Y1)-Y0));S.play=false;[S.lon,S.lat]=tour(S.t)}
