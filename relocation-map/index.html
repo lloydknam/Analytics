@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>공공기관 174곳, 어디로 가나 · Analytics</title>
+<meta name="description" content="1차 153곳과 2차 176곳, 공공기관 지방이전을 기관 하나당 점 하나로 그린 지도. 지역·분야·이름으로 찾아볼 수 있습니다.">
+<link rel="icon" href="assets/favicon.svg"><meta name="theme-color" content="#E9EFF2">
+<style>
+:root{color-scheme:light;--sea:#E9EFF2;--paper:#fff;--ink:#16232E;--sub:#53626F;--line:#D3DCE2;--tint:#F1F5F7;--p1:#2468B4;--p2:#E0621A;--stay:#9AA6AF;
+--sans:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+a{color:inherit;text-underline-offset:3px}p{margin:0}
+.top{background:var(--sea);padding:12px 0 28px}
+.back{font-size:14px;color:var(--sub);text-decoration:none;display:inline-block;padding:8px 0}
+h1{font-size:clamp(29px,5.2vw,50px);line-height:1.16;letter-spacing:-.035em;font-weight:800;margin:4px 0 10px;text-wrap:balance}
+.lead{max-width:680px;color:var(--sub)}.lead b{color:var(--ink)}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.3;letter-spacing:-.025em;margin:0 0 6px;text-wrap:balance}
+h3{font-size:16px;margin:0}
+section{padding-top:64px}.dek{color:var(--sub);font-size:15px;max-width:680px;margin-bottom:18px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;border-radius:7px;min-height:40px;padding:4px 14px;font-size:15px;font-weight:600;color:var(--sub);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:20px 0 12px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--sub)}.key span{white-space:nowrap}
+i.d{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--stay)}i.p1{background:var(--p1)}i.p2{background:var(--p2)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 4px}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;min-height:40px;padding:4px 14px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;margin-top:10px;align-items:start}
+#map{display:block;width:100%;max-height:88vh}
+#map .land{fill:#fff;stroke:#C3CFD6;stroke-width:.8}#map .land.m{fill:#F7F9FA}
+#map circle.a{transition:transform 1s cubic-bezier(.6,0,.2,1),fill .4s,opacity .25s;stroke:#fff;stroke-width:.5}
+#map .hit{fill:transparent;cursor:pointer;stroke:transparent;stroke-width:1.5}
+#map .hit:hover{stroke:#8797A3}#map .hit.on{stroke:var(--ink);stroke-width:1.8}#map .hit:focus{outline:none}#map .hit:focus-visible{stroke:var(--ink);stroke-width:2.6}
+#map text{font-family:var(--sans);font-size:11.5px;font-weight:700;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3.2px;stroke-linejoin:round;pointer-events:none}
+#map .ld{stroke:#8797A3;stroke-width:.8}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;max-height:88vh;min-height:420px}
+.srch{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:16px;background:var(--tint)}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:16px 0 2px}.ph h2{font-size:22px;margin:0}
+.ph button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;font-size:14px;color:var(--sub);min-height:40px;white-space:nowrap}
+.sum{font-size:14.5px;color:var(--sub);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.list{overflow:auto;flex:1;min-height:0;margin-top:4px;overscroll-behavior:contain}
+.list h3{font-size:14px;color:var(--sub);padding:12px 0 4px;position:sticky;top:0;background:#fff}
+.list ul{list-style:none;margin:0;padding:0}.list li{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:15px;line-height:1.45}
+.list li .n{flex:1}.list li small{color:var(--sub);font-size:13px;white-space:nowrap}
+.list .d{flex:none;margin:0;transform:translateY(0)}
+.scroll{overflow-x:auto;margin:0 -18px;padding:0 18px}
+table{border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums;font-size:14px;width:100%;min-width:720px}
+th{font-weight:600;font-size:13px;color:var(--sub);padding:6px 3px;line-height:1.3}tbody th{text-align:left;white-space:nowrap;color:var(--ink);font-size:14px;position:sticky;left:0;background:#fff;padding-right:8px}
+td{text-align:center;height:36px;border-radius:4px;padding:0}td.z{color:#A9B4BC}
+.bars{display:grid;gap:7px;max-width:820px}.br{display:grid;grid-template-columns:74px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:15px}
+.br .t{display:flex;gap:2px;height:20px}.br .t span{height:100%;border-radius:0 3px 3px 0}.br em{font-style:normal;white-space:nowrap;color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
+.br.w{grid-template-columns:minmax(0,1fr) 54px;gap:2px 10px}.br.w>b,.br.w>small{grid-column:1/-1}.br.w small{color:var(--sub);font-size:13.5px;margin-bottom:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px}
+.nums{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px 22px;align-items:baseline;max-width:560px;margin-bottom:28px;font-variant-numeric:tabular-nums}
+.nums b{font-size:clamp(22px,4vw,30px);letter-spacing:-.02em;line-height:1.2}.nums span{font-size:14.5px;color:var(--sub)}
+.note{background:var(--tint);margin-top:72px;padding:40px 0 48px;font-size:14.5px}.note ul{margin:8px 0 22px;padding-left:18px;max-width:780px}.note li{margin:6px 0}
+footer{margin-top:28px}footer img{height:44px;max-width:100%;display:block}footer p{font-size:12.5px;color:var(--sub);margin-top:6px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13.5px;line-height:1.4;padding:7px 10px;border-radius:7px;opacity:0;z-index:9;max-width:240px}
+@media(max-width:820px){.main,.two{grid-template-columns:minmax(0,1fr)}.panel{max-height:none;min-height:0}.list{max-height:56vh}#map{max-height:none}section{padding-top:52px}}
+@media(max-width:480px){.br{grid-template-columns:62px minmax(0,1fr) 72px;gap:8px}.br.w{grid-template-columns:minmax(0,1fr) 48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="back" href="../">← Analytics</a>
+<h1>공공기관 174곳, 어디로 가나</h1>
+<p class="lead">점 하나가 기관 한 곳입니다. 1차로 옮긴 <b>153곳</b> 위에 2026년 12월 23일 발표된 2차 이전을 겹쳤습니다. 지역을 누르면 기관 이름이 나옵니다.</p>
+<div class="ctl"><span class="seg" id="st" role="group" aria-label="시점"><button data-v="0">지금</button><button data-v="1">2차 이전 뒤</button></span>
+<span class="key"><span><i class="d p1"></i>1차 이전</span><span><i class="d p2"></i>2차 이전 대상</span><span><i class="d"></i>수도권에 남는 곳</span></span></div>
+<div class="chips" id="fc" role="group" aria-label="분야"></div>
+<div class="main"><svg id="map" viewBox="20 8 402 712" role="group" aria-label="공공기관 지방이전 지도"></svg>
+<div class="panel" id="panel"><input class="srch" id="q" type="search" placeholder="기관 이름으로 찾기" aria-label="기관 이름으로 찾기">
+<div class="ph"><h2 id="pt"></h2><button id="all" hidden>전체 보기</button></div><p class="sum" id="ps" aria-live="polite"></p><div class="list" id="pl" tabindex="0" aria-label="기관 목록"></div></div></div>
+</div></header>
+<main class="wrap">
+<section><h2 id="h-heat"></h2><p class="dek">칸의 숫자는 기관 수입니다. 분야는 기관 이름과 업무를 보고 나눈 개인 분류이며, 칸을 누르면 지도에서 그 지역과 분야를 보여 줍니다.</p>
+<div class="ctl"><span class="seg" id="hp" role="group" aria-label="단계"><button data-v="1">1차</button><button data-v="2">2차</button><button data-v="0">합계</button></span></div><div class="scroll"><table id="heat"></table></div></section>
+<section><h2>두 번을 합치면 세종이 46곳으로 가장 많습니다</h2><p class="dek">시도별 배치 기관 수, 1차와 2차 누계. 1차에는 혁신도시 밖 개별이전 22곳이 들어 있습니다.</p><p class="key" style="margin-bottom:12px"><span><i class="d p1"></i>1차</span><span><i class="d p2"></i>2차</span></p><div class="bars" id="rb"></div></section>
+<section><h2>기관은 늘었는데 옮기는 사람은 줄었습니다</h2><p class="dek">2차의 지역별 이동 인원은 공개되지 않았습니다. 정부는 기관별로 수도권에 남을 부서를 심사해야 한다는 이유를 들었습니다.</p>
+<div class="nums"><span></span><span><i class="d p1"></i>1차</span><span><i class="d p2"></i>2차</span><span>기관</span><b>153곳</b><b>174곳</b><span>종사자</span><b>51,700명</b><b>약 35,000명</b><span>기관당 평균</span><b>338명</b><b>약 200명</b></div>
+<h3>1차 이전 인원</h3><p class="dek" style="margin-bottom:12px">혁신도시·세종·개별이전별, 명</p><div class="bars" id="pb"></div></section>
+<section><h2>수도권 340곳 가운데 166곳은 남습니다</h2><p class="dek">108곳은 여섯 가지 잔류 기준에 해당했고, 58곳은 법령상 이전 대상이 아니었습니다.</p><div class="two" id="sb"></div></section>
+</main>
+<div class="note"><div class="wrap"><h3>읽을 때 주의할 점</h3><ul>
+<li>2차 배치는 176곳입니다. 수도권 174곳에 세종에서 부산으로 가는 2곳(한국해양교통안전공단, 한국항로표지기술원)을 더한 수입니다.</li>
+<li>한국해양교통안전공단은 1차 때 선박안전기술공단이라는 이름으로 세종에 갔습니다. 누계에서는 세종과 부산에 한 번씩 들어갑니다.</li>
+<li>1차 기관 이름은 이전 당시 기준이라 지금과 다를 수 있습니다. 정부는 최근 발표에서 1차 규모를 150곳, 약 5만 2천 명으로 적었습니다.</li>
+<li>2차 기관의 도시는 발표에 청주·천안·계룡·영천으로 적힌 곳만 그대로 쓰고, 나머지는 해당 시도의 혁신도시나 예정지에 놓았습니다. 실제 입지는 이전계획에서 달라질 수 있습니다.</li>
+<li>점 무리는 겹치지 않게 조금씩 밀어 그렸습니다. 가는 선의 끝이 도시의 실제 위치입니다.</li>
+<li>목록의 정원은 확인된 35곳만 표시했습니다. 전국 지사를 포함한 기관 전체 정원이라 옮기는 인원과 다릅니다.</li>
+<li>한국은행의 이전 시기와 범위는 한국은행과 협의해 정하기로 되어 있습니다.</li>
+<li>공개 자료를 모은 개인 분석이며 정부의 공식 입장이나 자료가 아닙니다.</li></ul>
+<h3>출처</h3><ul>
+<li>2차 명단: <a href="https://www.fnnews.com/news/202612231014572570">파이낸셜뉴스 표</a>(2026.12.23), 지역별 기관 수는 <a href="https://www.insight.co.kr/news/587238">인사이트</a>와 대조</li>
+<li>잔류 기준과 기관 수: <a href="https://view.asiae.co.kr/article/2026122308212580842">아시아경제</a>, <a href="https://www.kado.net/news/articleView.html?idxno=2093396">강원도민일보</a></li>
+<li>2차 인원과 지역별 비공개 사유: <a href="https://m.sedaily.com/article/20130458">서울경제</a></li>
+<li>1차 인원: <a href="https://www.bizhankook.com/bk/article/29783">비즈한국</a>, 1차 명단: <a href="https://infornote17.riona10004.com/2026/12/first-public-institution-relocation-153-list.html">개인 블로그 정리</a>(지역별 합계만 대조)</li>
+<li>정원: ALIO 2026년 2·3분기 수치를 <a href="https://naeposangga.com/relocation">내포상가</a>에서 재인용</li>
+<li>지도로 보는 발상: <a href="https://vuski.github.io/pub-inst/">vuski 공공기관 지방이전 지도</a>. 자료 정리와 화면은 따로 만들었습니다.</li></ul>
+<p><a href="data/agencies.csv" download>기관 329건 CSV 내려받기</a></p>
+<footer><a href="https://github.com/lloydknam"><img src="assets/lockup-light.svg" alt="LLOYD'S BALCONY LAB* · with claude · GitHub(@lloydknam)"></a><p>*아직 실험 중</p></footer></div></div>
+<div id="tip" role="presentation"></div>
+<script src="data/data.js"></script>
+<script>
+const D=DATA,A=D.agencies,N=D.nodes,$=s=>document.querySelector(s),F=['금융·공제','과학·산업','에너지·환경','국토·교통','보건·의료','복지·고용','문화·방송','농림·해양','교육·연구','행정·안전'],
+SIDO=['세종','대전','충남','충북','강원','전북','전남광주','대구','경북','부산','울산','경남','제주'];
+let S={after:0,f:'',c:'',s:'',q:''};
+const count=(l,k)=>l.reduce((o,a)=>(o[a[k]]=(o[a[k]]||0)+1,o),{}),sel=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+// 해바라기 배열: i번째 점의 자리
+const seat=(n,i)=>{const r=D.step*Math.sqrt(i+.5),t=i*2.39996;return[n.x+r*Math.cos(t),n.y+r*Math.sin(t)]};
+const ns='http://www.w3.org/2000/svg',mk=(t,o,p)=>{const e=document.createElementNS(ns,t);for(const k in o)e.setAttribute(k,o[k]);p&&p.append(e);return e},map=$('#map');
+D.land.forEach(l=>mk('path',{d:l.d,class:'land'+(l.m?' m':'')},map));
+for(const k in N){const n=N[k];if(k!=='수도권'&&Math.hypot(n.x-n.x0,n.y-n.y0)>n.r*.6)mk('line',{class:'ld',x1:n.x0,y1:n.y0,x2:n.x,y2:n.y},map),mk('circle',{cx:n.x0,cy:n.y0,r:1.6,fill:'#53626F'},map)}
+const dots=[],used={},g=mk('g',{},map),cap=N['수도권'];
+const add=(a,from,to,p)=>{const e=mk('circle',{class:'a',r:3.9},g);dots.push({a,e,from,to,p})};
+A.filter(a=>a.p==1).forEach(a=>{const i=used[a.c]=(used[a.c]??-1)+1,s=seat(N[a.c],i);add(a,s,s,1)});
+for(let i=0;i<166;i++){const s=seat(cap,i);add(null,s,s,0)}
+let ci=166;A.filter(a=>a.p==2).forEach(a=>{const i=used[a.c]=(used[a.c]??-1)+1;a.from?add(a,[N['세종'].x+(a.n<'한국해'?-1:1)*4,N['세종'].y-N['세종'].r+7],seat(N[a.c],i),2):add(a,seat(cap,ci++),seat(N[a.c],i),2)});
+const lab={},hit={};
+for(const k in N){const n=N[k],c=mk('circle',{class:'hit',cx:n.x,cy:n.y,r:Math.max(n.r+1,13),tabindex:0,role:'button'},map);hit[k]=c;
+ const small=k!=='수도권'&&n.r<14;lab[k]=mk('text',{x:n.x,y:n.y+(k==='수도권'?-n.r-7:n.r+(small?8:9))},map);if(small)lab[k].style.fontSize='9.5px';
+ const go=()=>{S.q=$('#q').value='';S.s='';S.c=S.c===k?'':k;draw();if(S.c&&innerWidth<=820)$('#panel').scrollIntoView({block:'start'})};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
+const tip=$('#tip');map.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const m=map.getScreenCTM(),x=(e.clientX-m.e)/m.a,y=(e.clientY-m.f)/m.d;let b=null,bd=25;
+ for(const d of dots){const s=S.after?d.to:d.from,q=(s[0]-x)**2+(s[1]-y)**2;if(q<bd)bd=q,b=d}
+ if(!b){tip.style.opacity=0;return}tip.textContent=b.a?`${b.a.n} · ${b.p===2?'2차, '+b.a.c+'로 이전 예정':'1차, '+b.a.c}`:'수도권에 남는 기관';tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-250)+'px';tip.style.top=e.clientY+14+'px'});map.addEventListener('pointerleave',()=>tip.style.opacity=0);
+const hitf=a=>(!S.f||a.f===S.f)&&(!S.c||a.c===S.c||(S.c==='수도권'&&a.p===2&&!a.from))&&(!S.s||a.s===S.s)&&(!S.q||a.n.replace(/\s/g,'').toLowerCase().includes(S.q));
+function draw(){
+ const v=S.after,narrow=S.f||S.q||S.s;
+ sel($('#st'),v);sel($('#fc'),S.f);
+ dots.forEach((d,i)=>{const s=v?d.to:d.from;d.e.style.transform=`translate(${s[0]}px,${s[1]}px)`;d.e.style.transitionDelay=d.p===2?(i%60)*9+'ms':'0ms';d.e.style.fill=d.p===1?'var(--p1)':d.p===2?'var(--p2)':'var(--stay)';d.e.style.opacity=narrow&&!(d.a&&(!S.f||d.a.f===S.f)&&(!S.s||d.a.s===S.s)&&(!S.q||hitf(d.a)))?.13:1});
+ for(const k in N){const t=k==='수도권'?(S.f||S.q||S.s?0:v?166:340):A.filter(a=>a.c===k&&(v||a.p===1)&&(!narrow||((!S.f||a.f===S.f)&&(!S.s||a.s===S.s)&&(!S.q||hitf(a))))).length;
+  lab[k].textContent=k+(t?' '+t:'');lab[k].style.opacity=t||(k==='수도권')?1:.45;hit[k].classList.toggle('on',S.c===k);hit[k].setAttribute('aria-label',k+(t?` ${t}곳`:''));hit[k].setAttribute('aria-pressed',S.c===k)}
+ const L=A.filter(hitf),p1=L.filter(a=>a.p===1).length,p2=L.length-p1,o=count(L,'f');
+ $('#pt').textContent=S.q?'검색 결과':[S.c||S.s,S.f].filter(Boolean).join(' · ')||'전체 기관';$('#all').hidden=!(S.c||S.f||S.q||S.s);
+ $('#ps').textContent=S.c==='수도권'?`떠날 예정인 2차 대상 ${p2}곳입니다.${S.f?'':' 이전 뒤 166곳이 남습니다.'}`:L.length?`1차 ${p1}곳, 2차 ${p2}곳`:'맞는 기관이 없습니다. 이름을 줄여서 찾아 보세요.';
+ $('#pl').innerHTML=F.filter(f=>o[f]).sort((a,b)=>S.c||S.s||S.q?o[b]-o[a]:0).map(f=>`<h3>${f} ${o[f]}</h3><ul>${L.filter(a=>a.f===f).sort((a,b)=>b.p-a.p).map(a=>`<li><i class="d p${a.p}" role="img" aria-label="${a.p}차"></i><span class="n">${a.n}</span><small>${[S.c&&S.c!=='수도권'?'':(a.from?a.from+'→':'')+a.c,a.h?`정원 ${a.h.toLocaleString()}`:''].filter(Boolean).join(' · ')}</small></li>`).join('')}</ul>`).join('');$('#pl').scrollTop=0}
+$('#fc').innerHTML=['',...F].map(f=>`<button data-v="${f}">${f||'모든 분야'}</button>`).join('');
+$('#fc').onclick=e=>{const b=e.target.closest('button');if(b){S.f=b.dataset.v;draw()}};$('#st').onclick=e=>{const b=e.target.closest('button');if(b){S.after=+b.dataset.v;draw()}};
+$('#q').oninput=e=>{S.q=e.target.value.replace(/\s/g,'').toLowerCase();S.c=S.s=S.f='';if(S.q)S.after=1;draw()};$('#all').onclick=()=>{S={after:S.after,f:'',c:'',s:'',q:''};$('#q').value='';draw()};
+// 분야×지역
+let hp=2;const share=p=>{const l=A.filter(a=>a.p===p);return Math.round(SIDO.reduce((t,s)=>t+Math.max(0,...Object.values(count(l.filter(a=>a.s===s),'f'))),0)/l.length*100)};
+$('#h-heat').textContent=`2차는 비슷한 기관끼리 더 모았습니다. 지역별 최다 분야 비중이 ${share(1)}%에서 ${share(2)}%로 올랐습니다`;
+function heat(){sel($('#hp'),hp);const l=A.filter(a=>!hp||a.p===hp),m={};l.forEach(a=>m[a.s+a.f]=(m[a.s+a.f]||0)+1);const mx=Math.max(...Object.values(m)),c=hp===2?[224,98,26]:hp===1?[36,104,180]:[22,35,46];
+ $('#heat').innerHTML=`<thead><tr><td></td>${F.map(f=>`<th scope="col">${f.replace('·','·<wbr>')}</th>`).join('')}<th scope="col">계</th></tr></thead><tbody>${SIDO.map(s=>`<tr><th scope="row">${s}</th>${F.map(f=>{const v=m[s+f]||0,t=v/mx;return v?`<td style="background:rgba(${c},${(.1+t*.75).toFixed(2)});${t>.62&&hp!==2?'color:#fff;':''}font-weight:${t>.5?700:500};cursor:pointer" tabindex="0" role="button" aria-label="${s} ${f} ${v}곳" data-s="${s}" data-f="${f}">${v}</td>`:'<td class="z">·</td>'}).join('')}<td><b>${l.filter(a=>a.s===s).length}</b></td></tr>`).join('')}</tbody>`}
+$('#hp').onclick=e=>{const b=e.target.closest('button');if(b){hp=+b.dataset.v;heat()}};
+$('#heat').onclick=e=>{const d=e.target.closest('td[data-s]');if(!d)return;S={after:hp===1?S.after:1,f:d.dataset.f,s:d.dataset.s,c:'',q:''};$('#q').value='';draw();$(innerWidth<=820?'#panel':'#st').scrollIntoView({block:'start'})};$('#heat').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}};heat();
+// 막대
+const R=SIDO.map(s=>[s,A.filter(a=>a.s===s&&a.p===1).length,A.filter(a=>a.s===s&&a.p===2).length]).sort((a,b)=>b[1]+b[2]-a[1]-a[2]);
+$('#rb').innerHTML=R.map(([s,a,b])=>`<div class="br"><b>${s}</b><div class="t">${a?`<span style="width:${a/46*100}%;background:var(--p1)"></span>`:''}<span style="width:${b/46*100}%;background:var(--p2)"></span></div><em>${a}+${b}=${a+b}</em></div>`).join('');
+$('#pb').innerHTML=[['전남광주',6923],['개별이전',6263],['강원',6118],['경북',5561],['전북',5300],['경남',4080],['세종',4073],['부산',3262],['울산',3179],['대구',3122],['충북',3116],['제주',703]].map(([s,v])=>`<div class="br"><b>${s}</b><div class="t"><span style="width:${v/6923*100}%;background:var(--p1)"></span></div><em>${v.toLocaleString()}</em></div>`).join('');
+$('#sb').innerHTML=[['수도권 시설을 관리·운영',52,'인천국제공항공사, 국립중앙박물관, 한국방송공사'],['경제수도 서울 육성에 필요',18,'산업은행·수출입은행·기업은행과 자회사, 금융감독원, 한국무역보험공사'],['학생·환자가 있는 학교·병원',16,'서울대, 인천대, 국립중앙의료원, 국립암센터'],['이용자 접근성을 고려',10,'한국장애인고용공단, 대한장애인체육회'],['민간 자율성이 높거나 공적 기능이 제한적',8,'한국생산성본부, 한국정보통신기술협회'],['수도권 폐기물 매립지에 위치',4,'한국환경공단, 국립환경과학원'],['법령상 이전 대상이 아님',58,'중소기업중앙회, 극지연구소']].map(([s,v,x])=>`<div class="br w"><b>${s}</b><div class="t"><span style="width:${v/58*100}%;background:var(--stay)"></span></div><em>${v}곳</em><small>${x}</small></div>`).join('');
+draw();
+// 처음 보일 때 한 번, 2차 이전을 움직임으로 보여 준다
+setTimeout(()=>{if(!S.c&&!S.f&&!S.q&&!S.s&&!S.after){S.after=1;draw()}},1400);
+</script></body></html>
