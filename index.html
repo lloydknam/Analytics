@@ -13,19 +13,18 @@ header{margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2
 h1{margin:0;font-size:24px;letter-spacing:-0.01em}
 header p{margin:0;color:var(--sub);font-size:14px}
 .back{display:inline-block;margin-bottom:6px;padding:6px 0;color:var(--sub);font-size:14px;text-decoration:none}
-/* 카드 전체가 링크. 새 실험은 a.card 하나를 추가한다 */
+/* 카드 전체가 링크. 새 실험은 a.card 하나와 thumbs/<이름>.webp(실제 페이지 화면, 800×500)를 추가한다 */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;color:inherit;text-decoration:none;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;color:inherit;text-decoration:none;min-width:0}
 .card:hover{border-color:var(--accent)}
 .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.thumb{flex:0 0 78px;display:flex;align-items:center;justify-content:center;padding:6px;text-align:center}
-.thumb span{font-size:13px;line-height:1.25;font-weight:800;color:#FFFFFF;text-shadow:0 1px 5px rgba(0,0,0,.55);word-break:keep-all}
-.body{flex:1;min-width:0;padding:11px 12px}
+.thumb{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:var(--line);border-bottom:1px solid var(--line)}
+.body{display:block;flex:1;min-width:0;padding:11px 13px 13px}
 h2{margin:0 0 3px;font-size:16px;line-height:1.35;word-break:keep-all}
 .body p{margin:0;font-size:13px;line-height:1.45;color:var(--sub);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 @media(max-width:640px){
 .grid{grid-template-columns:1fr;gap:7px}
-.thumb{flex-basis:66px;padding:4px}.thumb span{font-size:12px}
+.card{flex-direction:row;align-items:stretch}.thumb{flex:0 0 136px;width:136px;height:85px;align-self:center;border:0}
 .body{padding:9px 11px}h2{font-size:15px;margin-bottom:1px}
 .body p{-webkit-line-clamp:1}
 }
@@ -40,140 +39,140 @@ h2{margin:0 0 3px;font-size:16px;line-height:1.35;word-break:keep-all}
   </header>
   <section class="grid">
     <a class="card" href="./co2-globe/">
-      <span class="thumb" style="background:linear-gradient(135deg,#BDD0D7 0%,#BC5E31 55%,#5C1A0A 100%)" aria-hidden="true"><span>CO₂ 지구본</span></span>
+      <img class="thumb" src="thumbs/co2-globe.webp" width="800" height="500" alt="">
       <span class="body">
         <h2>나라별 CO₂ 배출, 지구본으로 보는 175년</h2>
         <p>1850~2025년 나라별 배출량이 지구본 위 공장 굴뚝으로 자라요. 그해 배출·1인당·누적을 바꿔 보고 순위와 추이도 볼 수 있어요.</p>
       </span>
     </a>
     <a class="card" href="./relocation-map/">
-      <span class="thumb" style="background:linear-gradient(135deg,#16232E 0%,#2468B4 50%,#E0621A 100%)" aria-hidden="true"><span>공공기관 이전</span></span>
+      <img class="thumb" src="thumbs/relocation-map.webp" width="800" height="500" alt="">
       <span class="body">
         <h2>공공기관 174곳, 어디로 가나</h2>
         <p>1차·2차 이전 기관을 인원과 예산 크기의 원으로 지도에 그렸어요. 지역·분야·이름으로 찾아볼 수 있어요.</p>
       </span>
     </a>
     <a class="card" href="https://lloydknam.github.io/korea-gdpnow/2027/">
-      <span class="thumb" style="background:linear-gradient(135deg,#0F4C75 0%,#135F8C 55%,#A9D3EA 100%)" aria-hidden="true"><span>2027 성장률</span></span>
+      <img class="thumb" src="thumbs/gdpnow-2027.webp" width="800" height="500" alt="">
       <span class="body">
         <h2>Korea GDP Now 2027</h2>
         <p>2027년 경제성장률을 실시간으로 추정해요. 이월효과와 추정 범위, 3.9%가 되려면 필요한 분기 성장률까지 볼 수 있어요.</p>
       </span>
     </a>
     <a class="card" href="./youth-transition/">
-      <span class="thumb" style="background:linear-gradient(135deg,#0F1B2D 0%,#1E66D0 60%,#CF2550 100%)" aria-hidden="true"><span>청년의 8년</span></span>
+      <img class="thumb" src="thumbs/youth-transition.webp" width="800" height="500" alt="">
       <span class="body">
         <h2>청년의 8년, 격차는 들어간 뒤에</h2>
         <p>같은 청년을 2017~2024년 따라간 통계를 성별·지역·이동으로 분석했어요. 직접 그려 맞히고 비율을 바꿔 볼 수 있어요.</p>
       </span>
     </a>
     <a class="card" href="./japan-korea-2027/">
-      <span class="thumb" style="background:linear-gradient(135deg,#7A2E0C 0%,#F47230 48%,#257DE0 100%)" aria-hidden="true"><span>한일 경제정책</span></span>
+      <img class="thumb" src="thumbs/japan-korea-2027.webp" width="800" height="500" alt="">
       <span class="body">
         <h2>먼저 쓰는 일본, 먼저 번 한국</h2>
         <p>호네부토와 2027년 경제정책방향을 비교했어요. 성장·물가·고용·인구 지표와 채무 분해, 시나리오까지 담았어요.</p>
       </span>
     </a>
     <a class="card" href="./vision-2045/">
-      <span class="thumb" style="background:linear-gradient(135deg,#14201B 0%,#1F5F4A 55%,#C8641B 100%)" aria-hidden="true"><span>비전 2045</span></span>
+      <img class="thumb" src="thumbs/vision-2045.webp" width="800" height="500" alt="">
       <span class="body">
         <h2>비전 2045 · 한 사람이 귀한 나라</h2>
         <p>사람이 줄어드는 시대의 장기 전략을 그려 본 개인 구상이에요. 여덟 전략과 재원 계산기가 있어요.</p>
       </span>
     </a>
     <a class="card" href="./mpb-year1/">
-      <span class="thumb" style="background:linear-gradient(135deg,#0E2440 0%,#1B4F8F 55%,#8DB8EA 100%)" aria-hidden="true"><span>기획예산처 1년</span></span>
+      <img class="thumb" src="thumbs/mpb-year1.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>기획예산처, 두 번째 첫해</h2>
         <p>1기와 2기를 비교하고 재정 전망과 국가전략기능의 과제를 그림으로 짚었어요.</p>
       </span>
     </a>
     <a class="card" href="./exec-watch-2027/">
-      <span class="thumb" style="background:linear-gradient(135deg,#3B150A 0%,#7A2E12 50%,#EBC4A4 100%)" aria-hidden="true"><span>집행 관리</span></span>
+      <img class="thumb" src="thumbs/exec-watch-2027.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>2027 집행 특별관리 후보 196개</h2>
         <p>집행이 막힐 만한 사업을 세 등급, 일곱 유형으로 나눴어요. 지적된 이유와 출처를 찾아볼 수 있어요.</p>
       </span>
     </a>
     <a class="card" href="./minsaeng-2027/">
-      <span class="thumb" style="background:linear-gradient(135deg,#3A1F0E 0%,#B4551A 55%,#F0B36B 100%)" aria-hidden="true"><span>내수 회복</span></span>
+      <img class="thumb" src="thumbs/minsaeng-2027.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>온기 한 바퀴 · 내수 회복 구상</h2>
         <p>2027년 확정예산 24.5조원을 이어 K자형 양극화와 내수 부진을 풀어 보는 개인 정책 구상이에요.</p>
       </span>
     </a>
     <a class="card" href="./budget-2027/">
-      <span class="thumb" style="background:linear-gradient(135deg,#14201B 0%,#1B4F8F 55%,#EC4647 100%)" aria-hidden="true"><span>2027 예산</span></span>
+      <img class="thumb" src="thumbs/budget-2027.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>국회가 바꾼 2027 예산</h2>
         <p>2027년 예산 정부안과 국회 확정안을 세부사업 단위로 비교했어요. 증감 사업 지도, 미래대응기금 이관, 감액 구성을 볼 수 있어요.</p>
       </span>
     </a>
     <a class="card" href="./IMF30/">
-      <span class="thumb" style="background:linear-gradient(135deg,#2A2A2A 0%,#6B1F1A 55%,#B3261E 100%)" aria-hidden="true"><span>IMF 30년</span></span>
+      <img class="thumb" src="thumbs/IMF30.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>1997, 서른 살이 되다</h2>
         <p>IMF 외환위기 30주년 기획. 위기의 40일, 30대 그룹 생존지도, 금융 대청소, 사회 변화를 인터랙티브로 짚어요.</p>
       </span>
     </a>
     <a class="card" href="./bondyield-3d/">
-      <span class="thumb" style="background:linear-gradient(135deg,#E0EFF1 0%,#7FB3BF 60%,#1D5A66 100%)" aria-hidden="true"><span>국채금리 3D</span></span>
+      <img class="thumb" src="thumbs/bondyield-3d.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>국채금리 3D</h2>
         <p>주요 10개국 국채금리 상승폭을 성장률·부채비율과 함께 3D로 돌려볼 수 있어요.</p>
       </span>
     </a>
     <a class="card" href="./youth-employment/">
-      <span class="thumb" style="background:linear-gradient(135deg,#F6E4CC 0%,#E0A96D 55%,#7A4510 100%)" aria-hidden="true"><span>청년 고용</span></span>
+      <img class="thumb" src="thumbs/youth-employment.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>청년 고용 히스토리컬 통계</h2>
         <p>2000~2026년 청년 고용률·실업률·첫 취업 기간·이직률을 시계열로 쌓아 비교해요.</p>
       </span>
     </a>
     <a class="card" href="https://lloydknam.github.io/AIBudget/lab/TVET/">
-      <span class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#1B3550 55%,#338CED 100%)" aria-hidden="true"><span>TVET 예산</span></span>
+      <img class="thumb" src="thumbs/tvet.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>국민 역량개발(TVET) 예산 지도</h2>
         <p>40개 부처의 직업훈련·평생교육·역량개발 예산 468개 사업을 부처별·유형별로 나누고, 국민 1인당 수혜 규모까지 분석했어요.</p>
       </span>
     </a>
     <a class="card" href="https://lloydknam.github.io/AIBudget/lab/delivery2.html">
-      <span class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#123D2E 55%,#00A888 100%)" aria-hidden="true"><span>성과보고서</span></span>
+      <img class="thumb" src="thumbs/delivery.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>누가 집행하고 무엇을 재나</h2>
         <p>전 부처 61개 기관의 2025회계연도 성과보고서를 2027 예산안 세부사업과 붙여 성과지표·목표·집행 실적을 분석했어요.</p>
       </span>
     </a>
     <a class="card" href="https://lloydknam.github.io/AIBudgetCopy/analysis/polarization/">
-      <span class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#4A3A12 55%,#F2C14E 100%)" aria-hidden="true"><span>양극화 예산</span></span>
+      <img class="thumb" src="thumbs/polarization.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>양극화 완화 예산 지도 2027</h2>
         <p>2027년 국회확정 예산에서 양극화 완화에 쓰이는 197개 사업(142.8조원)을 8개 차원으로 나누고, 4년 추이·재정 수단·수혜 대상·집행·성과까지 분석했어요.</p>
       </span>
     </a>
     <a class="card" href="https://lloydknam.github.io/AIBudgetCopy/analysis/region-flow/">
-      <span class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#33235C 55%,#9B8CF0 100%)" aria-hidden="true"><span>예산 흐름</span></span>
+      <img class="thumb" src="thumbs/region-flow.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>정부 예산 흐름 지도</h2>
         <p>지방교부세·국고보조금·지방소멸대응기금이 어느 시도, 어느 시군구로 얼마나 가는지 지도와 1인당 순위, 10년 추이로 따라가요.</p>
       </span>
     </a>
     <a class="card" href="https://lloydknam.github.io/AIBudgetCopy/analysis/livelihood3/">
-      <span class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#5A2A10 55%,#E8772E 100%)" aria-hidden="true"><span>3대 민생</span></span>
+      <img class="thumb" src="thumbs/livelihood3.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>3대 민생 프로젝트 예산 2027</h2>
         <p>일자리·서민금융·주거 50조원을 국회확정 세부사업으로 복원하고, 전 부처 같은 목적 사업까지 넓혀 70.3조원으로 다시 정의했어요.</p>
       </span>
     </a>
     <a class="card" href="https://lloydknam.github.io/AIBudgetCopy/analysis/balanced-growth/">
-      <span class="thumb" style="background:linear-gradient(135deg,#0A0C10 0%,#1E4A2E 55%,#8BC34A 100%)" aria-hidden="true"><span>균형성장</span></span>
+      <img class="thumb" src="thumbs/balanced-growth.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>국가균형성장 예산 2027</h2>
         <p>지특회계 등 전용 재원과 다른 회계의 균형성장 사업 52.2조원을 5극3특 틀(경제권·생활권·기반)로 나누고, 지특회계 이관과 수도권 대조까지 분석했어요.</p>
       </span>
     </a>
     <a class="card" href="https://lloydknam.github.io/life-stats/lab2/">
-      <span class="thumb" style="background:linear-gradient(135deg,#EAF6F3 0%,#2BB8A0 55%,#0F7A68 100%)" aria-hidden="true"><span>소득·자산</span></span>
+      <img class="thumb" src="thumbs/life-lab2.webp" width="800" height="500" alt="" loading="lazy">
       <span class="body">
         <h2>실험실2 · 소득·자산 분석</h2>
         <p>연령대별 가구 평균 소득·자산이 2010~2025년 사이 어떻게 바뀌었는지 KOSIS 가계금융복지조사로 보여줘요.</p>
