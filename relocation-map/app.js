@@ -7,7 +7,7 @@ const won=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1).replace('.0','')+'조':Math.roun
 const S={r:1,m:'h',f:'',c:'',s:'',q:'',a:-1,ph:'2'};
 /* 지역 색: 2차는 진하게, 1차는 흰색을 섞어 연하게 */
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mixc=(a,b,p)=>{const x=rgb(a),y=rgb(b);return'#'+x.map((v,i)=>Math.round(v*p+y[i]*(1-p)).toString(16).padStart(2,'0')).join('')},lum=h=>{const v=rgb(h).map(c=>(c/=255)<=.04045?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},INK='#12222C';
-const Q={};for(const k in RC){const c=RC[k];Q[k]={c,t:mixc(c,'#ffffff',.62),e:c,land:mixc(c,'#ffffff',.23),line:mixc(c,'#ffffff',.6),txt:mixc(c,INK,.5),on:1.05/(lum(c)+.05)>=4.5?'#fff':INK}}
+const Q={};for(const k in RC){const c=RC[k];Q[k]={c,t:mixc(c,'#ffffff',.33),e:mixc(c,'#ffffff',.58),land:mixc(c,'#ffffff',.13),line:mixc(c,'#ffffff',.45),txt:mixc(c,INK,.5),on:1.05/(lum(c)+.05)>=4.5?'#fff':INK}}
 /* 초성 검색 */
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',norm=s=>s.replace(/[\s·]/g,'').toLowerCase(),cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?CHO[n/588|0]:c}).join('');
 A.forEach((a,i)=>{a.i=i;a.col=Q[a.s];a.k=norm(a.n+(a.now?' '+a.now:''));a.kc=cho(a.k)});
