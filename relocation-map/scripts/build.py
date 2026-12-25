@@ -44,7 +44,7 @@ K=125;W,H=600,740
 def P(x,y): return ((x-125.6)*K*math.cos(math.radians(36)), (38.72-y)*K)
 geo=json.load(open(sys.argv[1]));clip=box(125.9,33,129.7,38.7);land=[]
 for f in geo['features']:
-    g=shape(f['geometry']).buffer(0).intersection(clip).simplify(.012)
+    g=shape(f['geometry']).buffer(0).intersection(clip).simplify(.0035)
     gs=[q for q in getattr(g,'geoms',[g]) if q.geom_type=='Polygon' and q.area>.004]
     d=''.join('M'+'L'.join('%.1f %.1f'%P(*p) for p in q.exterior.coords)+'Z' for q in gs)
     land.append(dict(d=d,m=f['properties']['code'] in('11','23','31')))

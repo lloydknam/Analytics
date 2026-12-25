@@ -1,0 +1,190 @@
+(()=>{'use strict';
+const D=DATA,A=D.agencies,$=s=>document.querySelector(s),F=['금융·공제','과학·산업','에너지·환경','국토·교통','보건·의료','복지·고용','문화·방송','농림·해양','교육·연구','행정·안전'],
+SIDO=['세종','대전','충남','충북','강원','전북','전남광주','대구','경북','부산','울산','경남','제주'],CAP='수도권',W0={x:38,y:8,w:386,h:694};
+const RM=matchMedia('(prefers-reduced-motion:reduce)'),NARROW=matchMedia('(max-width:1199px)');
+const count=(l,k)=>l.reduce((o,a)=>(o[a[k]]=(o[a[k]]||0)+1,o),{}),sum=(l,k)=>l.reduce((t,a)=>t+(a[k]||0),0),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),press=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+const won=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1).replace('.0','')+'조':Math.round(v/100).toLocaleString()+'억',ppl=v=>Math.round(v).toLocaleString()+'명',man=v=>v>=1e4?(v/1e4).toFixed(1).replace('.0','')+'만':Math.round(v).toLocaleString(),big={h:ppl,b:v=>won(v)+'원'};
+const S={m:'h',f:'',c:'',s:'',q:'',a:-1,ph:'2'};
+/* 초성 검색 */
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',norm=s=>s.replace(/[\s·]/g,'').toLowerCase(),cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?CHO[n/588|0]:c}).join('');
+A.forEach((a,i)=>{a.i=i;a.k=norm(a.n+(a.now?' '+a.now:''));a.kc=cho(a.k)});
+const isCho=q=>q&&[...q].every(c=>CHO.includes(c)),fits=(a,s=S)=>(!s.f||a.f===s.f)&&(!s.c||a.c===s.c||(s.c===CAP&&a.p===2&&!a.from))&&(!s.s||a.s===s.s)&&(!s.q||(isCho(s.q)?a.kc:a.k).includes(s.q));
+/* ---------- 지도 ---------- */
+const cv=$('#cv'),cx=cv.getContext('2d'),stage=$('#stage'),land=D.land.map(l=>({p:new Path2D(l.d),m:l.m})),stay=D.layout.n.stay,N=A.length,M=N+stay.length,P=6;
+// 원마다 출발 x,y · 도착 x,y · 반지름 · 진하기를 용수철로 움직인다
+const X=new Float32Array(M*P),V=new Float32Array(M*P),T=new Float32Array(M*P),CX=new Float32Array(M),CY=new Float32Array(M),CR=new Float32Array(M),PR=new Float32Array(N);
+const seed=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)},delay=A.map((a,i)=>seed(i)*.48);
+const nodes={},cities=Object.keys(D.layout.h.nodes);cities.forEach(k=>nodes[k]={x:[0,0],y:[0,0],r:[0,0]});
+const view={x:[0,0],y:[0,0],k:[0,0]},goal={x:0,y:0,k:0};let C={},box={},w=0,h=0,home=1,dpr=1,t=0,run=0,last=0,hover=-1,settled=false,tw=null;
+const spring=(s,to,om,dt)=>{const d=s[0]-to,c=s[1]+om*d,e=Math.exp(-om*dt);s[0]=to+(d+c*dt)*e;s[1]=(s[1]-om*c*dt)*e;return Math.abs(s[0]-to)+Math.abs(s[1])*.05};
+const inout=x=>x<.5?4*x*x*x:1-(2-2*x)**3/2;
+function colors(){const g=getComputedStyle(document.documentElement);for(const k of['sea','land','cap','edge','ink','sub','p1','p2','stay','bg'])C[k]=g.getPropertyValue('--'+k).trim()}
+function target(snap){const L=D.layout[S.m],n=S.m==='n',hot=S.f||S.q||S.s;
+ for(let i=0;i<M;i++){const o=i*P,q=i<N?L.pos[i]:null,s=q?null:stay[i-N];T[o]=q?q[3]:s[0];T[o+1]=q?q[4]:s[1];T[o+2]=q?q[0]:s[0];T[o+3]=q?q[1]:s[1];T[o+4]=q?q[2]:n?3.9:0;T[o+5]=hot&&!(q&&fits(A[i],{...S,c:''}))?.12:1}
+ if(snap||RM.matches){X.set(T);V.fill(0)}
+ for(const k of cities){const v=L.nodes[k],q=nodes[k];q.to=v;if(snap||RM.matches)for(const z of'xyr')q[z]=[v[z],0]}
+ wake()}
+const prog=i=>A[i].p===2?clamp((t-delay[i])/.52,0,1):1;
+function path(i,p){const o=i*P,ax=X[o],ay=X[o+1],bx=X[o+2],by=X[o+3];if(p>=1)return[bx,by];if(p<=0)return[ax,ay];
+ const dx=bx-ax,dy=by-ay,mx=(ax+bx)/2+dy*.2,my=(ay+by)/2-dx*.2,u=1-p;return[u*u*ax+2*u*p*mx+p*p*bx,u*u*ay+2*u*p*my+p*p*by]}
+const sx=x=>(x-view.x[0])*view.k[0]+box.cx,sy=y=>(y-view.y[0])*view.k[0]+box.cy,wx=x=>(x-box.cx)/view.k[0]+view.x[0],wy=y=>(y-box.cy)/view.k[0]+view.y[0];
+function wake(){settled=false;if(!run){last=0;run=requestAnimationFrame(frame)}}
+function frame(now){const dt=last?Math.min((now-last)/1000,.04):.016;last=now;let e=0;
+ if(tw){const p=clamp((now-(tw.at??=now))/tw.ms,0,1);setT(tw.from+(tw.to-tw.from)*p);if(p>=1){tw=null;icon()}}
+ for(let j=0;j<M*P;j++){const d=X[j]-T[j];if(d===0&&V[j]===0)continue;const om=11,c=V[j]+om*d,x=Math.exp(-om*dt);X[j]=T[j]+(d+c*dt)*x;V[j]=(V[j]-om*c*dt)*x;const a=Math.abs(X[j]-T[j]);if(a<.02&&Math.abs(V[j])<.1){X[j]=T[j];V[j]=0}else e+=a+.01}
+ for(const k of cities){const q=nodes[k];for(const z of'xyr')if(spring(q[z],q.to[z],11,dt)>.03)e+=.1}
+ if(!drag){const u=Math.log(view.k[0]),kk=[u,view.k[1]];const a=spring(kk,Math.log(goal.k),13,dt);view.k[0]=Math.exp(kk[0]);view.k[1]=kk[1];const b=(spring(view.x,goal.x,13,dt)+spring(view.y,goal.y,13,dt))*view.k[0];if(a>.0008||b>.12)e+=.1;else{view.k=[goal.k,0];view.x=[goal.x,0];view.y=[goal.y,0]}}
+ paint();const busy=e>.02||tw||drag;if(busy)run=requestAnimationFrame(frame);else{run=0;settled=true;place();moveLabels();legend()}}
+function paint(){const k=view.k[0];cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=C.sea;cx.fillRect(0,0,w,h);
+ cx.setTransform(dpr*k,0,0,dpr*k,dpr*(box.cx-view.x[0]*k),dpr*(box.cy-view.y[0]*k));cx.lineJoin='round';cx.lineWidth=1/k;cx.strokeStyle=C.edge;
+ for(const l of land){cx.fillStyle=l.m?C.cap:C.land;cx.fill(l.p);cx.stroke(l.p)}
+ cx.setTransform(dpr,0,0,dpr,0,0);
+ // 도시의 실제 위치
+ cx.strokeStyle=C.sub;cx.fillStyle=C.sub;cx.lineWidth=1;cx.globalAlpha=.75;for(const c of cities){const q=nodes[c];if(c===CAP)continue;const d=Math.hypot(q.x[0]-q.to.x0,q.y[0]-q.to.y0);if(d>q.r[0]*.6){const a=sx(q.to.x0),b=sy(q.to.y0);cx.beginPath();cx.moveTo(a,b);cx.lineTo(sx(q.x[0]),sy(q.y[0]));cx.stroke();cx.beginPath();cx.arc(a,b,2,0,7);cx.fill()}}
+ // 선택한 곳으로 가는 길
+ cx.lineCap='round';if(S.a>=0||S.c&&S.c!==CAP){cx.strokeStyle=C.p2;for(let i=0;i<N;i++){const a=A[i];if(a.p!==2||!(S.a>=0?i===S.a:a.c===S.c&&fits(a)))continue;cx.globalAlpha=S.a>=0?.95:.3;cx.lineWidth=S.a>=0?2.4:1.2;cx.beginPath();for(let j=0;j<=20;j++){const q=path(i,j/20);cx[j?'lineTo':'moveTo'](sx(q[0]),sy(q[1]))}cx.stroke()}}
+ const n=S.m==='n';
+ for(let i=0;i<M;i++){const o=i*P,p=i<N?PR[i]=inout(prog(i)):1,q=i<N?path(i,p):[X[o],X[o+1]],r=X[o+4]*k,x=CX[i]=sx(q[0]),y=CY[i]=sy(q[1]);CR[i]=r;if(r<.3||x<-r||y<-r||x>w+r||y>h+r)continue;
+  const a=A[i],col=a?a.p===1?C.p1:C.p2:C.stay;cx.globalAlpha=X[o+5];
+  if(p>0&&p<1&&a){const b=path(i,Math.max(0,p-.07));cx.strokeStyle=col;cx.globalAlpha=.3*X[o+5];cx.lineWidth=Math.max(1.2,r*1.2);cx.beginPath();cx.moveTo(sx(b[0]),sy(b[1]));cx.lineTo(x,y);cx.stroke();cx.globalAlpha=X[o+5]}
+  cx.beginPath();cx.arc(x,y,r,0,7);if(a&&!n&&!a[S.m]){cx.fillStyle=C.land;cx.fill();cx.lineWidth=Math.min(2.4,Math.max(1.3,r*.3));cx.strokeStyle=col;cx.stroke()}else{cx.fillStyle=col;cx.fill();if(r>2.4){cx.lineWidth=.9;cx.strokeStyle=C.land;cx.stroke()}}
+  if(a&&r>21&&X[o+5]>.5)name(a,x,y,r)}
+ for(const i of[hover,S.a])if(i>=0&&CR[i]>.3){cx.globalAlpha=1;cx.lineWidth=i===S.a?3:2;cx.strokeStyle=C.ink;cx.beginPath();cx.arc(CX[i],CY[i],CR[i]+(i===S.a?3.5:2),0,7);cx.stroke()}
+ cx.globalAlpha=1;moveLabels()}
+// 확대하면 원 안에 이름을 쓴다. 되도록 낱말 사이에서 줄을 바꾼다
+const WORD=/(?=KPS|KDN|한국|공사|공단|연구|진흥|평가|재단|위원회|공제회|서비스|보험|기술|정보|안전|관리|의료|개발|교육|기념|국민|체육|물류|시설|지원|발전|전력|산업|복지|협회|중앙회|센터|거래소|자원|교통|환경|금융|심사|적십자|수력|원자력|토지|주택|농수산|식품|유통|가스|전기|근로)/;
+function split(s,ln,per){const ok=new Set();let n=0;for(const p of s.split(WORD)){n+=p.length;ok.add(n)}const out=[];let at=0;for(let j=1;j<ln;j++){const want=at+(s.length-at)/(ln-j+1);let b=Math.round(want),d=9;for(const c of ok){const left=s.length-c;if(c>at+1&&c-at<=per&&left<=per*(ln-j)&&left>1&&Math.abs(c-want)<d)d=Math.abs(c-want),b=c}out.push(s.slice(at,b));at=b}out.push(s.slice(at));return out}
+function name(a,x,y,r){const hollow=S.m!=='n'&&!a[S.m],s=a.n;let fs=Math.min(17,r*.36);const fam=getFam();for(;fs>=10;fs-=1){const per=Math.floor(r*1.55/(fs*.93)),ln=Math.ceil(s.length/per);if(per>1&&ln*fs*1.22<r*1.35){const cut=split(s,ln,per);cx.font=`600 ${fs}px ${fam}`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=hollow?C.ink:a.p===1&&!dark()?'#fff':'#12222C';const v=r>46&&a[S.m]?big[S.m](a[S.m]):'',tot=ln+(v?1:0);for(let j=0;j<ln;j++)cx.fillText(cut[j],x,y+(j-(tot-1)/2)*fs*1.24);if(v){cx.font=`500 ${fs*.88}px ${fam}`;cx.fillText(v,x,y+(ln-(tot-1)/2)*fs*1.24+2)}return}}}
+let fam;const getFam=()=>fam||=getComputedStyle(document.body).fontFamily,DK=matchMedia('(prefers-color-scheme:dark)'),dark=()=>DK.matches;
+/* 도시 이름 */
+const L={},cnt=count(A,'c');cities.sort((a,b)=>(b===CAP)-(a===CAP)||(cnt[b]||0)-(cnt[a]||0)).forEach(c=>{const b=document.createElement('button');b.type='button';if(c!==CAP&&cnt[c]<5)b.className='s';b.onclick=()=>pickCity(c);$('#labels').append(b);L[c]={b,x:0,y:1,e:0,t:'',w:0}});
+const mx=document.createElement('canvas').getContext('2d');
+function texts(){const hot=S.f||S.q||S.s;let moved=0;const v={},n={};
+ A.forEach((a,i)=>{if(a.p===2&&!a.from&&prog(i)>=1)moved++;if(hot&&!fits(a,{...S,c:''}))return;const at=a.p===1||prog(i)>=1?a.c:a.from||CAP;n[at]=(n[at]||0)+1;v[at]=(v[at]||0)+(S.m==='n'?1:a[S.m]||0)});
+ if(S.m==='n'&&!hot)v[CAP]=(v[CAP]||0)+166;
+ for(const c of cities){const l=L[c],val=v[c]||0,s=val?S.m==='n'?String(val):S.m==='h'?man(val):won(val):'',tx=c+(s&&s!=='0억'&&!l.sh&&(c===CAP||cnt[c]>=5||view.k[0]>home*2)?' '+s:'');if(tx!==l.t){l.t=tx;l.b.textContent=tx;mx.font=`700 ${l.b.classList.contains('s')?11.5:13}px ${getFam()}`;l.w=mx.measureText(tx).width+10}
+  l.b.classList.toggle('off',!!hot&&!n[c])}
+ const ro=`174곳 중 <b>${moved}곳</b> 이동`;if($('#ro').innerHTML!==ro)$('#ro').innerHTML=ro}
+function place(){const k=view.k[0],done=[],H=26;for(const c of cities)L[c].sh=false;texts();
+ const cir=cities.filter(c=>c!==CAP||S.m==='n'||t<.9).map(c=>({c,x:sx(nodes[c].x[0]),y:sy(nodes[c].y[0]),r:nodes[c].r[0]*k}));
+ const zones=[...document.querySelectorAll('.intro h1,.intro .lead,.dock,.zoom,.lg')].map(e=>e.getBoundingClientRect()),sr=stage.getBoundingClientRect();for(const z of zones)done.push([z.left-sr.left,z.top-sr.top,z.width,z.height]);if(!NARROW.matches)done.push([box.r,0,w-box.r,h],[0,0,340,h]);const fixed=done.length;
+ for(const c of cities){const l=L[c],q=nodes[c],x=sx(q.x[0]),y=sy(q.y[0]),r=q.r[0]*k;let bs=1e9,b=null;
+  const cand=c===CAP?S.m!=='n'&&t>=1?[[0,0]]:[[0,-1],[0,1]]:[[0,1],[1,0],[-1,0],[0,-1],[.72,.72],[-.72,.72],[.72,-.72],[-.72,-.72],...(cnt[c]>=12?[[0,0]]:[])];
+  const look=()=>{bs=1e9;cand.forEach(([u,v],i)=>[0,7,15,24].forEach(e=>{const px=x+u*(r+e+1+l.w/2),py=y+v*(r+e+H/2-1),bx=px-l.w/2,by=py-H/2;let s=(u||v||c===CAP?i*.7:22)+e*.4-(l.x===u&&l.y===v&&l.e===e?2:0);if(bx<4||bx+l.w>w-4)s+=80;
+   let own=99,oth=99;for(const z of cir){const dx=z.x-clamp(z.x,bx+4,bx+l.w-4),dy=z.y-clamp(z.y,by+4,by+H-4),o=z.r-Math.hypot(dx,dy);if(z.c===c)own=-o;else oth=Math.min(oth,-o);if(o>0)s+=z.c===c?1:16+o*3}
+   // 다른 도시 원에 더 가까우면 그 도시 이름으로 읽힌다
+   if(c!==CAP&&oth<own+3&&oth<14)s+=20;
+   done.forEach((d,j)=>{const ox=Math.min(bx+l.w,d[0]+d[2])-Math.max(bx,d[0]),oy=Math.min(by+H,d[1]+d[3])-Math.max(by,d[1]);if(ox>1&&oy>1)s+=60+Math.min(ox*oy,400)*.2});
+   if(s<bs)bs=s,b=[u,v,e,bx,by]}))};look();
+  // 자리가 좁으면 숫자를 빼고 이름만 둔다
+  if(bs>=16&&l.t!==c&&c!==S.c){l.sh=true;l.t=c;l.b.textContent=c;mx.font=`700 ${l.b.classList.contains('s')?11.5:13}px ${getFam()}`;l.w=mx.measureText(c).width+10;look()}
+  l.x=b[0];l.y=b[1];l.e=b[2];const hide=bs>=(l.b.classList.contains('s')&&!l.b.classList.contains('hid')?15:l.b.classList.contains('s')?13:60)&&c!==S.c;l.b.classList.toggle('hid',hide);l.b.classList.toggle('over',c!==CAP&&!b[0]&&!b[1]);l.b.tabIndex=hide?-1:0;if(!hide)done.push([b[3],b[4],l.w,H]);l.b.setAttribute('aria-pressed',S.c===c)}}
+function moveLabels(){if(!settled||tw)texts();const k=view.k[0];for(const c of cities){const l=L[c],q=nodes[c],r=q.r[0]*k,x=sx(q.x[0])+l.x*(r+l.e+1+l.w/2)-l.w/2,y=sy(q.y[0])+l.y*(r+l.e+10)-13;l.b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}}
+function legend(){const k=view.k[0],m=S.m;$('#k0').innerHTML=m==='n'?'<i class="d"></i>수도권 잔류':'<i class="d u"></i>값 없음';
+ if(m==='n'){$('#szk').textContent='원 하나가 기관 한 곳입니다';return}
+ const all=m==='h'?[[100,'100명'],[500,'500명'],[2000,'2천 명'],[5000,'5천 명'],[20000,'2만 명']]:[[1e4,'100억원'],[1e5,'1천억원'],[1e6,'1조원'],[1e7,'10조원'],[1e8,'100조원']],lim=NARROW.matches?44:62,ok=all.map(([v,s])=>[2*D.k[m]*Math.sqrt(v)*k,s]).filter(a=>a[0]>=6&&a[0]<=lim).slice(-(NARROW.matches?2:3));
+ $('#szk').innerHTML=ok.map(([d,s])=>`<span><i style="width:${d}px;height:${d}px"></i>${s}</span>`).join('')}
+/* 화면 맞추기 */
+function resize(){const r=stage.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;const n=NARROW.matches,lead=$('.lead').getBoundingClientRect().bottom-r.top,d=$('#dock').getBoundingClientRect().top-r.top;
+ box=n?{l:6,r:w-6,t:lead+(w<900?-6:-60),b:d-4}:{l:344,r:w-416,t:18,b:h-18};box.cx=(box.l+box.r)/2;box.cy=(box.t+box.b)/2;
+ const was=home;home=Math.min((box.r-box.l)/W0.w,(box.b-box.t)/W0.h);return was}
+const homeGoal=()=>({x:W0.x+W0.w/2,y:W0.y+W0.h/2,k:home}),limits=()=>[home*.92,home*16];
+function fly(g,snap){Object.assign(goal,g);goal.k=clamp(goal.k,...limits());if(snap||RM.matches){view.x=[goal.x,0];view.y=[goal.y,0];view.k=[goal.k,0]}zoomed();wake()}
+function zoomed(){const z=goal.k>home*1.05;cv.classList.toggle('z',z);const off=Math.hypot(goal.x-W0.x-W0.w/2,goal.y-W0.y-W0.h/2)>20;$('#zh').hidden=!(z||off);$('#zi').disabled=goal.k>=limits()[1]*.99}
+// 주어진 영역이 시트에 가리지 않게 보이는 자리로 옮긴다
+function fitTo(x0,y0,x1,y1,fill){const vis=NARROW.matches&&sheet.open?{l:box.l,r:box.r,t:box.t+22,b:Math.max(box.t+190,innerHeight*.46-8)}:{l:box.l,r:box.r,t:NARROW.matches?box.t:40,b:NARROW.matches?box.b:h-40},k=clamp(Math.min((vis.r-vis.l)/(x1-x0),(vis.b-vis.t)/(y1-y0))*fill,home*(sheet.open&&NARROW.matches?.55:1),home*7);
+ const cxv=(vis.l+vis.r)/2,cyv=(vis.t+vis.b)/2;goal.x=(x0+x1)/2-(cxv-box.cx)/k;goal.y=(y0+y1)/2-(cyv-box.cy)/k;goal.k=k;if(RM.matches){view.x=[goal.x,0];view.y=[goal.y,0];view.k=[k,0]}zoomed();wake()}
+const fitNodes=l=>{const q=l.map(c=>D.layout[S.m].nodes[c]);fitTo(Math.min(...q.map(n=>n.x-n.r)),Math.min(...q.map(n=>n.y-n.r)),Math.max(...q.map(n=>n.x+n.r)),Math.max(...q.map(n=>n.y+n.r)),l.length>1?.8:.62)};
+function reveal(){if(S.a>=0){const o=S.a*P,a=A[S.a],r=Math.max(T[o+4],4);if(a.p===2)fitTo(Math.min(T[o],T[o+2])-r-26,Math.min(T[o+1],T[o+3])-r-18,Math.max(T[o],T[o+2])+r+26,Math.max(T[o+1],T[o+3])+r+18,.92);else fitNodes([a.c])}else if(S.c)fitNodes([S.c]);else if(S.s)fitNodes(cities.filter(c=>D.sido[c]===S.s));else fly(homeGoal())}
+/* 이전 과정 */
+const range=$('#t');function setT(v){t=v;range.value=Math.round(v*1000);range.style.setProperty('--t',v);range.setAttribute('aria-valuetext',v<=0?'지금':v>=1?'이전 뒤':`${Math.round(v*100)}% 이동`)}
+function icon(){$('#pi').setAttribute('d',tw?'M5 4h3.6v12H5zM11.4 4H15v12h-3.6z':t>=1?'M10 3.2a6.8 6.8 0 1 0 6.6 5.1l-2.1.6A4.6 4.6 0 1 1 10 5.4v2.4l4.2-3.5L10 .8z':'M6 3.5v13l10.5-6.5z');$('#play').setAttribute('aria-label',tw?'멈추기':t>=1?'처음부터 다시 재생':'이전 과정 재생')}
+function toT(v,ms=2600){if(RM.matches||ms===0){tw=null;setT(v)}else if(Math.abs(v-t)>.001)tw={from:t,to:v,ms:ms*Math.max(.25,Math.abs(v-t))};icon();wake()}
+range.oninput=()=>{auto=0;tw=null;setT(range.value/1000);icon();wake()};
+$('#play').onclick=()=>{auto=0;if(tw){tw=null;icon();wake();return}if(t>=1)setT(0);toT(1)};document.querySelectorAll('.ends button').forEach(b=>b.onclick=()=>{auto=0;toT(+b.dataset.t,1500)});
+/* 손과 마우스 */
+let drag=null;const pts=new Map(),pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const near=(x,y,slop)=>{let b=-1,d=slop;for(let i=0;i<N;i++){if(CR[i]<.3||X[i*P+5]<.5)continue;const q=Math.hypot(CX[i]-x,CY[i]-y)-CR[i];if(q<d)d=q,b=i}return b};
+const rub=(v,a,b)=>{const m=70/view.k[0],f=o=>o*.55*m/(m+.55*o);return v<a?a-f(a-v):v>b?b+f(v-b):v},LX=[W0.x,W0.x+W0.w],LY=[W0.y,W0.y+W0.h];
+cv.onpointerdown=e=>{if(e.button)return;auto=0;const p=pos(e);pts.set(e.pointerId,p);try{cv.setPointerCapture(e.pointerId)}catch{}
+ // 움직이는 중에 잡으면 지금 자리에서 멈춘다
+ goal.x=view.x[0];goal.y=view.y[0];goal.k=view.k[0];view.x[1]=view.y[1]=view.k[1]=0;
+ drag={type:e.pointerType,x0:p[0],y0:p[1],moved:pts.size>1||!!drag?.moved,h:[[performance.now(),...p]],...base()};wake()};
+function base(){const l=[...pts.values()],n=l.length,mx=l.reduce((s,p)=>s+p[0],0)/n,my=l.reduce((s,p)=>s+p[1],0)/n;return{ax:wx(mx),ay:wy(my),d:n>1?Math.hypot(l[0][0]-l[1][0],l[0][1]-l[1][1]):0,k:view.k[0]}}
+cv.onpointermove=e=>{const p=pos(e);if(!pts.has(e.pointerId)){if(e.pointerType==='mouse'){const i=near(...p,3);if(i!==hover){hover=i;cv.classList.toggle('pt',i>=0);wake()}if(i>=0)tip(A[i],e);else untip()}return}
+ pts.set(e.pointerId,p);if(!drag)return;const l=[...pts.values()],n=l.length;if(!drag.moved&&Math.hypot(p[0]-drag.x0,p[1]-drag.y0)<(drag.type==='mouse'?4:9))return;if(!drag.moved){drag.moved=true;Object.assign(drag,base())}untip();
+ // 손가락 하나로 전국 화면을 밀면 페이지가 움직이게 둔다
+ if(drag.type!=='mouse'&&n<2&&!cv.classList.contains('z'))return;cv.classList.add('drag');
+ const X0=l.reduce((s,q)=>s+q[0],0)/n,Y0=l.reduce((s,q)=>s+q[1],0)/n;if(n>1&&drag.d)view.k[0]=clamp(drag.k*Math.hypot(l[0][0]-l[1][0],l[0][1]-l[1][1])/drag.d,limits()[0]*.8,limits()[1]*1.15);
+ view.x[0]=rub(drag.ax-(X0-box.cx)/view.k[0],...LX);view.y[0]=rub(drag.ay-(Y0-box.cy)/view.k[0],...LY);drag.h.push([performance.now(),X0,Y0]);if(drag.h.length>6)drag.h.shift()};
+const up=e=>{if(!pts.delete(e.pointerId)||!drag)return;if(pts.size){Object.assign(drag,base(),{moved:true,h:[]});return}
+ const g=drag,p=pos(e);drag=null;cv.classList.remove('drag');goal.k=clamp(view.k[0],...limits());goal.x=view.x[0];goal.y=view.y[0];
+ if(g.moved){const a=g.h[0],b=g.h.at(-1);if(a&&b&&b[0]-a[0]>8&&performance.now()-b[0]<60&&!RM.matches){const q=(b[0]-a[0])/1000,vx=-(b[1]-a[1])/q/view.k[0],vy=-(b[2]-a[2])/q/view.k[0];goal.x+=vx*.16;goal.y+=vy*.16;view.x[1]=vx;view.y[1]=vy}
+  goal.x=clamp(goal.x,...LX);goal.y=clamp(goal.y,...LY)}
+ else if(e.type==='pointerup')tap(...p,g.type);zoomed();wake()};cv.onpointerup=cv.onpointercancel=up;cv.onpointerleave=()=>{untip();if(hover>=0){hover=-1;wake()}};
+function tap(x,y,type){const i=near(x,y,type==='mouse'?4:12);if(i<0){if(S.a>=0||S.c)clear();return}
+ if(type!=='mouse'&&CR[i]<9&&view.k[0]<home*2.2){const a=A[i],c=a.p===1||PR[i]>=1?a.c:a.from||CAP;pickCity(c,true);return}pick(i,NARROW.matches)}
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();auto=0;const p=pos(e),ax=wx(p[0]),ay=wy(p[1]),k=clamp(view.k[0]*Math.exp(-e.deltaY*.01),...limits());view.k=[k,0];view.x=[clamp(ax-(p[0]-box.cx)/k,...LX),0];view.y=[clamp(ay-(p[1]-box.cy)/k,...LY),0];Object.assign(goal,{x:view.x[0],y:view.y[0],k});zoomed();wake()},{passive:false});
+const by=f=>()=>{auto=0;fly({x:goal.x,y:goal.y,k:goal.k*f})};$('#zi').onclick=by(1.8);$('#zo').onclick=()=>{auto=0;goal.k/1.8<=home*1.05?fly(homeGoal()):by(1/1.8)()};$('#zh').onclick=()=>{const f=document.activeElement===$('#zh');fly(homeGoal());if(f)$('#zi').focus()};
+const tp=$('#tip');function tip(a,e){tp.innerHTML=`<b>${a.n}</b><br>${a.p===2?(a.from||CAP)+'에서 '+a.c+'으로'.replace('으로',ro(a.c)):'1차, '+a.c}${vals(a)?'<br>'+vals(a):''}`;tp.style.opacity=1;const r=tp.getBoundingClientRect();tp.style.transform=`translate(${Math.min(e.clientX+14,innerWidth-r.width-8)}px,${e.clientY+18+r.height>innerHeight?e.clientY-r.height-10:e.clientY+18}px)`}const untip=()=>tp.style.opacity=0;
+const ro=c=>{const n=(c.charCodeAt(c.length-1)-44032)%28;return n===0||n===8?'로':'으로'},vals=a=>[a.h&&ppl(a.h),a.b&&won(a.b)+'원'].filter(Boolean).join(', ');
+/* ---------- 시트(좁은 화면) ---------- */
+const pn=$('#panel'),sheet={open:false,y:[0,0],to:0,raf:0,h:0};
+const snaps=()=>{sheet.h=pn.offsetHeight;return{full:0,half:Math.max(0,sheet.h-innerHeight*.54),off:sheet.h+10}};
+function mode(){if(NARROW.matches){if(!sheet.open){pn.inert=true;pn.classList.remove('on');pn.style.transform=''}}else{pn.inert=false;pn.classList.remove('on');pn.style.transform='';sheet.open=false}$('#find').setAttribute('aria-expanded',sheet.open)}
+function slide(to,v){sheet.to=to;if(v!=null)sheet.y[1]=v;if(RM.matches){sheet.y=[to,0];pn.style.transform=`translateY(${to}px)`;if(!sheet.open)mode();return}let l=0;cancelAnimationFrame(sheet.raf);const f=n=>{const dt=l?Math.min((n-l)/1000,.04):.016;l=n;const e=spring(sheet.y,sheet.to,17,dt);if(e<.5){sheet.y=[sheet.to,0];if(!sheet.open)mode()}else sheet.raf=requestAnimationFrame(f);pn.style.transform=sheet.open||e>=.5?`translateY(${sheet.y[0]}px)`:''};sheet.raf=requestAnimationFrame(f)}
+function openSheet(at='half'){if(!NARROW.matches)return;const s=snaps();if(!sheet.open){if(!pn.classList.contains('on'))sheet.y=[s.off,0];sheet.open=true;pn.inert=false;pn.classList.add('on');slide(s[at])}else if(at==='full')slide(s.full);$('#find').setAttribute('aria-expanded',true)}
+function closeSheet(v,refocus){if(!sheet.open)return;sheet.open=false;pn.inert=true;$('#find').setAttribute('aria-expanded',false);slide(snaps().off,v);if(refocus)$('#find').focus({preventScroll:true});if(S.a>=0||S.c||S.s)reveal()}
+{let g=null;const gr=$('#grip');gr.onpointerdown=e=>{if(e.target.closest('button')||g)return;gr.setPointerCapture(e.pointerId);cancelAnimationFrame(sheet.raf);g={id:e.pointerId,o:e.clientY-sheet.y[0],h:[[performance.now(),e.clientY]]}};
+gr.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;let y=e.clientY-g.o;if(y<0)y=y*.55*200/(200-.55*y);sheet.y=[y,0];pn.style.transform=`translateY(${y}px)`;g.h.push([performance.now(),e.clientY]);if(g.h.length>6)g.h.shift()};
+gr.onpointerup=gr.onpointercancel=e=>{if(!g||e.pointerId!==g.id)return;const a=g.h[0],b=g.h.at(-1),v=b[0]-a[0]>8&&performance.now()-b[0]<70?(b[1]-a[1])/(b[0]-a[0])*1000:0;g=null;const s=snaps(),end=sheet.y[0]+v*.2,k=['full','half','off'].reduce((m,q)=>Math.abs(s[q]-end)<Math.abs(s[m]-end)?q:m,'full');k==='off'?closeSheet(v):slide(s[k],v)}}
+$('#find').onclick=()=>{auto=0;if(sheet.open)return closeSheet();openSheet('full');$('#q').focus({preventScroll:true})};$('#close').onclick=()=>closeSheet(null,true);
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(sheet.open)closeSheet(null,true);else if(S.a>=0||S.c||S.f||S.q||S.s)clear()});
+new IntersectionObserver(e=>{if(!e[0].isIntersecting)closeSheet()},{threshold:0}).observe(stage);
+/* ---------- 목록 ---------- */
+const rank=(a,k)=>1+A.filter(b=>b.p===a.p&&b[k]>a[k]).length,known=(p,k)=>A.filter(a=>a.p===p&&a[k]).length;
+function card(){const a=A[S.a];$('#card').innerHTML=a?`<div class="ag"><h2>${a.n}</h2><p>${a.now?`지금 이름은 ${a.now}입니다. `:''}${a.p===2?`${a.from||CAP}에서 ${a.c}${ro(a.c)} 옮길 예정입니다.`:`1차 때 ${a.c}${ro(a.c)} 옮겼습니다.`}</p><dl><dt>인원</dt><dd>${a.h?`<b>${ppl(a.h)}</b> <span>${a.p}차 ${known(a.p,'h')}곳 중 ${rank(a,'h')}위</span>`:'<span>ALIO에 값이 없습니다</span>'}</dd><dt>예산</dt><dd>${a.b?`<b>${won(a.b)}원</b> <span>${a.p}차 ${known(a.p,'b')}곳 중 ${rank(a,'b')}위</span>`:'<span>ALIO에 값이 없습니다</span>'}</dd><dt>분야</dt><dd>${a.f}</dd></dl></div>`:''}
+function list(){press($('#fc'),S.f);press($('#md'),S.m);const l=A.filter(a=>fits(a)),p=[0,l.filter(a=>a.p===1),l.filter(a=>a.p===2)],any=S.c||S.f||S.q||S.s;
+ let ph=S.q?'0':S.ph;if(ph!=='0'&&!p[ph].length&&l.length)ph=ph==='2'?'1':'2';press($('#ph'),ph);$('#ph').querySelectorAll('button').forEach(b=>{const n=b.dataset.v==='0'?l.length:p[b.dataset.v].length;b.textContent=(b.dataset.v==='0'?'모두':b.dataset.v+'차')+' '+n;b.disabled=!n});$('#ph').hidden=!l.length;$('#ph').style.display=l.length?'':'none';
+ $('#pt').textContent=S.q?`검색 결과 ${l.length}곳`:[S.c||S.s,S.f].filter(Boolean).join(' ')||'전체 기관';$('#all').hidden=!(any||S.a>=0);
+ const shown=ph==='0'?l:p[ph],k=S.m==='b'?'b':'h',o=k==='h'?'b':'h',hn=shown.filter(a=>a.h).length,bn=shown.filter(a=>a.b).length;
+ $('#ps').textContent=shown.length?(hn?`정원 ${ppl(sum(shown,'h'))}(${hn}곳), 예산 ${bn?won(sum(shown,'b'))+'원':'값 없음'}${bn?`(${bn}곳)`:''}. 값이 확인된 곳만 더했습니다.`:'ALIO에 인원과 예산이 없는 기관입니다.')+(S.c===CAP&&!S.f?' 이전 뒤 수도권에는 166곳이 남습니다.':''):'맞는 기관이 없습니다. 이름을 줄이거나 초성으로 찾아 보세요.';
+ $('#pl').innerHTML=[...shown].sort((a,b)=>(b[k]||0)-(a[k]||0)||a.n.localeCompare(b.n)).map(a=>`<li><button type="button" data-i="${a.i}" aria-pressed="${a.i===S.a}"><span class="n">${a.n}</span><span class="v">${a[k]?big[k](a[k]):'값 없음'}</span><small><i class="d p${a.p}"></i>${a.p}차, ${a.c}, ${a.f}</small><span class="w">${a[o]?big[o](a[o]):''}</span></button></li>`).join('')}
+function sync(o={}){card();list();target();if(!o.keep)$('#body').scrollTop=0;if(o.move!==false)reveal();if(settled)place();
+ const u=new URLSearchParams();if(S.m!=='h')u.set('m',S.m);for(const k of['c','s','f'])if(S[k])u.set(k,S[k]);if(S.a>=0)u.set('a',A[S.a].p+A[S.a].n);history.replaceState(null,'',u.size?'#'+u:location.pathname+location.search)}
+function pick(i,move=true){auto=0;S.a=i;if(A[i].p===2&&t<1)toT(1,1500);openSheet();sync({move})}
+function pickCity(c,only){auto=0;const off=S.c===c&&S.a<0&&!only;S.a=-1;S.s='';if(S.q)S.q=$('#q').value='';S.c=off?'':c;if(off)closeSheet();else openSheet();sync()}
+function clear(){Object.assign(S,{f:'',c:'',s:'',q:'',a:-1});$('#q').value='';closeSheet();sync()}
+$('#pl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(sheet.open)slide(snaps().half);pick(+b.dataset.i);$('#pl').querySelector(`[data-i="${b.dataset.i}"]`)?.focus({preventScroll:true})};
+$('#all').onclick=()=>{Object.assign(S,{f:'',c:'',s:'',q:'',a:-1});$('#q').value='';sync();$('#q').focus({preventScroll:true})};
+$('#fc').innerHTML=['',...F].map(f=>`<button type="button" data-v="${f}">${f||'모든 분야'}</button>`).join('');
+const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b.dataset.v,b)});
+on('#fc',(v,b)=>{auto=0;S.f=S.f===v?'':v;S.a=-1;sync({move:!!(S.c||S.s)});b.scrollIntoView({inline:'center',block:'nearest'})});on('#md',v=>{if(S.m===v)return;S.m=v;sync({keep:true,move:!!(S.c||S.s||S.a>=0)})});on('#ph',v=>{S.ph=v;list()});
+$('#q').oninput=e=>{auto=0;S.q=norm(e.target.value);S.c=S.s=S.f='';S.a=-1;if(S.q&&t<1)toT(1,1500);sync({move:false});if(goal.k>home*1.05)fly(homeGoal())};$('#q').onkeydown=e=>{if(e.key==='Enter'){const b=$('#pl button');if(b){b.click();$('#q').blur()}}};
+function toStage(){stage.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}
+/* ---------- 분석 ---------- */
+let hp=2;const share=p=>{const l=A.filter(a=>a.p===p);return Math.round(SIDO.reduce((s,r)=>s+Math.max(0,...Object.values(count(l.filter(a=>a.s===r),'f'))),0)/l.length*100)};
+$('#h-heat').textContent=`2차는 비슷한 기관끼리 더 모았습니다. 지역별 최다 분야 비중이 ${share(1)}%에서 ${share(2)}%로 올랐습니다`;
+function heat(){press($('#hp'),hp);const l=A.filter(a=>!hp||a.p===hp),m={};l.forEach(a=>m[a.s+a.f]=(m[a.s+a.f]||0)+1);const mxv=Math.max(...Object.values(m)),col=hp===2?'--p2':hp===1?'--p1':'--sub',top=s=>{const v=F.map(f=>m[s+f]||0),x=Math.max(...v);return x?v.indexOf(x)-x/100:99},rows=[...SIDO].sort((a,b)=>top(a)-top(b));
+ $('#heat').innerHTML=`<thead><tr><td></td>${F.map(f=>`<th scope="col">${f.replace('·','·<wbr>')}</th>`).join('')}<th scope="col">계</th></tr></thead><tbody>${rows.map(s=>`<tr><th scope="row">${s}</th>${F.map(f=>{const v=m[s+f]||0,q=v/mxv;return v?`<td><button type="button" style="background:color-mix(in srgb,var(${col}) ${(8+q*52).toFixed()}%,var(--bg));font-weight:${q>.5?750:500}" aria-label="${s} ${f} ${v}곳, 지도에서 보기" data-s="${s}" data-f="${f}">${v}</button></td>`:'<td class="z">0</td>'}).join('')}<td><b>${l.filter(a=>a.s===s).length}</b></td></tr>`).join('')}</tbody>`}
+on('#hp',v=>{hp=+v;heat()});on('#heat',(v,b)=>{Object.assign(S,{f:b.dataset.f,s:b.dataset.s,c:'',q:'',a:-1,ph:String(hp)});$('#q').value='';auto=0;toT(hp===1?t:1,0);toStage();openSheet();sync()});heat();
+let rm='h';const RT={h:['2차 기관의 정원은 경북이 가장 많습니다','시도별 기관 정원, 2차가 많은 순입니다. 경북은 한국도로공사서비스와 우체국시설관리단처럼 전국에서 일하는 인력이 큰 몫을 차지합니다.'],b:['2차 예산의 절반은 세종으로 갑니다','시도별 기관 예산, 2차가 많은 순입니다. 세종 31조원 가운데 27조원은 예금보험공사 한 곳의 지출입니다.'],n:['두 번을 합치면 세종이 46곳으로 가장 많습니다','시도별 배치 기관 수, 누계가 많은 순입니다. 1차에는 혁신도시 밖 개별이전 22곳이 들어 있습니다.']};
+function bars(){press($('#rm'),rm);$('#h-rb').textContent=RT[rm][0];$('#d-rb').textContent=RT[rm][1];const n=rm==='n',f=(s,p)=>{const l=A.filter(a=>a.s===s&&a.p===p);return n?l.length:sum(l,rm)},R=SIDO.map(s=>[s,f(s,1),f(s,2)]).sort((a,b)=>n?b[1]+b[2]-a[1]-a[2]:b[2]-a[2]),u=rm==='h'?v=>man(v)+'명':v=>won(v)+'원',mxv=n?46:Math.max(...R.flatMap(q=>[q[1],q[2]])),bar=(v,c)=>v?`<span style="width:${v/mxv*100}%;background:var(${c})"></span>`:'';
+ $('#rb').innerHTML=R.map(([s,a,b])=>`<button type="button" class="br" data-s="${s}" aria-label="${s}, 2차 ${n?b+'곳':u(b)}, 1차 ${a?n?a+'곳':u(a):'없음'}, 지도에서 보기"><b>${s}</b>${n?`<span class="t">${bar(b,'--p2')}${bar(a,'--p1')}</span><em>${b}+${a}=${a+b}</em>`:`<span><span class="t th">${bar(b,'--p2')}</span><span class="t th">${bar(a,'--p1')}</span></span><em>${u(b)}<br>${a?u(a):'없음'}</em>`}</button>`).join('')}
+on('#rm',v=>{rm=v;bars()});on('#rb',(v,b)=>{Object.assign(S,{f:'',s:b.dataset.s,c:'',q:'',a:-1,m:rm,ph:'2'});$('#q').value='';auto=0;toT(1,0);toStage();openSheet();sync()});bars();
+let SP=[];function scat(){const el=$('#sc'),W=Math.max(300,el.clientWidth),H=W<600?440:520,l=50,b=34,l2=A.filter(a=>a.p===2&&a.h&&a.b),X=v=>l+(Math.log10(v)-1.4)/2.45*(W-l-14),Y=v=>H-b-(Math.log10(v)-3.6)/4*(H-b-12);SP=l2.map(a=>[X(a.h),Y(a.b),a.i]);
+ const lb=W<600?['예금보험공사','한국도로공사서비스','한국마사회','대한무역투자진흥공사','한국원산지정보원']:['예금보험공사','서민금융진흥원','한국지역난방공사','한국도로공사서비스','한국마사회','우체국시설관리단','대한무역투자진흥공사','한국원산지정보원','과학기술사업화진흥원','한국해외인프라도시개발지원공사'];
+ el.innerHTML=`<svg class="sc" viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="2차 대상 127곳의 인원과 예산. 예산은 예금보험공사 27조원, 인원은 한국도로공사서비스 5,244명이 가장 큽니다. 기관별 값은 위쪽 기관 목록에 있습니다.">${[[1e4,'100억'],[1e5,'1천억'],[1e6,'1조'],[1e7,'10조']].map(([v,s])=>`<line x1="${l}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${s}</text>`).join('')}${[[100,'100명'],[1000,'1천 명'],[5000,'5천 명']].map(([v,s])=>`<line y1="12" y2="${H-b}" x1="${X(v)}" x2="${X(v)}"/><text x="${X(v)}" y="${H-b+22}" text-anchor="middle">${s}</text>`).join('')}${SP.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill-opacity=".85"/>`).join('')}<circle id="sh" r="8" cx="-999" cy="0" style="fill:none;stroke:var(--ink);stroke-width:2"/>${l2.filter(a=>lb.includes(a.n)).map(a=>{const e=X(a.h)>W*.6;return`<text class="nm" x="${X(a.h)+(e?-10:10)}" y="${Y(a.b)+4}" text-anchor="${e?'end':'start'}">${a.n}</text>`}).join('')}</svg>`;
+ const at=e=>{const r=el.firstChild.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let m=26,q=null;for(const p of SP){const d=Math.hypot(p[0]-x,p[1]-y);if(d<m)m=d,q=p}return q};
+ el.onpointermove=e=>{if(e.pointerType!=='mouse')return;const p=at(e),s=$('#sh');s.setAttribute('cx',p?p[0]:-999);s.setAttribute('cy',p?p[1]:0);p?tip(A[p[2]],e):untip()};el.onpointerleave=()=>{untip();$('#sh').setAttribute('cx',-999)};el.onclick=e=>{const p=at(e);if(!p)return;untip();Object.assign(S,{f:'',s:'',c:'',q:''});$('#q').value='';toStage();pick(p[2])}}
+$('#pb').innerHTML=[['전남광주',6923],['개별이전',6263],['강원',6118],['경북',5561],['전북',5300],['경남',4080],['세종',4073],['부산',3262],['울산',3179],['대구',3122],['충북',3116],['제주',703]].map(([s,v])=>`<div class="br"><b>${s}</b><div class="t"><span style="width:${v/6923*100}%;background:var(--p1)"></span></div><em>${v.toLocaleString()}</em></div>`).join('');
+$('#sb').innerHTML=[['수도권 시설을 관리·운영',52,'인천국제공항공사, 국립중앙박물관, 한국방송공사'],['경제수도 서울 육성에 필요',18,'산업은행·수출입은행·기업은행과 자회사, 금융감독원, 한국무역보험공사'],['학생·환자가 있는 학교·병원',16,'서울대, 인천대, 국립중앙의료원, 국립암센터'],['이용자 접근성을 고려',10,'한국장애인고용공단, 대한장애인체육회'],['민간 자율성이 높거나 공적 기능이 제한적',8,'한국생산성본부, 한국정보통신기술협회'],['수도권 폐기물 매립지에 위치',4,'한국환경공단, 국립환경과학원'],['법령상 이전 대상이 아님',58,'중소기업중앙회, 극지연구소']].map(([s,v,x])=>`<div class="br w"><b>${s}</b><div class="t"><span style="width:${v/58*100}%;background:var(--stay)"></span></div><em>${v}곳</em><small>${x}</small></div>`).join('');
+/* ---------- 시작 ---------- */
+let auto=1;colors();{const u=new URLSearchParams(location.hash.slice(1));if('hbn'.includes(u.get('m')||'-'))S.m=u.get('m');const c=u.get('c'),s=u.get('s'),f=u.get('f'),a=u.get('a');if(nodes[c])S.c=c;if(SIDO.includes(s))S.s=s;if(F.includes(f))S.f=f;if(a)S.a=A.findIndex(q=>q.p+q.n===a);if(S.c||S.s||S.f||S.a>=0)auto=0}
+resize();setT(auto?0:1);mode();target(true);fly(homeGoal(),true);card();list();icon();paint();place();moveLabels();legend();scat();if(!auto){if(S.c||S.a>=0||S.s)openSheet();sync()}
+let rz,ow=innerWidth;new ResizeObserver(()=>{const wide=Math.abs(innerWidth-ow)>1,was=resize(),z=goal.k/was;ow=innerWidth;mode();if(sheet.open)slide(snaps().half);if(z<1.05&&!S.c&&!S.s&&S.a<0)fly(homeGoal(),true);else{goal.k=view.k[0]=home*z;wake()}paint();wake();if(wide){clearTimeout(rz);rz=setTimeout(scat,120)}}).observe(stage);
+DK.addEventListener('change',()=>{colors();wake()});document.fonts?.ready.then(()=>{cities.forEach(c=>L[c].t='');wake()});
+// 처음 한 번 이전 과정을 보여 준다. 먼저 손대면 멈춘다
+if(auto)setTimeout(()=>{if(auto&&t===0)toT(1)},900);
+window.__map={S,view,goal,get t(){return t},home:()=>home,at:i=>[CX[i],CY[i],CR[i]],get settled(){return settled},sheet};
+})();
