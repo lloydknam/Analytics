@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CO₂ 지구본 1850~2025 · Analytics</title>
-<meta name="description" content="1850년부터 2025년까지 나라별 이산화탄소 배출량을 돌려 보는 지구본에 기둥과 점으로 그렸어요.">
+<meta name="description" content="1850년부터 2025년까지 나라별 이산화탄소 배출량을 돌려 보는 지구본에 원뿔과 점으로 그렸어요.">
 <link rel="icon" href="assets/favicon.svg"><meta name="theme-color" content="#E7EEF0">
 <style>
 @font-face{font-family:Num;src:url(fonts/num.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Txt;src:url(fonts/txt.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{--sky:#E7EEF0;--ink:#17262D;--sub:#47595F;--line:#C3D0D4;--rust:#A8431F;--soot:#2B3A40;--paper:#F5F8F8}
+:root{--sky:#E7EEF0;--ink:#17262D;--sub:#47595F;--line:#C3D0D4;--rust:#A30D12;--soot:#2B3A40;--paper:#F5F8F8}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--sky);color:var(--ink);font-family:Txt,system-ui,sans-serif;font-size:15px;line-height:1.5;word-break:keep-all;-webkit-tap-highlight-color:transparent}
 button,select{font:inherit;color:inherit;touch-action:manipulation}
@@ -46,7 +46,7 @@ h2{font-size:16px;margin:0 0 6px;font-weight:700}
 #rank{position:relative;height:310px}
 .row{position:absolute;left:0;right:0;top:0;height:29px;display:grid;grid-template-columns:20px 92px 1fr;gap:6px;align-items:center;border:0;background:none;padding:0;text-align:left;cursor:pointer;font-size:14px;will-change:transform}
 .row .r{color:var(--sub);font-size:15px}.row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .b{display:flex;align-items:center;gap:6px;min-width:0}.row .b i{display:block;height:15px;background:#C26A42;border-radius:0 3px 3px 0;min-width:1px;flex:none}
+.row .b{display:flex;align-items:center;gap:6px;min-width:0}.row .b i{display:block;height:15px;background:#B3151A;border-radius:0 3px 3px 0;min-width:1px;flex:none}
 .row .v{font-size:15px;white-space:nowrap}
 .row[aria-pressed=true] .n{font-weight:750;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.row[aria-pressed=true] .b i{background:#0A5F8C}
 .card{border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}
@@ -67,9 +67,9 @@ footer{grid-column:1/-1;margin-top:22px;text-align:center}footer img{width:min(3
 </style></head><body>
 <main>
 <header><a class="back" href="../">← Analytics</a><h1>나라별 CO₂ 배출, 지구본으로 보는 175년</h1>
-<p>기둥과 연기는 그해 나라별 배출량, 떠다니는 점은 지금까지 쌓인 배출량이에요. 지구본을 돌리고 나라를 눌러 보세요.</p></header>
+<p>원뿔과 연기는 그해 나라별 배출량, 떠다니는 점은 지금까지 쌓인 배출량이에요. 지구본을 돌리고 나라를 눌러 보세요.</p></header>
 <section class="stage" aria-label="CO₂ 지구본">
- <canvas id="globe" role="img" aria-label="나라별 CO₂ 배출량을 기둥 높이로 나타낸 지구본. 같은 값은 순위와 아래 표에서 볼 수 있어요."></canvas>
+ <canvas id="globe" role="img" aria-label="나라별 CO₂ 배출량을 원뿔 높이로 나타낸 지구본. 같은 값은 순위와 아래 표에서 볼 수 있어요."></canvas>
  <div class="clock"><div id="year" class="num">1850</div><div id="wtot"></div></div>
  <div class="opt"><button id="spn" aria-pressed="true" aria-label="재생 뒤 자동 회전">회전</button><button id="smk" aria-pressed="true" aria-label="연기 보이기">연기</button></div><div class="zoom"><button id="zi" aria-label="확대">+</button><button id="zo" aria-label="축소">−</button></div>
  <div id="story" aria-live="polite"></div>
@@ -91,11 +91,12 @@ footer{grid-column:1/-1;margin-top:22px;text-align:center}footer img{width:min(3
 <li>생산한 곳 기준이라 수출품을 만들며 나온 배출은 만든 나라에 잡혀요. 세계 합계에는 국제 항공·해운이 들어가지만 나라별 값에는 없어요.</li>
 <li>과거 값은 지금 국경에 맞춰 나눈 추정치예요. 옛 소련 배출은 러시아·우크라이나 등으로 나뉘어 있어요. 1850년 이전 누적은 1750년부터 더했어요.</li>
 <li>재생할 때 1940년 이전은 배출이 적어 조금 빠르게 넘어가요.</li>
+<li>원뿔은 높이로 비교해 주세요. 높이는 값에 정비례하고, 굵기도 값이 클수록 굵어지지만 정비례는 아니에요.</li>
 <li>연기는 어느 지표를 골라도 그해 배출량을 나타내고, 배출이 많을수록 크게 퍼져요. 실제 바람이나 확산을 계산한 것은 아니에요.</li>
 <li>점은 배출한 총량을 나타내요. 실제로는 절반가량을 바다와 숲이 흡수하므로 지금 대기에 남은 양과는 달라요. 점의 위치에도 뜻은 없어요.</li>
-<li>1인당 지표는 그해 인구 100만 명 이상인 나라만 기둥과 순위에 넣었고, 기둥은 50톤에서 잘랐어요. 1991년 쿠웨이트(365톤)는 걸프전 유전 화재 때문이에요.</li></ul>
+<li>1인당 지표는 그해 인구 100만 명 이상인 나라만 원뿔과 순위에 넣었고, 원뿔은 50톤에서 잘랐어요. 1991년 쿠웨이트(365톤)는 걸프전 유전 화재 때문이에요.</li></ul>
 <p>자료: <a href="https://github.com/owid/co2-data">Our World in Data</a>, Global Carbon Project 「Global Carbon Budget 2026」(2026년 11월 반영). 지도: Natural Earth. 국경 표시는 원자료를 따랐고 특정 입장을 뜻하지 않아요.</p></section>
 <footer><a href="https://github.com/lloydknam"><img src="assets/lockup-light.svg" alt="LLOYD'S BALCONY LAB* · with claude · GitHub(@lloydknam)"></a><p>*아직 실험 중</p></footer>
 </main><div id="tip" class="num"></div>
-<script src="vendor/geo.js"></script><script src="data/data.js"></script><script src="app.js?v=3"></script>
+<script src="vendor/geo.js"></script><script src="data/data.js"></script><script src="app.js?v=4"></script>
 </body></html>
