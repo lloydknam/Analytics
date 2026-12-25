@@ -13,7 +13,7 @@ C.forEach(c=>{byK[c.k]=c;c.v=vec(...c.c);const o=c.s-Y0;c.E=new Float64Array(N+1
  for(let q=0;q<g;q++)dots.push({c,y:-99});
  for(let i=0;i<=N;i++){if(i>=o){c.E[i]=c.e[i-o]/100;c.P[i]=c.p[i-o]/1000}
   const u0=u;u+=c.E[i];c.U[i]=i>=o?u:0;const g1=Math.floor(u/1000);for(let q=g+1;q<=g1;q++)dots.push({c,y:i-1+(q*1000-u0)/(u-u0)});g=g1}});
-dots.forEach(d=>{const z=2*rnd()-1,a=2*Math.PI*rnd(),s=Math.sqrt(1-z*z);d.v=[s*Math.cos(a),s*Math.sin(a),z];d.r=1.1+.3*rnd()});
+dots.forEach(d=>{const z=2*rnd()-1,a=2*Math.PI*rnd(),s=Math.sqrt(1-z*z);d.v=[s*Math.cos(a),s*Math.sin(a),z];d.r=1.08+.16*rnd()});
 const val=(c,m,i)=>m===0?c.E[i]:m===2?c.U[i]:c.P[i]>0?c.E[i]/c.P[i]:0;
 const at=(c,m,t)=>{const i=Math.min(N,Math.floor(t)),j=Math.min(N,i+1),a=val(c,m,i);return a+(val(c,m,j)-a)*(t-i)};
 const okPop=(c,t)=>c.P[Math.round(t)]>=1;
@@ -32,7 +32,7 @@ for(let i=1;i<=N;i++){const k=C.filter(c=>c.E[i]>byK.KOR.E[i]).length+1;if(k<=10
 story.push([N,`한 해 ${mass(D.w[N])}, 지금까지 ${mass(D.wu[N])}`]);story.sort((a,b)=>a[0]-b[0]);
 // ---- 상태
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const S={t:reduce?N:0,m:0,play:!reduce,sp:1,sel:'KOR',tour:true,lon:0,lat:18,z:1,hv:null};
+const S={t:reduce?N:0,m:0,play:!reduce,sp:1,sel:'KOR',tour:true,lon:0,lat:18,z:1,hv:null,smoke:true};
 // 재생 중 시점: 배출 중심이 옮겨 간 길을 따라간다 (기둥이 옆으로 서 보이게 비스듬히)
 const TOUR=[[0,30,6],[25,10,6],[42,-45,4],[75,-55,3],[105,-52,3],[125,-15,3],[143,40,2],[160,64,2],[175,78,2]];
 const tour=t=>{let i=0;while(i<TOUR.length-2&&t>TOUR[i+1][0])i++;const a=TOUR[i],b=TOUR[i+1];let k=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));k=k*k*(3-2*k);return[a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]};
@@ -44,7 +44,19 @@ function size(){const d=Math.min(2,devicePixelRatio||1);for(const c of[cv,$('#ar
 function axes(){const lo=S.lon*R,la=S.lat*R,cl=Math.cos(lo),sl=Math.sin(lo),cp=Math.cos(la),sp=Math.sin(la);ax=[[-sl,cl,0],[-sp*cl,-sp*sl,cp],[cp*cl,cp*sl,sp]]}
 const P=(v,r)=>[cx+K*r*(v[0]*ax[0][0]+v[1]*ax[0][1]),cy-K*r*(v[0]*ax[1][0]+v[1]*ax[1][1]+v[2]*ax[1][2]),v[0]*ax[2][0]+v[1]*ax[2][1]+v[2]*ax[2][2]];
 const cls=(v,m)=>{let i=0;while(i<4&&v>=M[m].cut[i])i++;return i};
-const hgt=(v,m)=>Math.min(1,v/M[m].max)*.95;
+const hgt=(v,m)=>Math.min(1,v/M[m].max)*.72;
+// ---- 연기: 기둥 끝에서 피어오른다. 퍼진 넓이가 그해 배출량에 비례 (지표를 바꿔도 연기는 그해 배출)
+const puff=rgb=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');
+ for(let i=0;i<15;i++){const a=i*2.4,d=i?6+i*1.35:0,q=48+Math.cos(a)*d,w=48+Math.sin(a)*d,l=x.createRadialGradient(q,w,0,q,w,21);l.addColorStop(0,`rgba(${rgb},.2)`);l.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=l;x.fillRect(0,0,96,96)}return c};
+const PUFF=puff('58,56,56'),PUFFS=puff('10,95,140');let clock=2;
+C.forEach((c,i)=>{c.ph=(i*.618)%1;const[x,y]=c.v,l=Math.hypot(x,y)||1;c.east=[-y/l,x/l,0]});
+function smoke(L,front){if(!S.smoke)return;for(const o of L){const c=o.c,e=at(c,0,S.t),R0=K*.21*Math.sqrt(e/12500);if(R0<1.1)continue;
+  const n=Math.round(Math.min(18,6+R0*.45)),life=3.2+R0/K*9,im=c.k===S.sel?PUFFS:PUFF;
+  for(let k=0;k<n;k++){const u=clock/life+k/n+c.ph,p=u-Math.floor(u),id=(Math.floor(u)*7+k*13)%17/17-.5,sw=Math.sin(p*5+k*2.1+clock*.5)*.02*p,
+    dr=(.1*p+.2*p*p)*(.45+R0/K*1.5)+sw+id*.05*p,v=[c.v[0]+c.east[0]*dr,c.v[1]+c.east[1]*dr,c.v[2]+id*.07*p],l=Math.hypot(...v),q=P(v.map(a=>a/l),1+o.h+(.06+R0/K*1.05)*p**.8);
+   if((q[2]>=0)!==front)continue;const z=R0*(.3+1.15*p);g.globalAlpha=Math.min(1,p*7)*(1-p)**1.25*.85;g.drawImage(im,q[0]-z,q[1]-z,z*2,z*2)}}g.globalAlpha=1}
+// 땅은 시점과 색이 그대로면 다시 그리지 않고 붙인다
+const mid=document.createElement('canvas'),mg=mid.getContext('2d');let mkey='';
 let tips=[];
 function drawDots(front){const size=Math.max(1.5,K/170);
  for(const s of[0,1]){g.fillStyle=s?SEL:'#2B3A40';g.globalAlpha=s?(front?.95:.55):(front?.42:.24);
@@ -54,22 +66,26 @@ function drawDots(front){const size=Math.max(1.5,K/170);
 function spike(o){const{c,h}=o,a=P(c.v,1),b=P(c.v,1+h),w=Math.max(1.7,K*.017);let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy);
  const nx=l>.01?-dy/l*w:w,ny=l>.01?dx/l*w:0;g.beginPath();g.moveTo(a[0]-nx,a[1]-ny);g.lineTo(b[0]-nx*.4,b[1]-ny*.4);g.lineTo(b[0]+nx*.4,b[1]+ny*.4);g.lineTo(a[0]+nx,a[1]+ny);
  g.arc(a[0],a[1],w,Math.atan2(ny,nx),Math.atan2(ny,nx)+Math.PI);g.closePath();g.fillStyle=c.k===S.sel?SEL:'#5C1A0A';g.fill();g.strokeStyle='#F5F8F8';g.lineWidth=.8;g.stroke()}
-function draw(){K=Math.min(W*.335,H*.36)*S.z;cx=W/2;cy=H*.53;axes();proj.rotate([-S.lon,-S.lat]).scale(K).translate([cx,cy]);
+function draw(){K=Math.min(W*.4,H*.385)*S.z;cx=W/2;cy=H*.55;axes();proj.rotate([-S.lon,-S.lat]).scale(K).translate([cx,cy]);
  g.clearRect(0,0,W,H);const m=S.m,L=[];
- for(const c of C){const v=at(c,m,S.t);c.now=v;if(v>0&&(m!==1||okPop(c,S.t))){const h=hgt(v,m);if(h>.004||c.k===S.sel)L.push({c,h,v,z:P(c.v,1)[2]})}}
+ for(const c of C){const v=at(c,m,S.t);c.now=v;if(v>0&&(m!==1||okPop(c,S.t))){const h=hgt(v,m);if(h>.004||c.k===S.sel||c.E[Math.round(S.t)]>50)L.push({c,h,v,z:P(c.v,1)[2]})}}
  L.sort((a,b)=>a.z-b.z);
- drawDots(false);L.filter(o=>o.z<0).forEach(spike);
- g.beginPath();g.arc(cx,cy,K,0,7);g.fillStyle='#BDD0D7';g.fill();
- g.beginPath();path(grat);g.strokeStyle='rgba(255,255,255,.38)';g.lineWidth=.7;g.stroke();
+ const Bk=L.filter(o=>o.z<0);drawDots(false);Bk.forEach(spike);smoke(L,false);
+ let key=[S.lon,S.lat,K,W,H,S.sel,m].join();for(const c of C)key+=c.now>0?cls(c.now,m):5;
+ if(key!==mkey){mkey=key;const d=cv.width/W;if(mid.width!==cv.width||mid.height!==cv.height){mid.width=cv.width;mid.height=cv.height}mg.setTransform(d,0,0,d,0,0);mg.clearRect(0,0,W,H);path.context(mg);
+ mg.beginPath();mg.arc(cx,cy,K,0,7);mg.fillStyle='#BDD0D7';mg.fill();
+ mg.beginPath();path(grat);mg.strokeStyle='rgba(255,255,255,.38)';mg.lineWidth=.7;mg.stroke();
  const B=[[],[],[],[],[],[]];for(const f of feats){const c=byK[f.id],v=c?c.now:0;B[v>0?cls(v,m):5].push(f)}
- B.forEach((fs,i)=>{if(!fs.length)return;g.beginPath();fs.forEach(f=>path(f));g.fillStyle=RAMP[i]||NOD;g.fill()});
- g.beginPath();path(borders);g.strokeStyle='rgba(245,248,248,.85)';g.lineWidth=.6;g.stroke();
- const sf=feats.find(f=>f.id===S.sel);if(sf){g.beginPath();path(sf);g.strokeStyle=SEL;g.lineWidth=1.6;g.stroke()}
- g.beginPath();g.arc(cx,cy,K,0,7);g.strokeStyle='rgba(23,38,45,.3)';g.lineWidth=1;g.stroke();
- const F=L.filter(o=>o.z>=0);F.forEach(spike);drawDots(true);
+ B.forEach((fs,i)=>{if(!fs.length)return;mg.beginPath();fs.forEach(f=>path(f));mg.fillStyle=RAMP[i]||NOD;mg.fill()});
+ mg.beginPath();path(borders);mg.strokeStyle='rgba(245,248,248,.85)';mg.lineWidth=.6;mg.stroke();
+ const sf=feats.find(f=>f.id===S.sel);if(sf){mg.beginPath();path(sf);mg.strokeStyle=SEL;mg.lineWidth=1.6;mg.stroke()}
+ mg.beginPath();mg.arc(cx,cy,K,0,7);mg.strokeStyle='rgba(23,38,45,.3)';mg.lineWidth=1;mg.stroke();
+ }
+ g.drawImage(mid,0,0,W,H);
+ const F=L.filter(o=>o.z>=0);F.forEach(spike);smoke(L,true);drawDots(true);
  // 이름표: 고른 나라 먼저, 다음은 큰 순서. 겹치면 뺀다
  const big=L.filter(o=>o.z>=0||Math.hypot(P(o.c.v,1+o.h)[0]-cx,P(o.c.v,1+o.h)[1]-cy)>K*1.02).sort((a,b)=>(b.c.k===S.sel)-(a.c.k===S.sel)||b.v-a.v),used=[];
- const box=$('.clock').getBoundingClientRect(),cb=cv.getBoundingClientRect();used.push([box.left-cb.left,box.top-cb.top,box.right-cb.left,box.bottom-cb.top],[W-50,H-134,W,H]);
+ const box=$('.clock').getBoundingClientRect(),cb=cv.getBoundingClientRect();used.push([box.left-cb.left,box.top-cb.top,box.right-cb.left,box.bottom-cb.top],[W-66,H-134,W,H],[0,H-84,66,H]);
  g.textAlign='center';g.lineJoin='round';let n=0;for(const o of big){if(n>=6)break;const b=P(o.c.v,1+o.h),t1=o.c.n,t2=fmt(o.v,m);
   g.font='700 13px Txt,sans-serif';const w1=g.measureText(t1).width;g.font='600 15px Num,Txt,sans-serif';const w=Math.max(w1,g.measureText(t2).width)/2+3;
   const x=Math.min(W-w,Math.max(w,b[0]));let y=null;
@@ -106,10 +122,12 @@ function drawSel(){const c=byK[S.sel],i=Math.round(S.t),e=c.E[i],l0=ranked(0,i),
  $('#dl').textContent=`점 하나는 배출 10억톤. ${c.U[i]>=1000?`파란 점 ${f1(Math.floor(c.U[i]/1000),0)}개가 ${c.n} 몫`:`${josa(c.n,'은','는')} 아직 10억톤 미만`}이에요.`}
 function table(){if(!$('#tbl').open)return;const i=Math.round(S.t);$('#tb').innerHTML=ranked(0,i).map((o,k)=>`<tr><td>${k+1}</td><td>${o.c.n}</td><td>${f1(o.v,o.v<10?2:0)}</td><td>${o.c.P[i]>0?f1(val(o.c,1,i),2):'-'}</td><td>${f1(o.c.U[i],0)}</td></tr>`).join('')}
 // ---- 갱신 고리: 바뀐 게 없으면 멈춘다
+let vis=true,ls=0;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(cv);
 let dirty=true,last=0,raf=0,snap=true,ly=-1,fly=null;
 const IC={p:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M12 5V1L6 6l6 5V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z"/></svg>'};
 function ui(){const b=$('#play'),k=S.play?'s':S.t>=N?'r':'p';if(b.k!==k){b.k=k;b.innerHTML=IC[k];b.setAttribute('aria-label',{s:'멈추기',p:'재생',r:'처음부터 다시 재생'}[k])}}
 function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;let go=false;
+ const sm=S.smoke&&!reduce&&vis;if(sm)clock+=dt;
  if(S.play){S.t=Math.min(N,S.t+dt*(S.t<90?9:5)*S.sp);if(S.t>=N)S.play=false;go=dirty=true}
  if(fly){const k=reduce?1:1-Math.exp(-dt*6);S.lon+=fly[0]*k;S.lat+=fly[1]*k;fly[0]*=1-k;fly[1]*=1-k;if(Math.hypot(...fly)<.1)fly=null;go=dirty=true}
  else if(S.tour&&S.play){const[a,b]=tour(S.t),k=1-Math.exp(-dt*3);S.lon+=(((a-S.lon+540)%360+360)%360-180)*k;S.lat+=(b-S.lat)*k}
@@ -117,7 +135,8 @@ function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;let
   $('#year').textContent=Y0+i;
   if(ly!==i||redo){ly=i;redo=false;$('#wtot').innerHTML=`세계 <b>${mass(D.w[i])}</b><br>누적 <b>${mass(D.wu[i])}</b>`;$('#scrub').value=i;$('#scrub').setAttribute('aria-valuetext',Y0+i+'년');drawSel();if(!S.play)table();
    const s=story.filter(q=>q[0]<=i&&i-q[0]<(q[0]===N?1:9)).at(-1),e=$('#story'),x=s?`${Y0+s[0]} ${s[1]}`:'';if(s&&e.textContent!==x)e.textContent=x;e.style.opacity=s?1:0}}
- if(go)kick()}
+ else if(sm&&now-ls>30){ls=now;draw()}
+ if(go||sm)kick()}
 let redo=true;const kick=()=>{raf||=requestAnimationFrame(frame)},upd=()=>{dirty=redo=true;if(!raf)last=performance.now();kick()};
 function select(k,move){S.sel=k;$('#sel').value=k;if(move){const[lo,la]=byK[k].c;S.tour=false;fly=[((lo-S.lon+540)%360+360)%360-180,Math.max(-60,Math.min(60,la-22))-S.lat]}snap=true;upd()}
 function metric(m){S.m=m;$('#seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));$('#mdesc').textContent=M[m].d;$('#leg').innerHTML=RAMP.map((c,i)=>`<div><i style="background:${c}"></i>${M[m].lab[i]}</div>`).join('');$('#rh').textContent=['그해 배출 순위','1인당 배출 순위','누적 배출 순위'][m];snap=true;upd()}
@@ -126,6 +145,7 @@ $('#play').onclick=()=>{if(!S.play&&S.t>=N){S.t=0;S.tour=true;snap=true}else if(
 $('#speed').onclick=e=>{S.sp={1:2,2:.5,.5:1}[S.sp];e.target.textContent=S.sp+'배'};
 const sc=$('#scrub');sc.min=0;sc.max=N;sc.oninput=()=>{S.play=false;S.t=+sc.value;upd()};
 $('#seg').onclick=e=>{if(e.target.dataset.m)metric(+e.target.dataset.m)};
+$('#smk').onclick=e=>{S.smoke=!S.smoke;e.currentTarget.setAttribute('aria-pressed',S.smoke);upd()};
 const zoom=k=>{S.z=Math.max(.8,Math.min(5,S.z*k));upd()};$('#zi').onclick=()=>zoom(1.35);$('#zo').onclick=()=>zoom(1/1.35);
 cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(Math.exp(-e.deltaY*.004))},{passive:false});
 const pt=new Map();let moved=0,pd=0;const tip=$('#tip');
