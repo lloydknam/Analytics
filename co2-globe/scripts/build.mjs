@@ -4,8 +4,7 @@ import fs from 'fs';import {createRequire} from 'module';
 import * as geo from 'd3-geo';import * as tc from 'topojson-client';import * as ts from 'topojson-simplify';
 import iso from 'i18n-iso-countries';import {buildSync} from 'esbuild';
 const req=createRequire(import.meta.url),Y0=1850;
-iso.registerLocale(req('i18n-iso-countries/langs/ko.json'));
-const KO={USA:'미국',KOR:'한국',PRK:'북한',GBR:'영국',CHN:'중국',RUS:'러시아',TWN:'대만',HKG:'홍콩',MAC:'마카오',XKX:'코소보',COD:'콩고민주공화국',COG:'콩고공화국',CIV:'코트디부아르',IRN:'이란',SYR:'시리아',LAO:'라오스',VNM:'베트남',BOL:'볼리비아',VEN:'베네수엘라',TZA:'탄자니아',MDA:'몰도바',PSE:'팔레스타인',BRN:'브루나이',FSM:'미크로네시아',MKD:'북마케도니아',SWZ:'에스와티니',CZE:'체코',NLD:'네덜란드',ZAF:'남아프리카공화국',SAU:'사우디아라비아',ARE:'아랍에미리트',TUR:'튀르키예',LBY:'리비아',DOM:'도미니카공화국',CAF:'중앙아프리카공화국',ATG:'앤티가바부다',BES:'보네르·신트외스타티위스·사바',VGB:'영국령 버진아일랜드',CPV:'카보베르데',CYP:'키프로스',DMA:'도미니카연방',TLS:'동티모르',ETH:'에티오피아',FRO:'페로제도',GEO:'조지아',GRL:'그린란드',GNB:'기니비사우',KGZ:'키르기스스탄',MHL:'마셜제도',POL:'폴란드',PRT:'포르투갈',SPM:'생피에르미클롱',SXM:'신트마르턴',TUN:'튀니지',TTO:'트리니다드토바고',TCA:'터크스케이커스제도',WLF:'왈리스푸투나',SLB:'솔로몬제도',SLE:'시에라리온',KNA:'세인트키츠네비스',VCT:'세인트빈센트그레나딘',KIR:'키리바시',GNQ:'적도기니',BIH:'보스니아헤르체고비나',PNG:'파푸아뉴기니',COK:'쿡제도',KWT:'쿠웨이트',STP:'상투메프린시페',CUW:'퀴라소',GLP:'과들루프',FJI:'피지',SHN:'세인트헬레나',LCA:'세인트루시아',ZWE:'짐바브웨'};
+const EN={COD:'DR Congo',BES:'Caribbean Netherlands',SXM:'Sint Maarten',FSM:'Micronesia'};
 // 지도에 도형이 없거나 이웃 나라에 묶인 곳의 좌표
 const PT={TUV:[179.2,-8.5],BES:[-68.27,12.2],CXR:[105.63,-10.48],GLP:[-61.55,16.25],MTQ:[-61,14.65],GUF:[-53.1,3.9],REU:[55.5,-21.1],MYT:[45.15,-12.8],GIB:[-5.35,36.14],TKL:[-171.8,-9.2]};
 // CSV
@@ -36,7 +35,7 @@ for(const k in by){const d=by[k].d,ys=Object.keys(d).map(Number).filter(y=>y>=Y0
   const e=[],p=[];for(let y=s;y<=Y1;y++){e.push(Math.round((d[y]?.[0]||0)*100));p.push(Math.round((d[y]?.[2]||0)/1e3))}
   const base=Math.round((d[s][1]-d[s][0])*100);
   const last=(base+e.reduce((a,b)=>a+b,0))/100;if(Math.abs(last-d[Y1][1])>2)throw Error(`누적 불일치 ${k} ${last} ${d[Y1][1]}`);
-  C.push({k,n:KO[k]||iso.getName(k,'ko')||by[k].n,c:c.map(v=>+v.toFixed(2)),s,b:base,e,p})}
+  C.push({k,n:EN[k]||by[k].n,c:c.map(v=>+v.toFixed(2)),s,b:base,e,p})}
 if(miss.length)console.log('좌표 없음:',miss);
 const W=[],WU=[],WP=[];for(let y=Y0;y<=Y1;y++){W.push(Math.round(world[y][0]));WU.push(Math.round(world[y][1]));WP.push(Math.round(world[y][2]/1e3))}
 // 국가 합 + 국제 항공·해운 등 = 세계. 국가 합이 세계를 넘으면 오류

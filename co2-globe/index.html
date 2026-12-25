@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CO₂ 지구본 1850~2025 · Analytics</title>
-<meta name="description" content="1850년부터 2025년까지 나라별 이산화탄소 배출량을 돌려 보는 지구본에 원뿔과 점으로 그렸어요.">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CO₂ Globe 1850–2025 · Analytics</title>
+<meta name="description" content="An animated globe of CO₂ emissions by country, 1850 to 2025: chimneys for each year, dots for the running total.">
 <link rel="icon" href="assets/favicon.svg"><meta name="theme-color" content="#E7EEF0">
 <style>
 @font-face{font-family:Num;src:url(fonts/num.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Txt;src:url(fonts/txt.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{--sky:#E7EEF0;--ink:#17262D;--sub:#47595F;--line:#C3D0D4;--rust:#A30D12;--soot:#2B3A40;--paper:#F5F8F8}
+:root{--sky:#E7EEF0;--ink:#17262D;--sub:#47595F;--line:#C3D0D4;--rust:#A8431F;--soot:#2B3A40;--paper:#F5F8F8}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--sky);color:var(--ink);font-family:Txt,system-ui,sans-serif;font-size:15px;line-height:1.5;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--sky);color:var(--ink);font-family:Txt,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 button,select{font:inherit;color:inherit;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--rust);outline-offset:2px}
 .num{font-family:Num,Txt,sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
@@ -25,7 +25,7 @@ header p{margin:4px 0 0;color:var(--sub);max-width:60ch}
 #wtot{margin-top:6px;font-size:14px;color:var(--sub)}#wtot b{color:var(--ink);font-weight:650}
 #story{position:absolute;left:0;right:0;bottom:4px;min-height:24px;text-align:center;font-weight:600;pointer-events:none;transition:opacity .3s}
 .zoom{position:absolute;right:0;bottom:34px;display:flex;flex-direction:column;gap:6px}
-.opt{position:absolute;left:0;bottom:34px;display:flex;flex-direction:column;gap:6px}.opt button{width:48px;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;cursor:pointer;font-size:14px;font-weight:650;color:var(--sub)}.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.opt{position:absolute;left:0;bottom:34px;display:flex;flex-direction:column;gap:6px}.opt button{width:56px;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;cursor:pointer;font-size:14px;font-weight:650;color:var(--sub)}.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
 .zoom button{width:44px;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;font-size:20px;cursor:pointer}
 .ctrl{display:flex;align-items:center;gap:12px;margin-top:8px}
 #play{flex:none;width:54px;height:54px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center}
@@ -44,9 +44,9 @@ header p{margin:4px 0 0;color:var(--sub);max-width:60ch}
 .dotleg{font-size:13px;color:var(--sub);margin:6px 0 16px;display:flex;gap:8px}.dotleg i{flex:none;width:5px;height:5px;border-radius:50%;background:var(--soot);margin-top:8px}
 h2{font-size:16px;margin:0 0 6px;font-weight:700}
 #rank{position:relative;height:310px}
-.row{position:absolute;left:0;right:0;top:0;height:29px;display:grid;grid-template-columns:20px 92px 1fr;gap:6px;align-items:center;border:0;background:none;padding:0;text-align:left;cursor:pointer;font-size:14px;will-change:transform}
+.row{position:absolute;left:0;right:0;top:0;height:29px;display:grid;grid-template-columns:20px 106px 1fr;gap:6px;align-items:center;border:0;background:none;padding:0;text-align:left;cursor:pointer;font-size:14px;will-change:transform}
 .row .r{color:var(--sub);font-size:15px}.row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .b{display:flex;align-items:center;gap:6px;min-width:0}.row .b i{display:block;height:15px;background:#B3151A;border-radius:0 3px 3px 0;min-width:1px;flex:none}
+.row .b{display:flex;align-items:center;gap:6px;min-width:0}.row .b i{display:block;height:15px;background:#C26A42;border-radius:0 3px 3px 0;min-width:1px;flex:none}
 .row .v{font-size:15px;white-space:nowrap}
 .row[aria-pressed=true] .n{font-weight:750;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.row[aria-pressed=true] .b i{background:#0A5F8C}
 .card{border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}
@@ -63,40 +63,41 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 10px;
 footer{grid-column:1/-1;margin-top:22px;text-align:center}footer img{width:min(330px,80%);height:auto}footer p{margin:4px 0 0;font-size:13px;color:var(--sub)}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:4px 14px 32px}
  #globe{width:calc(100% + 28px);margin:0 -14px;height:min(110vw,64vh);min-height:350px}aside{margin-top:14px}.stage{position:relative;top:0}.tl{height:60px}header p{font-size:14px}
- #year{font-size:52px}.clock{top:8px}#wtot{font-size:13px;line-height:1.4}.row{grid-template-columns:20px 104px 1fr}}
+ #year{font-size:52px}#story{font-size:14px}.clock{top:8px}#wtot{font-size:13px;line-height:1.4}.row{grid-template-columns:20px 112px 1fr}}
 </style></head><body>
 <main>
-<header><a class="back" href="../">← Analytics</a><h1>나라별 CO₂ 배출, 지구본으로 보는 175년</h1>
-<p>원뿔과 연기는 그해 나라별 배출량, 떠다니는 점은 지금까지 쌓인 배출량이에요. 지구본을 돌리고 나라를 눌러 보세요.</p></header>
-<section class="stage" aria-label="CO₂ 지구본">
- <canvas id="globe" role="img" aria-label="나라별 CO₂ 배출량을 원뿔 높이로 나타낸 지구본. 같은 값은 순위와 아래 표에서 볼 수 있어요."></canvas>
+<header><a class="back" href="../">← Analytics</a><h1>175 years of CO₂ on a globe</h1>
+<p>Chimneys and smoke show each year’s emissions. Floating dots show the total so far. Drag or tap to explore.</p></header>
+<section class="stage" aria-label="CO₂ globe">
+ <canvas id="globe" role="img" aria-label="Globe with chimney height showing CO₂ emissions by country. The same values are in the ranking and the table below."></canvas>
  <div class="clock"><div id="year" class="num">1850</div><div id="wtot"></div></div>
- <div class="opt"><button id="spn" aria-pressed="true" aria-label="재생 뒤 자동 회전">회전</button><button id="smk" aria-pressed="true" aria-label="연기 보이기">연기</button></div><div class="zoom"><button id="zi" aria-label="확대">+</button><button id="zo" aria-label="축소">−</button></div>
+ <div class="opt"><button id="spn" aria-pressed="true" aria-label="Rotate automatically after playback">Spin</button><button id="smk" aria-pressed="true" aria-label="Show smoke">Smoke</button></div><div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
  <div id="story" aria-live="polite"></div>
 </section>
 <aside>
- <div class="ctrl" id="ctrl"><button id="play" aria-label="재생"></button>
-  <div class="tl"><canvas id="area"></canvas><input id="scrub" type="range" step="1" aria-label="연도"></div>
-  <button id="speed" aria-label="재생 속도">1배</button></div>
+ <div class="ctrl" id="ctrl"><button id="play" aria-label="Play"></button>
+  <div class="tl"><canvas id="area"></canvas><input id="scrub" type="range" step="1" aria-label="Year"></div>
+  <button id="speed" aria-label="Playback speed">1×</button></div>
  <div style="height:14px"></div>
- <div class="seg" id="seg" role="group" aria-label="지표"><button data-m="0">그해 배출</button><button data-m="1">1인당</button><button data-m="2">누적</button></div>
+ <div class="seg" id="seg" role="group" aria-label="Measure"><button data-m="0">Annual</button><button data-m="1">Per person</button><button data-m="2">Cumulative</button></div>
  <p id="mdesc"></p><div class="leg" id="leg"></div>
  <div class="dotleg"><i></i><span id="dl"></span></div>
  <h2 id="rh"></h2><div id="rank"></div>
- <div class="card"><select id="sel" aria-label="나라 고르기"></select><dl class="facts" id="facts"></dl><canvas id="line" role="img" aria-label="고른 나라의 연도별 추이"></canvas></div>
+ <div class="card"><select id="sel" aria-label="Choose a country"></select><dl class="facts" id="facts"></dl><canvas id="line" role="img" aria-label="Trend by year for the selected country"></canvas></div>
 </aside>
-<section class="notes"><details id="tbl"><summary>전체 나라 표로 보기</summary><div class="tw"><table><thead><tr><th>순위</th><th>나라</th><th>그해 배출(백만톤)</th><th>1인당(톤)</th><th>누적(백만톤)</th></tr></thead><tbody id="tb"></tbody></table></div></details>
-<b>읽을 때 참고하세요</b><ul>
-<li>화석연료와 시멘트 등 산업공정에서 나온 CO₂만 셌어요. 산림 훼손 같은 토지이용 변화와 메탄 등 다른 온실가스는 빠져 있어요.</li>
-<li>생산한 곳 기준이라 수출품을 만들며 나온 배출은 만든 나라에 잡혀요. 세계 합계에는 국제 항공·해운이 들어가지만 나라별 값에는 없어요.</li>
-<li>과거 값은 지금 국경에 맞춰 나눈 추정치예요. 옛 소련 배출은 러시아·우크라이나 등으로 나뉘어 있어요. 1850년 이전 누적은 1750년부터 더했어요.</li>
-<li>재생할 때 1940년 이전은 배출이 적어 조금 빠르게 넘어가요.</li>
-<li>원뿔은 높이로 비교해 주세요. 높이는 값에 정비례하고, 굵기도 값이 클수록 굵어지지만 정비례는 아니에요.</li>
-<li>연기는 어느 지표를 골라도 그해 배출량을 나타내고, 배출이 많을수록 크게 퍼져요. 실제 바람이나 확산을 계산한 것은 아니에요.</li>
-<li>점은 배출한 총량을 나타내요. 실제로는 절반가량을 바다와 숲이 흡수하므로 지금 대기에 남은 양과는 달라요. 점의 위치에도 뜻은 없어요.</li>
-<li>1인당 지표는 그해 인구 100만 명 이상인 나라만 원뿔과 순위에 넣었고, 원뿔은 50톤에서 잘랐어요. 1991년 쿠웨이트(365톤)는 걸프전 유전 화재 때문이에요.</li></ul>
-<p>자료: <a href="https://github.com/owid/co2-data">Our World in Data</a>, Global Carbon Project 「Global Carbon Budget 2026」(2026년 11월 반영). 지도: Natural Earth. 국경 표시는 원자료를 따랐고 특정 입장을 뜻하지 않아요.</p></section>
-<footer><a href="https://github.com/lloydknam"><img src="assets/lockup-light.svg" alt="LLOYD'S BALCONY LAB* · with claude · GitHub(@lloydknam)"></a><p>*아직 실험 중</p></footer>
+<section class="notes"><details id="tbl"><summary>See all countries in a table</summary><div class="tw"><table><thead><tr><th>Rank</th><th>Country</th><th>Annual (Mt)</th><th>Per person (t)</th><th>Cumulative (Mt)</th></tr></thead><tbody id="tb"></tbody></table></div></details>
+<b>Notes on the data</b><ul>
+<li>Units: 1 Mt is a million tonnes and 1 Gt is a billion tonnes (1,000 Mt) of CO₂.</li>
+<li>Only CO₂ from fossil fuels and industrial processes such as cement is counted. Land-use change, such as deforestation, and other greenhouse gases, such as methane, are left out.</li>
+<li>Emissions are counted where they are produced, so those from making exports belong to the producing country. The world total includes international aviation and shipping; country figures do not.</li>
+<li>Past values are estimates mapped to today’s borders. Soviet emissions, for example, are split among Russia, Ukraine and others. Cumulative totals start in 1750.</li>
+<li>Playback runs a little faster before 1940, when emissions were small.</li>
+<li>Compare chimneys by height, which is proportional to the value. Larger values also get wider chimneys, but width is not proportional.</li>
+<li>Smoke always shows annual emissions, whichever measure you pick, and spreads wider where emissions are higher. It does not model real wind or dispersion.</li>
+<li>Dots count everything emitted. Oceans and land absorb roughly half, so this is not the amount in the air today. Where a dot floats has no meaning.</li>
+<li>In the per-person view, chimneys and ranking cover only countries with at least 1 million people that year, and chimneys are capped at 50 t. Kuwait’s 365 t in 1991 comes from the Gulf War oil fires.</li></ul>
+<p>Data: <a href="https://github.com/owid/co2-data">Our World in Data</a>, based on the Global Carbon Project’s Global Carbon Budget 2026 (updated November 2026). Map: Natural Earth. Borders follow the source data and do not imply any position.</p></section>
+<footer><a href="https://github.com/lloydknam"><img src="assets/lockup-light.svg" alt="LLOYD'S BALCONY LAB* · with claude · GitHub(@lloydknam)"></a><p>*still experimenting</p></footer>
 </main><div id="tip" class="num"></div>
-<script src="vendor/geo.js"></script><script src="data/data.js"></script><script src="app.js?v=4"></script>
+<script src="vendor/geo.js"></script><script src="data/data.js?v=2"></script><script src="app.js?v=6"></script>
 </body></html>
