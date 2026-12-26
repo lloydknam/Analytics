@@ -42,14 +42,15 @@ const prog=i=>A[i].p===2?clamp((t-delay[i])/.52,0,1):1;
 function path(i,p){const o=i*P,ax=X[o],ay=X[o+1],bx=X[o+2],by=X[o+3];if(p>=1)return[bx,by];if(p<=0)return[ax,ay];
  const dx=bx-ax,dy=by-ay,mx=(ax+bx)/2+dy*.2,my=(ay+by)/2-dx*.2,u=1-p;return[u*u*ax+2*u*p*mx+p*p*bx,u*u*ay+2*u*p*my+p*p*by]}
 const sx=x=>(x-view.x[0])*view.k[0]+box.cx,sy=y=>(y-view.y[0])*view.k[0]+box.cy,wx=x=>(x-box.cx)/view.k[0]+view.x[0],wy=y=>(y-box.cy)/view.k[0]+view.y[0];
-function wake(){settled=false;if(!run){last=0;run=requestAnimationFrame(frame)}}
+// 재생 중에 확대가 바뀌면 이름 자리를 한 번 다시 잡는다
+let pk=0;function wake(){settled=false;if(!run){last=0;run=requestAnimationFrame(frame)}}
 function frame(now){const dt=last?Math.min((now-last)/1000,.04):.016;last=now;let e=0;
  if(tw){const u=now-(tw.at??=now),p=clamp(u/tw.ms,0,1),q=tw.q;setT(tw.from+(tw.to-tw.from)*p);if(p>=1&&!(q?.length&&tw.to&&u<tw.ms+700)){tw=q?.length?{...q[0],q:q.slice(1)}:null;if(!tw)icon()}}
  {const q=drag?view.k[0]:goal.k;if(Math.abs(q-zk)>zk*.004){zk=q;retarget()}}
  for(let j=0;j<M*P;j++){const d=X[j]-T[j];if(d===0&&V[j]===0)continue;const om=11,c=V[j]+om*d,x=Math.exp(-om*dt);X[j]=T[j]+(d+c*dt)*x;V[j]=(V[j]-om*c*dt)*x;const a=Math.abs(X[j]-T[j]);if(a<.02&&Math.abs(V[j])<.1){X[j]=T[j];V[j]=0}else e+=a+.01}
  for(const k of cities){const q=nodes[k];for(const z of'xyr')if(spring(q[z],q.to[z],11,dt)>.03)e+=.1}
- if(!drag){const u=Math.log(view.k[0]),kk=[u,view.k[1]];const a=spring(kk,Math.log(goal.k),13,dt);view.k[0]=Math.exp(kk[0]);view.k[1]=kk[1];const b=(spring(view.x,goal.x,13,dt)+spring(view.y,goal.y,13,dt))*view.k[0];if(a>.0008||b>.12)e+=.1;else{view.k=[goal.k,0];view.x=[goal.x,0];view.y=[goal.y,0]}}
- paint();const busy=e>.02||tw||drag;if(busy)run=requestAnimationFrame(frame);else{run=0;settled=true;place();write();paint();legend()}}
+ if(!drag){const u=Math.log(view.k[0]),kk=[u,view.k[1]];const a=spring(kk,Math.log(goal.k),13,dt);view.k[0]=Math.exp(kk[0]);view.k[1]=kk[1];const b=(spring(view.x,goal.x,13,dt)+spring(view.y,goal.y,13,dt))*view.k[0];if(a>.0008||b>.12)e+=.1;else{view.k=[goal.k,0];view.x=[goal.x,0];view.y=[goal.y,0];if(tw&&pk!==goal.k){pk=goal.k;place();write();legend()}}}
+ paint();const busy=e>.02||tw||drag;if(busy)run=requestAnimationFrame(frame);else{run=0;settled=true;pk=goal.k;place();write();paint();legend()}}
 function paint(){const k=view.k[0];cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#fff';cx.fillRect(0,0,w,h);{const g=glow();cx.imageSmoothingEnabled=true;cx.globalAlpha=1-.85*fade(.4,2);cx.drawImage(g,sx(-60),sy(-60),g.width/g.z*k,g.height/g.z*k);cx.globalAlpha=1}
  cx.setTransform(dpr*k,0,0,dpr*k,dpr*(box.cx-view.x[0]*k),dpr*(box.cy-view.y[0]*k));cx.lineJoin='round';cx.lineWidth=1/k;
  for(const l of land){cx.fillStyle=l.q.land;cx.strokeStyle=l.q.line;cx.fill(l.p);cx.stroke(l.p)}
@@ -159,8 +160,8 @@ $('#cap').onclick=capital;
 range.oninput=()=>{auto=0;if(range.value>50)leave();tw=null;setT(range.value/1000);icon();wake()};
 $('#play').onclick=()=>{auto=0;if(tw){tw=null;icon();wake();return}leave();play()};document.querySelectorAll('.ends button').forEach(b=>b.onclick=()=>{auto=0;if(+b.dataset.t)leave();toT(+b.dataset.t,1500)});
 $('#rt').onclick=()=>{S.r^=1;rtb();wake()};const rtb=()=>$('#rt').setAttribute('aria-pressed',!!S.r);
-// 재생은 세 번 이어서 보여 준다. 끝에서 잠깐 멈췄다가 빠르게 되감는다. 다른 것을 고르면 보던 회차에서 끝낸다
-const LOOP=3,play=()=>{if(t>=1)setT(0);toT(1);if(tw)tw.q=Array(LOOP-1).fill([{from:1,to:0,ms:450},{from:0,to:1,ms:2600}]).flat()},once=()=>{if(tw?.q)tw.q=tw.to?[]:tw.q.slice(0,1)};
+// 재생은 네 번 이어서 보여 준다. 끝에서 잠깐 멈췄다가 빠르게 되감는다. 다른 것을 고르면 보던 회차에서 끝낸다
+const LOOP=4,play=()=>{if(t>=1)setT(0);toT(1);if(tw)tw.q=Array(LOOP-1).fill([{from:1,to:0,ms:450},{from:0,to:1,ms:2600}]).flat()},once=()=>{if(tw?.q)tw.q=tw.to?[]:tw.q.slice(0,1)};
 $('#reset').onclick=()=>{auto=0;tw=null;Object.assign(S,{r:1,m:'h',ph:'2'});rtb();if(RM.matches||t===0)setT(0);else toT(0,700);clear();fly(homeGoal());icon()};
 /* 손과 마우스 */
 let drag=null;const pts=new Map(),pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -251,7 +252,7 @@ let auto=1;colors();{const u=new URLSearchParams(location.hash.slice(1));if('hbn
 rtb();mode();resize();setT(auto||S.c===CAP?0:1);mode();target(true);fly(homeGoal(),true);card();list();icon();paint();place();moveLabels();legend();scat();if(!auto){if(S.c||S.a>=0||S.s)openSheet();sync()}
 let rz,ow=innerWidth;new ResizeObserver(()=>{const wide=Math.abs(innerWidth-ow)>1,was=resize(),z=goal.k/was;ow=innerWidth;mode();if(sheet.open)slide(snaps().half);if(z<1.05&&!S.c&&!S.s&&S.a<0)fly(homeGoal(),true);else{goal.k=view.k[0]=home*z;wake()}paint();wake();if(wide){clearTimeout(rz);rz=setTimeout(scat,120)}}).observe(stage);
 document.fonts?.ready.then(()=>{cities.forEach(c=>L[c].t='');wake()});
-// 열자마자 이전 과정을 보여 준다
-if(auto)play();
+// 열면 지금 본사 위치를 1.5초 보여 주고, 거기서 이전 과정을 시작한다. 그 사이 손대면 시작하지 않는다
+if(auto){fitTo(...CB,.97,14);fly({},true);target(true);paint();legend();$('#cap').setAttribute('aria-pressed',true);requestAnimationFrame(()=>setTimeout(()=>{if(auto){fly(homeGoal());play()}},1500))}
 window.__map={get zl(){return zl},tags:()=>tags.length,gu:()=>GU.filter(g=>g.at).map(g=>g.s),S,view,goal,get t(){return t},home:()=>home,at:i=>[CX[i],CY[i],CR[i]],get settled(){return settled},sheet};
 })();
