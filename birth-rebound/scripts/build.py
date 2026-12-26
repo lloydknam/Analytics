@@ -45,6 +45,27 @@ ag={f'{a}세':[a] for a in range(15,40)};ag.update({f'{a} - {a+4}세':list(range
 PP=pd.DataFrame({k:W.loc[v].sum() for k,v in ag.items()}).T;r=H.loc[list(ag)]/PP[H.columns]
 ms=((PP[2025]-PP[2022])*(r[2022]+r[2025])/2).sum();mr=((r[2025]-r[2022])*(PP[2022]+PP[2025])/2).sum()
 std=r.mul(PP[2019],axis=0).sum()
+# 4-1) 코로나로 미룬 결혼: 표준화 혼인율의 2019년 이전 추세를 이어 '코로나가 없었을 때'를 만들고, 결손을 이후 초과분이 먼저 메운다고 놓는다
+MY=mm.groupby(mm.index.str[:4]).sum();MY.index=MY.index.astype(int);keep=M.copy()
+def delay(a0,slow=1.0):
+    k,_=np.polyfit(range(a0,2020),np.log(std.loc[a0:2019]),1);c=np.polyval(np.polyfit(range(a0,2020),np.log(std.loc[a0:2019]),1),2019)
+    if slow!=1:c=np.log(std[2019])
+    T={y:MY[y]*np.exp(c+k*slow*(y-2019))/std[y] for y in range(2020,2026)};d=D0=0;C={}
+    for y,t in T.items():
+        g=MY[y]-t
+        if g<0:d-=g;D0-=g;C[y]=MY[y]
+        else:u=min(g,d);d-=u;C[y]=t+u
+    def ex(P):
+        global M
+        M=np.array([v*(P[int(q[:4])]/MY[int(q[:4])] if int(q[:4]) in P else 1) for q,v in zip(mm.index,keep)])
+        o=pd.DataFrame({y:[expo(y,i) for i in range(10)] for y in(2023,2025)});M=keep;return (o[2025]-o[2023])*(Rt[2023]+Rt[2025])/2
+    e=ex(C)-ex(T);return T,D0,d,e
+T0,D0,left,de=delay(2012);tot=cp['t']
+x3=np.log(mm).diff(12).rolling(3,center=True).mean();y3=np.log(bm).diff(12).rolling(3,center=True).mean()
+lag=[round(float(pd.concat([x3.shift(k),y3],axis=1).loc['201901':'202610'].dropna().corr().iloc[0,1]),2) for k in range(37)]
+cv=dict(m=[int(MY[y]) for y in range(2012,2026)],T=[round(v) for v in T0.values()],D0=round(D0),left=round(left),de=[round(v) for v in de],sum=round(de.sum()),pct=round(de.sum()/tot*100),
+ rng=[round(delay(a)[3].sum()/tot*100) for a in(2012,2013,2014,2015,2016)],mild=round(delay(2010)[3].sum()/tot*100),half=round(delay(2012,.5)[3].sum()/tot*100),flat=round(delay(2012,0.0)[3].sum()/tot*100),
+ bd=[int(v) for v in BD[2025]-BD[2023]],new=round((BD.loc[:1,2025]-BD.loc[:1,2023]).sum()/tot*100),lag=lag)
 # 5) 세대 메아리: (가) 출산율을 묶고 여성 수만 움직인 연쇄지수, (나) 1991~2001년생의 볼록한 부분이 없었을 때
 W5=W.loc[15:49];rr={y:B[min(y,2025)]/W5[min(y,2025)] for y in range(1981,2051)};wave={}
 for y in range(1982,2051):
@@ -80,7 +101,7 @@ bi,tf=ser('11'),ser('30')
 t=rd('DT_1BPA101');v=rd('DT_1BPA004');v=v[v.c2=='20']
 pj={k:dict(t=[float(x) for x in t[(t.c1==k)&(t.prd>='2025')].sort_values('prd').value],b=[float(x)*1000 for x in v[v.c1==k].sort_values('prd').value]) for k in '123'}
 coh=lambda y:float(sum(B.loc[y-c,y] for c in range(1991,1996)))
-O=dict(age=age,hy=hy,births=[bi[y] for y in range(1970,2026)],tfr=[tf[y] for y in range(1970,2026)],proj=pj,
+O=dict(cv=cv,age=age,hy=hy,births=[bi[y] for y in range(1970,2026)],tfr=[tf[y] for y in range(1970,2026)],proj=pj,
  pyr=dict(m=[[round(np.nan_to_num(N['1'].loc[a,y])/1000) for a in range(101)] for y in Y],f=[[round(np.nan_to_num(N['2'].loc[a,y])/1000) for a in range(101)] for y in Y]),
  dec=dec,couple=cp,back=round(back,3),cum=[round(cum[y],3) for y in range(2008,2026)],std=[round(std[y]/std[2019]*100,1) for y in range(2008,2026)],
  marr=dict(s=round(ms),r=round(mr)),ec=ec,const=[round(const[y]) for y in range(2015,2051)],w30=[round(W.loc[30:34,y].sum()) for y in range(2015,2051)],
