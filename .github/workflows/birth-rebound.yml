@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches: [birth-rebound]
-    paths: ["birth-rebound/scripts/probe.py", "birth-rebound/scripts/fetch.py"]
+    paths: ["birth-rebound/scripts/fetch.py"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   fetch:
@@ -20,4 +20,9 @@ jobs:
           python-version: "3.12"
       - env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
-        run: python3 -I birth-rebound/scripts/probe.py
+        run: python3 -I birth-rebound/scripts/fetch.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add birth-rebound/data/raw
+          git diff --cached --quiet || { git commit -m "birth-rebound: KOSIS 원자료 갱신"; git push; }
