@@ -137,7 +137,7 @@ function legend(){stage.classList.toggle('cv',onCap());const k=view.k[0],m=S.m;$
  const all=m==='h'?[[100,'100명'],[500,'500명'],[2000,'2천 명'],[5000,'5천 명'],[20000,'2만 명']]:[[1e4,'100억원'],[1e5,'1천억원'],[1e6,'1조원'],[1e7,'10조원'],[1e8,'100조원']],lim=NARROW.matches?44:62,q=onCap()&&t<1?shrink():1,ok=all.map(([v,s])=>[2*D.k[m]*Math.sqrt(v)*k*q,s]).filter(a=>a[0]>=6&&a[0]<=lim).slice(-(NARROW.matches?2:3));
  $('#szk').innerHTML=ok.map(([d,s])=>`<span><i style="width:${d}px;height:${d}px"></i>${s}</span>`).join('')}
 /* 화면 맞추기 */
-function resize(){const r=stage.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;const n=NARROW.matches,lead=$('.lead').getBoundingClientRect().bottom-r.top,d=$('#dock').getBoundingClientRect().top-r.top;
+function resize(){const r=stage.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;const n=NARROW.matches,lead=$('.intro').getBoundingClientRect().bottom-r.top,d=$('#dock').getBoundingClientRect().top-r.top;
  box=n?{l:6,r:w-6,t:lead+(w<900?-6:-60),b:d-4}:{l:344,r:w-416,t:18,b:h-18};box.cx=(box.l+box.r)/2;box.cy=(box.t+box.b)/2;
  const was=home;home=Math.min((box.r-box.l)/W0.w,(box.b-box.t)/W0.h);return was}
 const homeGoal=()=>({x:W0.x+W0.w/2,y:W0.y+W0.h/2,k:home}),limits=()=>[home*.92,home*16];

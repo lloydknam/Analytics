@@ -125,3 +125,23 @@ details{max-width:760px;border-top:1px solid var(--line)}details:last-of-type{bo
 @media(max-width:560px){.time{gap:10px}}
 .ends{white-space:nowrap;gap:4px}
 @media(max-width:374px){#ro{display:none}}
+/* 휴대폰: 주의 문구부터 재생 줄까지 한 화면에 들어오게 줄인다. 손가락으로 누를 크기는 남긴다 */
+@media(max-width:1199px){.stage{min-height:480px}}
+@media(max-width:560px){:root{--nb:calc(72px + env(safe-area-inset-top))}
+.nt{font-size:12px;line-height:1.35;padding-left:14px;padding-right:14px}.nt svg{width:16px;height:16px}
+.intro{left:14px;right:14px;padding-top:5px}.bar{position:absolute;right:0;top:5px;min-height:0}h1{font-size:clamp(17px,5.7vw,25px);line-height:34px;margin:0;white-space:nowrap}.lead{font-size:12.5px;line-height:1.45}
+.find{min-height:34px;padding:0 12px 0 9px;font-size:13px;gap:4px}.find svg,.cap svg{width:16px;height:16px}
+.cap{right:-4px;min-height:34px;font-size:12.5px;gap:4px;padding:0 11px 0 8px;box-shadow:inset 0 0 0 1.2px var(--hot)}
+.dock{left:8px;right:8px;bottom:calc(6px + env(safe-area-inset-bottom));padding:7px 10px 3px;gap:3px;border-radius:16px}
+.dock .seg{padding:2px;border-radius:10px}.dock .seg button{min-height:32px;font-size:13.5px;border-radius:8px}.route{min-height:36px;font-size:13.5px;border-radius:10px;padding:0 10px 0 8px;gap:6px}
+.play{width:36px;height:36px}.play svg{width:17px;height:17px}.reset{height:36px;min-width:44px;padding:0 9px;font-size:13.5px;border-radius:10px}#t{height:36px}
+#t::-webkit-slider-runnable-track{height:5px}#t::-moz-range-track{height:5px}#t::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7.5px}#t::-moz-range-thumb{width:20px;height:20px}
+.ends{font-size:12px;margin-top:-7px}.ends button{min-height:24px}
+.lg{bottom:calc(100% + 4px)}.key{font-size:11.5px}.szk{font-size:11.5px;height:36px}
+.zoom{right:10px;bottom:calc(120px + env(safe-area-inset-bottom));border-radius:10px}.zoom button{width:36px;height:36px}.zoom svg{width:17px;height:17px}
+.srch{margin-bottom:8px}#q{height:42px}.chips{padding-bottom:9px}.chips button{min-height:34px;font-size:13.5px;padding:2px 12px}}
+@media(max-width:359px){:root{--nb:calc(90px + env(safe-area-inset-top))}}
+@media(max-width:560px) and (max-height:700px){.lead{display:none}}
+@media(max-width:560px){.stage::before{height:96px;background:linear-gradient(var(--sea) 76px,transparent)}}
+@media(max-width:560px) and (max-height:700px){.stage::before{height:52px;background:linear-gradient(var(--sea) 38px,transparent)}}
+@media(min-width:345px) and (max-width:374px){#ro{display:inline}}
