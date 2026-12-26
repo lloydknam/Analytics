@@ -115,3 +115,8 @@ details{max-width:760px;border-top:1px solid var(--line)}details:last-of-type{bo
 .list em{font-style:normal;font-size:12px;font-weight:600;color:var(--sub);border:1px solid var(--edge);border-radius:5px;padding:0 4px;margin-right:6px}
 .note h3{font-size:15px;margin:18px 0 0}.note .wl{list-style:none;padding:0;margin:6px 0 18px;font-variant-numeric:tabular-nums}.wl li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:2px 16px;margin:0;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}.wl small{display:block;font-size:13px;color:var(--sub)}.wl small a{display:inline-block;padding:2px 0}
 @media(max-width:600px){.wl li{grid-template-columns:1fr 1fr}.wl b{grid-column:1/-1}}
+.nt p span{display:block;font-weight:400}
+:root{--nb:calc(58px + env(safe-area-inset-top))}
+@media(max-width:760px){:root{--nb:calc(78px + env(safe-area-inset-top))}}
+@media(max-width:560px){:root{--nb:calc(88px + env(safe-area-inset-top))}.nt p{letter-spacing:-.01em}}
+@media(max-width:359px){:root{--nb:calc(106px + env(safe-area-inset-top))}}
