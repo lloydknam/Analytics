@@ -82,8 +82,8 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 0 50px;font
 <div aria-live="polite"><p class="big" id="po"></p><p id="pt" style="margin:0"></p><div id="c8" style="margin-top:16px"></div></div></div></div>
 <p class="src">기본값의 근거: 육아휴직급여 지급액이 2023년 1조 7,970억 원에서 2025년 3조 6,292억 원으로 늘어 GDP의 약 0.07%p이고, 여기에 부모급여 인상을 더해 0.1%p로 놓았습니다. 휴직은 2020년 평균 10.3주에 2025년 수급자 증가율 39%를 적용해 4주로 놓았습니다. 나라 간 상관에서 나온 계수라 인과효과로 보기는 어렵습니다. 신생아 특례대출, 난임 지원, 기업 출산장려금 세제는 들어 있지 않아 실제 몫은 더 클 수 있습니다.</p>
 <div class="fig tw"><table><thead><tr><th>주장</th><th>자료와 맞는 부분</th><th>맞지 않거나 확인이 필요한 부분</th></tr></thead><tbody>
-<tr><td class="n">에코붐이<br>만든 반등</td><td>30대 초반 여성 증가가 출생을 5천 명가량 늘렸습니다. 이 세대가 지나가면 출생아가 크게 줄 것이라는 전망도 추계와 맞습니다.</td><td>다른 연령대 감소를 합치면 순효과가 0에 가깝습니다. 합계출산율 상승은 설명하지 못합니다.</td></tr>
-<tr><td class="n">정책이<br>만든 반등</td><td><a href="https://www.sisajournal.com/news/articleView.html?idxno=369388">주형환 전 저고위 부위원장</a>은 여성 수만 늘었다면 합계출산율이 오르지 않았을 것이라고 설명했습니다. 이 분해와 일치합니다.</td><td>인구구조가 아닌 몫이 모두 정책은 아닙니다. 소득 하위 30%의 출산율은 신생아 특례대출 이후에도 <a href="https://m.news.nate.com/view/20260127n26800">변화가 없었다</a>는 저고위 연구용역 결과도 있습니다.</td></tr></tbody></table></div></section>
+<tr><td class="n">에코붐이 <br>만든 반등</td><td>30대 초반 여성 증가가 출생을 5천 명가량 늘렸습니다. 이 세대가 지나가면 출생아가 크게 줄 것이라는 전망도 추계와 맞습니다.</td><td>다른 연령대 감소를 합치면 순효과가 0에 가깝습니다. 합계출산율 상승은 설명하지 못합니다.</td></tr>
+<tr><td class="n">정책이 <br>만든 반등</td><td><a href="https://www.sisajournal.com/news/articleView.html?idxno=369388">주형환 전 저고위 부위원장</a>은 여성 수만 늘었다면 합계출산율이 오르지 않았을 것이라고 설명했습니다. 이 분해와 일치합니다.</td><td>인구구조가 아닌 몫이 모두 정책은 아닙니다. 소득 하위 30%의 출산율은 신생아 특례대출 이후에도 <a href="https://m.news.nate.com/view/20260127n26800">변화가 없었다</a>는 저고위 연구용역 결과도 있습니다.</td></tr></tbody></table></div></section>
 
 <section><h2>2030년대에는 출산율이 올라도 출생아가 줄어듭니다</h2>
 <p>2025년의 나이별 출산율이 그대로 이어진다고 놓으면, 출생아는 2027년 25만 5천 명을 정점으로 2035년 22만 2천 명, 2040년 19만 7천 명이 됩니다. 15년 사이 22% 줄어드는 순수한 인구구조 효과입니다. 감소는 2030년대 초중반에 가장 가파릅니다.</p>
@@ -119,7 +119,7 @@ function c1(){const el=$('#c1'),w=el.clientWidth,h=Math.min(400,Math.max(300,w*.
  if(!b)s+=L(l,Y(2.1),r,Y(2.1),'var(--sub)',1,'stroke-dasharray="2 4"')+T(r,Y(2.1)-7,'인구 유지 수준 2.1명','t','end');
  s+=`<rect x="${X(1991)}" y="${t}" width="${X(1995)-X(1991)}" height="${bt-t}" fill="var(--pop)" opacity=".16"/>`+T(X(1993),t-7,'에코붐 출생','t','middle');
  const f=i=>X(2025+i);s+=`<path d="${path(p[2][k],f,Y)}${p[3][k].map((v,i)=>[i,v]).reverse().map(([i,v])=>'L'+f(i)+' '+Y(v)).join('')}Z" fill="var(--act)" opacity=".15"/><path d="${path(p[1][k],f,Y)}" fill="none" stroke="var(--act)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(A,i=>X(1970+i),Y)}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
- const lo=A[53];s+=`<circle cx="${X(2023)}" cy="${Y(lo)}" r="4.5" fill="var(--ink)" stroke="#fff" stroke-width="2"/>`+T(X(2022),Y(lo)+(b?21:-14),b?'2023년 23.0만':'2023년 0.72','b','end');
+ const lo=A[53];s+=`<circle cx="${X(2023)}" cy="${Y(lo)}" r="4.5" fill="var(--ink)" stroke="#fff" stroke-width="2"/>`+T(X(2022),Y(lo)+(b?21:24),b?'2023년 23.0만':'2023년 0.72','b','end');
  if(b)s+=T(X(2031),Y(p[1].b[3])-34,'2028년 31.5만','b','start')+T(r,Y(p[1].b[50])-8,'15.7만','b','end');else s+=T(r,Y(p[1].t[50])+22,'중위 1.02','b','end');
  hover(svg(el,w,h,s,'1970년부터 2075년까지의 추이'),w,106,i=>X(1970+i),t,bt,i=>{const y=1970+i,u=v=>b?man(v)+' 명':v.toFixed(2)+'명';let q=`<b>${y}년</b>`;if(y<2026)q+=`<br>실적 ${u(A[i])}`;if(y>2025){const j=y-2025;q+=`<br>중위 ${u(p[1][k][j])}<br>저위~고위 ${u(p[3][k][j])}~${u(p[2][k][j])}`}return q})}
 function c2(){const el=$('#c2'),w=el.clientWidth,y=+$('#y2').value,i=y-1960,rh=w<560?3.6:4.4,h=101*rh+26,m=D.pyr.m[i],f=D.pyr.f[i],c=w/2,g=17,S=(c-g-4)/540;let s='',e=0,to=0;
