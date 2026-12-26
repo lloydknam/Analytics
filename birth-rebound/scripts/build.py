@@ -1,0 +1,77 @@
+"""원자료(data/raw)로 분해 계산을 하고 data/data.json, data/birth_rebound.csv 를 만든 뒤 index.html 에 넣는다."""
+import json,re,csv,pathlib
+import numpy as np,pandas as pd
+R=pathlib.Path(__file__).resolve().parent.parent;rd=lambda t:pd.read_csv(R/f'data/raw/{t}.csv',dtype=str)
+num=lambda s:pd.to_numeric(s,errors='coerce')
+# 1) 추계인구(남녀 각세)
+p=rd('DT_1BPA001').assign(v=lambda d:num(d.value),y=lambda d:d.prd.astype(int),a=lambda d:d.n3.str.extract(r'(\d+)')[0].astype(int))
+N={s:p[p.c2==s].pivot(index='a',columns='y',values='v') for s in '12'};W=N['2'];Y=list(W.columns)
+assert len(W)==101 and Y==list(range(1960,2076))
+# 2) 출생: 모의 각세, 각세 출산율
+b=rd('DT_1B80A01');b=b[(b.c3=='00')&b.n2.str.match(r'^\d+세$')];B=b.assign(v=num(b.value),y=b.prd.astype(int),a=b.n2.str[:-1].astype(int)).pivot(index='a',columns='y',values='v').fillna(0).loc[15:49]
+f=rd('DT_1B81A22');F=f.assign(v=num(f.value),y=f.prd.astype(int),a=f.item.str.extract(r'(\d+)세')[0].astype(int)).pivot(index='a',columns='y',values='v')
+P=(B/F*1000);P=P.where(F>=1,W.loc[15:49,P.columns])   # 공표 출산율의 분모(주민등록 연앙인구)를 되돌린 값
+G=[('15~29세',15,29),('30~34세',30,34),('35~39세',35,39),('40세 이상',40,49)]
+def kit(D,y0,y1):
+    r0,r1=B[y0]/D[y0],B[y1]/D[y1]
+    s=(D[y1]-D[y0])*(r0+r1)/2;q=(r1-r0)*(D[y0]+D[y1])/2
+    assert abs(s.sum()+q.sum()-(B[y1].sum()-B[y0].sum()))<1e-6
+    return s,q
+per=[(2015,2023),(2023,2024),(2024,2025),(2023,2025)];dec={}
+for y0,y1 in per:
+    s,q=kit(P,y0,y1);s2,_=kit(W.loc[15:49],y0,y1)
+    dec[f'{y0}-{y1}']=dict(s=[round(s.loc[a:c].sum()) for _,a,c in G],r=[round(q.loc[a:c].sum()) for _,a,c in G],S=round(s.sum()),R=round(q.sum()),S2=round(s2.sum()))
+# 3) 월별 출생·혼인과 결혼기간별 출생
+g=rd('DT_1B8000G').assign(v=lambda d:num(d.value));bm=g[g.c2=='10'].set_index('prd').v.sort_index();mm=g[g.c2=='20'].set_index('prd').v.sort_index()
+d=rd('DT_1B81A08');d=d[d.c2=='00'];D=d.assign(v=num(d.value),y=d.prd.astype(int)).pivot(index='c3',columns='y',values='v')
+ix={k:i for i,k in enumerate(mm.index)};M=mm.values
+def expo(y,i):  # 결혼 i년 차 부부의 연평균 수: 매월 시점의 직전 12i~12i+12개월 혼인
+    s=0
+    for mo in range(1,13):
+        a=ix[f'{y}{mo:02d}']-12*i;s+=(M[a]+M[a-12])/2+M[a-11:a].sum()
+    return s/12
+ys=range(2005,2026);E=pd.DataFrame({y:[expo(y,i) for i in range(10)] for y in ys})
+BD=D.loc[['01','03','06','09','12','15','18','21','24','27'],list(ys)].reset_index(drop=True);Rt=BD/E
+def couple(a,c):
+    q=((E[c]-E[a])*(Rt[a]+Rt[c])/2);w=((Rt[c]-Rt[a])*(E[a]+E[c])/2)
+    late=D.loc[['30','40','50'],c].sum()-D.loc[['30','40','50'],a].sum();non=D.loc['95',c]-D.loc['95',a];tot=D.loc['00',c]-D.loc['00',a]
+    assert abs(q.sum()+w.sum()+late+non-tot)<1
+    return dict(q=round(q.sum()),w=round(w.sum()+late),n=int(non),t=int(tot)),w
+cp,w=couple(2023,2025);cum=Rt.sum()
+back=float((np.minimum(Rt[2025],np.maximum(Rt[2019],Rt[2023]))-Rt[2023]).clip(lower=0).mul((E[2023]+E[2025])/2).sum()/w.sum())
+# 4) 혼인: 연령구조 대 혼인율
+h=rd('DT_1B83A02');H=h.assign(v=num(h.value),y=h.prd.astype(int)).pivot(index='n2',columns='y',values='v')
+ag={f'{a}세':[a] for a in range(15,40)};ag.update({f'{a} - {a+4}세':list(range(a,a+5)) for a in(40,45,50,55)})
+PP=pd.DataFrame({k:W.loc[v].sum() for k,v in ag.items()}).T;r=H.loc[list(ag)]/PP[H.columns]
+ms=((PP[2025]-PP[2022])*(r[2022]+r[2025])/2).sum();mr=((r[2025]-r[2022])*(PP[2022]+PP[2025])/2).sum()
+std=r.mul(PP[2019],axis=0).sum()
+# 5) 에코붐 '볼록한 부분'만 앞뒤 세대 크기로 깎았을 때
+def bump(lo,hi):
+    z={c:W.loc[2025-c,2025] for c in range(1985,2002)};k={c:(z[lo]+(z[hi]-z[lo])*(c-lo)/(hi-lo))/z[c] for c in range(1991,1996)}
+    x={y:sum(B.loc[y-c,y]*(1-k[c]) for c in k) for y in(2023,2025)};return round(x[2025]-x[2023])
+bp=[bump(1990,1996),bump(1989,1999)]
+# 6) 2025년 출산율 고정, 2050년까지
+f25=B[2025]/W.loc[15:49,2025];const={y:float((W.loc[15:49,y]*f25).sum()) for y in range(2015,2051)}
+# 7) 2026년: 10개월 실적 + 11·12월 가정(전년비 +11%, 10월 증가율)
+b26=bm['202601':'202610'].sum()+bm['202511':'202512'].sum()*1.11
+s26=const[2026]-const[2025]
+ex=[(k,int(v-bm['2023'+k[4:]])) for k,v in bm['202401':].items()]
+tot2=sum(v for k,v in ex if k<'202601');tm={c:sum(v for k,v in ex if k<=c)/tot2 for c in('202409','202503','202509')}
+z=rd('DT_1B8000F');ser=lambda c:{int(k):float(v) for k,v in zip(z[z.c1==c].prd,z[z.c1==c].value)}
+bi,tf=ser('11'),ser('30')
+t=rd('DT_1BPA101');v=rd('DT_1BPA004');v=v[v.c2=='20']
+pj={k:dict(t=[float(x) for x in t[(t.c1==k)&(t.prd>='2025')].sort_values('prd').value],b=[float(x)*1000 for x in v[v.c1==k].sort_values('prd').value]) for k in '123'}
+coh=lambda y:float(sum(B.loc[y-c,y] for c in range(1991,1996)))
+O=dict(births=[bi[y] for y in range(1970,2026)],tfr=[tf[y] for y in range(1970,2026)],proj=pj,
+ pyr=dict(m=[[round(np.nan_to_num(N['1'].loc[a,y])/1000) for a in range(101)] for y in Y],f=[[round(np.nan_to_num(N['2'].loc[a,y])/1000) for a in range(101)] for y in Y]),
+ dec=dec,couple=cp,back=round(back,3),cum=[round(cum[y],3) for y in range(2008,2026)],std=[round(std[y]/std[2019]*100,1) for y in range(2008,2026)],
+ marr=dict(s=round(ms),r=round(mr)),bump=bp,const=[round(const[y]) for y in range(2015,2051)],w30=[round(W.loc[30:34,y].sum()) for y in range(2015,2051)],
+ b26=round(b26),s26=round(s26),ex=ex,tm={k:round(x,3) for k,x in tm.items()},coh=[coh(2023),coh(2025)],w3034=[round(P.loc[30:34,y].sum()) for y in(2023,2025)])
+(R/'data/data.json').write_text(json.dumps(O,ensure_ascii=False,separators=(',',':')))
+with open(R/'data/birth_rebound.csv','w',newline='',encoding='utf-8-sig') as fo:
+    c=csv.writer(fo);c.writerow(['연도','출생아수','합계출산율','추계_중위_출생(7월~다음해6월)','추계_중위_출산율','추계_고위_출산율','추계_저위_출산율','30~34세여성','2025년출산율고정_출생'])
+    for y in range(1970,2076):
+        i=y-2025;c.writerow([y,bi.get(y,''),tf.get(y,'')]+([pj['1']['b'][i],pj['1']['t'][i],pj['2']['t'][i],pj['3']['t'][i]] if i>=0 else ['']*4)+[round(W.loc[30:34,y].sum()),round(const[y]) if y in const else ''])
+i=R/'index.html'
+if i.exists():i.write_text(re.sub(r'/\*DATA\*/.*?/\*END\*/',lambda _:'/*DATA*/'+(R/'data/data.json').read_text()+'/*END*/',i.read_text(),flags=re.S))
+print({k:x for k,x in O.items() if k not in('pyr','births','tfr','proj','ex')})
