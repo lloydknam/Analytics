@@ -1,4 +1,4 @@
-"""source.txt + size_staff.txt, size_budget.txt + 시도 경계 → data/data.js, data/agencies.csv
+"""source.txt + size_staff.txt, size_budget.txt(ALIO), size_web.txt(웹) + 시도 경계 → data/data.js, data/agencies.csv
 사용: python3 scripts/build.py <provinces.geo.json> <HangJeongDong_ver20261001.geojson>
 시도 경계는 lloydknam/housing-map/data, 행정동 경계는 vuski/admdongkor(통계청 원자료)"""
 import csv,json,math,sys,pathlib
@@ -19,6 +19,16 @@ def load(f):
         if now: al[k]=now
     return o,al
 staff,now=load('size_staff.txt'); budget,_=load('size_budget.txt')
+# ALIO에 없는 값은 웹에서 찾은 값으로 채운다. 기준과 출처를 함께 들고 다닌다
+web,SRC={},[]
+for l in open(D/'size_web.txt',encoding='utf-8'):
+    if l[0]=='#': continue
+    n,*q=l.rstrip('\n').split('|');assert len(q)==9 and n not in web,l;web[n]=q
+    assert not(n in staff and q[0]) and not(n in budget and q[4]),n
+    assert all(bool(q[i])==bool(q[i+1])==bool(q[i+2]) and (not q[i] or q[i+3].startswith('http')) for i in(0,4)),l
+def cite(kind,name,url):
+    if [name,url] not in SRC: SRC.append([name,url])
+    return [kind,SRC.index([name,url])]
 A=[]
 for l in open(D/'source.txt',encoding='utf-8'):
     if l[0]=='#' or not l.strip(): continue
@@ -30,6 +40,11 @@ for l in open(D/'source.txt',encoding='utf-8'):
         if k in staff: a['h']=staff[k]
         if k in budget: a['b']=budget[k]
         if k in now: a['now']=now[k]
+        if k in web:
+            q=web[k]
+            if q[0]: a['h']=float(q[0]);a['hs']=cite(*q[1:4])
+            if q[4]: a['b']=float(q[4]);a['bs']=cite(*q[5:8])
+            if q[8]: a['no']=q[8]
         A.append(a)
 # 검사: 발표·보도된 지역별 기관 수와 같은지
 c2=Counter(a['s'] for a in A if a['p']==2)
@@ -38,7 +53,7 @@ assert sum(a['p']==2 and 'from' not in a for a in A)==174
 c1=Counter(a['s'] for a in A if a['p']==1 and 'ind' not in a)
 assert c1=={'세종':19,'전남광주':16,'부산':13,'강원':12,'전북':12,'경북':12,'충북':11,'경남':11,'대구':10,'울산':9,'제주':6},c1
 assert sum('ind' in a for a in A)==22 and sum(a['p']==1 for a in A)==153
-assert set(staff)|set(budget)<={a['n'] for a in A} and set(budget)<=set(staff)
+assert set(staff)|set(budget)|set(web)<={a['n'] for a in A} and set(budget)<=set(staff)
 assert len({(a['n'],a['p']) for a in A})==len(A)
 # 2차 기관의 현재 본사 위치(동 단위)
 HQ={}
@@ -165,13 +180,18 @@ for m in('n','h','b'):
         out.append([f(t[0]),f(t[1]),round(r,2),f(fr[0]),f(fr[1])])
     layout[m]=dict(nodes={k:{q:f(v) for q,v in n.items()} for k,n in N.items()},pos=out,stay=[[f(C['x']+x),f(C['y']+y),f(C['x']+u),f(C['y']+v)] for (x,y),(u,v) in zip(stay,fib(166))],start=start)
     print(m,{k:(n['x'],n['y'],n['r']) for k,n in layout[m]['nodes'].items() if n['r']>25})
-out=dict(w=W,h=H,k=K_,zl=ZL,al=AL,hq=[[round(v,2) for v in q] if q else 0 for q in hq],gun=gun,land=land,layout=layout,sido={c:v[0] for c,v in CITY.items()},agencies=A)
+out=dict(w=W,h=H,k=K_,zl=ZL,al=AL,hq=[[round(v,2) for v in q] if q else 0 for q in hq],gun=gun,land=land,layout=layout,sido={c:v[0] for c,v in CITY.items()},src=SRC,agencies=A)
 (D/'data.js').write_text('window.DATA='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
+def val(a,m,k):
+    if m not in a: return '','',''
+    if m+'s' in a: q=a[m+'s'];return a[m],q[0],' '.join(SRC[q[1]])
+    return a[m],k,'ALIO'
 with open(D/'agencies.csv','w',newline='',encoding='utf-8-sig') as f:
-    w=csv.writer(f);w.writerow(['단계','시도','도시','분야(개인 분류)','기관','개별이전','출발','정원(명, ALIO 2026년 9월 말)','예산(백만원, ALIO 2026년 지출합계)','ALIO의 현재 이름','현재 본사 주소'])
-    for a in A: w.writerow([f"{a['p']}차",a['s'],a['c'],a['f'],a['n'],'예' if 'ind' in a else '',a.get('from','수도권'),a.get('h',''),a.get('b',''),a.get('now',''),a.get('ad','')])
+    w=csv.writer(f);w.writerow(['단계','시도','도시','분야(개인 분류)','기관','개별이전','출발','인원(명)','인원 기준','인원 출처','예산(백만원)','예산 종류','예산 출처','빈칸 설명','ALIO의 현재 이름','현재 본사 주소'])
+    for a in A: w.writerow([f"{a['p']}차",a['s'],a['c'],a['f'],a['n'],'예' if 'ind' in a else '',a.get('from','수도권'),*val(a,'h','정원 2026.9 말'),*val(a,'b','지출합계 2026'),a.get('no',''),a.get('now',''),a.get('ad','')])
 for m,u in(('h',1),('b',1e6)):
     for p in(1,2):
         L=[a for a in A if a['p']==p and m in a];q=Counter()
         for a in L:q[a['s']]+=a[m]/u
         print(m,p,len(L),round(sum(q.values()),2),[(k,round(v,2)) for k,v in q.most_common()],[(a['n'],round(a[m]/u,2)) for a in sorted(L,key=lambda a:-a[m])[:8]])
+for p in(1,2): print(p,'차 값 없음: 인원',[a['n'] for a in A if a['p']==p and 'h' not in a],'예산',[a['n'] for a in A if a['p']==p and 'b' not in a])

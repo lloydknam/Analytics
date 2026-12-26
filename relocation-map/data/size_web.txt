@@ -1,0 +1,104 @@
+# ALIO에 인원이나 예산이 없는 기관을 웹에서 찾아 채운 값 (2026-12-25~26 조회)
+# 기관|인원|인원 기준|출처|주소|예산(백만원)|종류와 연도|출처|주소|빈칸 설명
+# 예산을 찾지 못해 매출·비용·모금액으로 대신한 곳은 종류에 적었다. 자산은 쓰지 않았다
+농협중앙회|3007|2026.9 재직|THE VC|https://thevc.kr/nacf|9213560|매출 최근 결산|사람인|https://www.saramin.co.kr/zf_user/company-info/view/csn/bUI2Y0UzVTVteUhDdlpJODd2ekx0UT09/company_nm/%EB%86%8D%EC%97%85%ED%98%91%EB%8F%99%EC%A1%B0%ED%95%A9%EC%A4%91%EC%95%99%ED%9A%8C|
+한국은행|2495|2025년 말|한국은행|https://www.bok.or.kr/portal/main/contents.do?menuNo=200509|12754400|총비용 2025|한국은행 재무제표|https://www.bok.or.kr/portal/main/contents.do?menuNo=200516|
+수협중앙회|1400|약, 2026.12 보도|시민의창|http://www.civilreporter.co.kr/news/articleView.html?idxno=551574|2777200|매출 2024|캐치|https://m.catch.co.kr/Comp/CompSummary/466656|
+새마을금고중앙회|1200|약, 2026.12 노조|한국아이닷컴|https://www.hankooki.com/news/articleView.html?idxno=351521|8271600|사업수익 2024|머니투데이|https://www.mt.co.kr/finance/2026/03/04/2026030320090157997|
+산림조합중앙회|558|2026.12 경북도|파이낸셜뉴스|https://www.fnnews.com/news/202612250823091857|472500|매출 2024|경북매일|https://www.kbmaeil.com/article/20261223500365|
+산림교육원|30|2026.12 경북도|파이낸셜뉴스|https://www.fnnews.com/news/202612250823091857|||||
+한국마사회시설관리|1316|2026.12 경북도|파이낸셜뉴스|https://www.fnnews.com/news/202612250823091857|68657|매출 2025|인크루트|https://www.incruit.com/company/1683219382|
+서울보증보험|1538|2025.12|캐치|https://www.catch.co.kr/Comp/CompSummary/870145|2735300|매출 최근 결산|캐치|https://www.catch.co.kr/Comp/CompSummary/870145|
+한국과학기술연구원|944|2025.7 정규직|KIST|https://kist.re.kr/ko/intro/manpower-and-budget.do|445201|예산 2025|KIST|https://kist.re.kr/ko/intro/manpower-and-budget.do|
+한국건설기술연구원|850|2026.12 보도|충청뉴스|http://www.ccnnews.co.kr/news/articleView.html?idxno=419958|159552|매출 최근 결산|사람인|https://www.saramin.co.kr/zf_user/company-info/view/csn/eWRnejlxTGowWEFzbUV3OExZZlFtQT09/company_nm/%ED%95%9C%EA%B5%AD%EA%B1%B4%EC%84%A4%EA%B8%B0%EC%88%A0%EC%97%B0%EA%B5%AC%EC%9B%90|
+한국철도기술연구원|369|2026.12 충북도|경향신문|https://www.khan.co.kr/article/202612231444001/|121983|예산 2026|한국철도기술연구원|https://www.krri.re.kr/web/contents/krri030701.do|
+한국공항보안|2575|2026.12 충북도|경향신문|https://www.khan.co.kr/article/202612231444001/|131979|매출 최근 결산|사람인|https://www.saramin.co.kr/zf_user/company-info/view/csn/am8rT0dQaXBaR2N4YlRXdkdJbUdsdz09/company_nm/%ED%95%9C%EA%B5%AD%EA%B3%B5%ED%95%AD%EB%B3%B4%EC%95%88(%EC%A3%BC)|
+KAC공항서비스|1144|2026.12 충북도|경향신문|https://www.khan.co.kr/article/202612231444001/|70830|매출 2025|나무위키|https://namu.wiki/w/KAC%EA%B3%B5%ED%95%AD%EC%84%9C%EB%B9%84%EC%8A%A4|
+한국교육시설안전원|173|2026.12 충북도|경향신문|https://www.khan.co.kr/article/202612231444001/|46470|매출 최근 결산|자소설닷컴|https://jasoseol.com/companies/12819|
+학교안전공제중앙회|39|2026.12 충북도|경향신문|https://www.khan.co.kr/article/202612231444001/|||||
+신용회복위원회|470|2026.12 세종시|천지일보|https://www.newscj.com/news/articleView.html?idxno=3459913|105860|매출 2025|잡코리아|https://www.jobkorea.co.kr/Company/1371826|
+예울에프엠씨|80|2026.12 세종시|천지일보|https://www.newscj.com/news/articleView.html?idxno=3459913|||||
+한국대학교육협의회|93|2026.12 세종시|천지일보|https://www.newscj.com/news/articleView.html?idxno=3459913|122431|예산 2026|대교협 정기총회 자료|https://www.kcue.or.kr/_upload/pds/2026/03/04/application_b8564b08dd9a2e618265bb446e0ad812.pdf|
+한국전문대학교육협의회|33|2026.12 세종시|천지일보|https://www.newscj.com/news/articleView.html?idxno=3459913|||||
+방송미디어통신심의위원회|208|2026.12 세종시|천지일보|https://www.newscj.com/news/articleView.html?idxno=3459913|34893|방발기금 지원 예산 2026|미디어스|https://m.news.nate.com/view/20260514n26977|
+언론중재위원회|100|2026.12 세종시|천지일보|https://www.newscj.com/news/articleView.html?idxno=3459913|14719|방발기금 지원 예산 2026|미디어스|https://m.news.nate.com/view/20260514n26977|
+코바코파트너스|142|2026.12 세종시|천지일보|https://www.newscj.com/news/articleView.html?idxno=3459913|||||
+사회복지공동모금회|354|2026.12 정원|강원신문|https://www.gwnews.org/news/articleView.html?idxno=273911|986400|모금액 2025|더나은미래|https://futurechosun.com/archives/143147|
+지방공기업평가원|65|2026.12 정원|강원신문|https://www.gwnews.org/news/articleView.html?idxno=273911|||||
+한국지방세연구원|78|2026.12 정원|강원신문|https://www.gwnews.org/news/articleView.html?idxno=273911|||||
+한국지역난방기술|262|2026.12 보도|헤럴드경제|https://biz.heraldcorp.com/article/10978774|50500|매출 2025|캐치|https://www.catch.co.kr/Comp/RecruitInfo/244465|
+지역난방안전|216|2026.12 보도|헤럴드경제|https://biz.heraldcorp.com/article/10978774|19209|매출 2025|잡코리아|https://m.jobkorea.co.kr/company/45449125|
+지역난방플러스|384|2026.12 보도|헤럴드경제|https://biz.heraldcorp.com/article/10978774|||||
+엘에이치주거복지정보|613|2026.12 진주시의회|펜앤마이크|https://www.pennmike.com/news/articleView.html?idxno=135251|35293|매출 최근 결산|캐치|https://www.catch.co.kr/Comp/CompInfo/JH8618|
+GKLWITH|401|재직|인크루트|https://www.incruit.com/company/1679824242|20897|매출 2025|인크루트|https://www.incruit.com/company/1679824242|
+한국해운조합|299|최근|자소설닷컴|https://jasoseol.com/companies/2914|109300|매출 최근 결산|자소설닷컴|https://jasoseol.com/companies/2914|
+직업능력심사평가원|96|최근|잡플래닛|https://www.jobplanet.co.kr/companies/308787/landing/%ED%95%9C%EA%B5%AD%EA%B8%B0%EC%88%A0%EA%B5%90%EC%9C%A1%EB%8C%80%ED%95%99%EA%B5%90-%EC%A7%81%EC%97%85%EB%8A%A5%EB%A0%A5%EC%8B%AC%EC%82%AC%ED%8F%89%EA%B0%80%EC%9B%90|||||
+겨레말큰사전남북공동편찬사업회|20|2026.12 세종시|도민연합뉴스|https://www.krcom.co.kr/news/articleView.html?idxno=305938|||||
+한국교직원공제회|514|2026|잡코리아|https://www.jobkorea.co.kr/Company/1331674/Info|6477200|매출 2025|잡코리아|https://www.jobkorea.co.kr/Company/1331674/Info|
+대한지방행정공제회|184|2026.10 재직|THE VC|https://thevc.kr/poba|2863200|매출 2025|나무위키|https://namu.wiki/w/%EB%8C%80%ED%95%9C%EC%A7%80%EB%B0%A9%ED%96%89%EC%A0%95%EA%B3%B5%EC%A0%9C%ED%9A%8C|
+군인공제회|272|2026.9 재직|THE VC|https://thevc.kr/mmaa|1399050|매출 2024|잡코리아|https://m.jobkorea.co.kr/company/16152989|
+과학기술인공제회|106|2026.9 재직|THE VC|https://thevc.kr/sema|1470700|매출 2025|잡코리아|https://www.jobkorea.co.kr/recruit/co_read/c/sema8880|
+경찰공제회|144|2026.5 재직|THE VC|https://thevc.kr/pmaa|458368|매출 2025|사람인|https://m.saramin.co.kr/job-search/view?rec_idx=46573371|
+대한소방공제회|40|2026년 재직|사람인|https://www.saramin.co.kr/zf_user/company-info/view/csn/djVtTTJobm5seDE2NEdnNTNOOUtZdz09/company_nm/%EB%8C%80%ED%95%9C%EC%86%8C%EB%B0%A9%EA%B3%B5%EC%A0%9C%ED%9A%8C|253485|매출 2025|사람인|https://www.saramin.co.kr/zf_user/company-info/view/csn/djVtTTJobm5seDE2NEdnNTNOOUtZdz09/company_nm/%EB%8C%80%ED%95%9C%EC%86%8C%EB%B0%A9%EA%B3%B5%EC%A0%9C%ED%9A%8C|
+한국지방재정공제회|176|최근|자소설닷컴|https://jasoseol.com/companies/695|297500|매출 최근 결산|자소설닷컴|https://jasoseol.com/companies/695|
+교정공제회|17|2026년 재직|사람인|https://www.saramin.co.kr/zf_user/company-info/view/csn/UDNha1Y1WCtVZE1FbzRkd0gwM1A4dz09/company_nm/%EA%B5%90%EC%A0%95%EA%B3%B5%EC%A0%9C%ED%9A%8C(%EC%9E%AC)|5672|매출 2021|잡코리아|https://www.jobkorea.co.kr/company/42620326|
+대중소기업농어업협력재단|174|2026.9 재직|THE VC|https://thevc.kr/largensmallbusinessruralaffairscooperationfoundation|404015|매출 2025|인크루트|https://www.incruit.com/company/1680320599/|
+국방신속획득기술연구원|55|최근|원티드|https://www.wanted.co.kr/company/a200913b970b30ff79832af15b87bff3ac1f7c8a|||||
+국립장기조직혈액관리원|34|정원|나무위키|https://namu.wiki/w/%EA%B5%AD%EB%A6%BD%EC%9E%A5%EA%B8%B0%EC%A1%B0%EC%A7%81%ED%98%88%EC%95%A1%EA%B4%80%EB%A6%AC%EC%9B%90|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국외소재문화유산재단|28|2026|서울경제|https://www.sedaily.com/article/20042162|8600|예산 2026|서울경제|https://www.sedaily.com/article/20042162|
+국가녹색기술연구소|57|재직|인크루트|https://www.incruit.com/company/1659775142/|12214|매출 2022|인크루트|https://www.incruit.com/company/1659775142/|
+차세대수치예보모델개발사업단|96|재직|인크루트|https://www.incruit.com/company/1682759390/|11935|매출 2025|인크루트|https://www.incruit.com/company/1682759390/|
+국립농산물품질관리원|160|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186229|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+농림축산검역본부|630|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186229|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국립종자원|95|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186229|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+조달청 조달품질원|83|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186229|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+우정사업조달센터|110|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186229|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국립수산물품질관리원|64|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172132663|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국립해양조사원|97|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172132663|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+한국예탁결제원|741|2025년 말|잡코리아|https://www.jobkorea.co.kr/Company/1446654|489110|매출 2025|잡코리아|https://www.jobkorea.co.kr/Company/1446654|
+중앙교육연수원|99|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172185630|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+중앙신체검사소|55|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172185630|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+중앙119구조본부|59|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172185630|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국립전파연구원|142|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186020|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+우정사업정보센터|891|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186020|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+농식품공무원교육원|66|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186020|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+해양경찰교육원|149|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186020|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+고용노동부 고객상담센터|126|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186427|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국립재난안전연구원|136|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186427|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국립과학수사연구원|170|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186818|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+한국지방행정연구원|112|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186818|||||
+산림항공본부|80|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186818|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+한국농수산대학|161|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172185800|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+농촌진흥청|449|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172185800|1139400|예산 2026, 소속 과학원 포함|더팩트|https://news.tf.co.kr/read/ogmeta/2360567.htm|
+국립농업과학원|1162|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172185800|||||농촌진흥청 예산에 들어 있습니다
+국립식량과학원|318|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172185800|||||농촌진흥청 예산에 들어 있습니다
+국립원예특작과학원|481|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172185800|||||농촌진흥청 예산에 들어 있습니다
+국립축산과학원|314|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172185800|||||농촌진흥청 예산에 들어 있습니다
+지방자치인재개발원|100|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172185800|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+한국식품연구원|440|2026.4 재직|캐치|https://www.catch.co.kr/Comp/CompSummary/001545|64566|매출 2025|사람인|https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=33902655|
+중앙관세분석소|26|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172186624|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국토교통인재개발원|43|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172187029|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국세공무원교육원|69|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172187029|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국세청 주류면허지원센터|26|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172187029|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국세청 국세상담센터|121|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172187029|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국립기상과학원|162|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172187029|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국가공무원인재개발원|123|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172180077|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+법무연수원|114|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172180077|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국가기술표준원|290|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172180077|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+식품의약품안전처|645|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172180077|832000|예산 2026|정책브리핑|https://www.korea.kr/multi/visualNewsView.do?newsId=148955968|
+질병관리본부|738|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172180077|1335900|예산 2026|질병관리청|https://www.kdca.go.kr/bbs/kdca/42/215504/artclView.do|
+식품의약품안전평가원|245|이전 승인 인원|국토부 혁신도시발전추진단|https://innocity.molit.go.kr/content.do?key=2208172180077|||||식품의약품안전처 예산에 들어 있습니다
+경찰대학|235|이전 인원 2015년 기준|국토부 혁신도시 백서|https://www.codil.or.kr/filebank/original/RK/OTKCRK181109/OTKCRK181109.pdf?stream=T|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+경찰인재개발원|150|이전 인원 2015년 기준|국토부 혁신도시 백서|https://www.codil.or.kr/filebank/original/RK/OTKCRK181109/OTKCRK181109.pdf?stream=T|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+경찰수사연수원|56|이전 인원 2015년 기준|국토부 혁신도시 백서|https://www.codil.or.kr/filebank/original/RK/OTKCRK181109/OTKCRK181109.pdf?stream=T|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국립특수교육원|61|이전 인원 2015년 기준|국토부 혁신도시 백서|https://www.codil.or.kr/filebank/original/RK/OTKCRK181109/OTKCRK181109.pdf?stream=T|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+관세국경관리연수원|25|이전 인원 2015년 기준|국토부 혁신도시 백서|https://www.codil.or.kr/filebank/original/RK/OTKCRK181109/OTKCRK181109.pdf?stream=T|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+재외동포재단|36|이전 인원 2015년 기준|국토부 혁신도시 백서|https://www.codil.or.kr/filebank/original/RK/OTKCRK181109/OTKCRK181109.pdf?stream=T|||||
+한국건설관리공사|125|이전 인원 2015년 기준|국토부 혁신도시 백서|https://www.codil.or.kr/filebank/original/RK/OTKCRK181109/OTKCRK181109.pdf?stream=T|||||
+기상청 기상통신소|9|이전 인원 2015년 기준|국토부 혁신도시 백서|https://www.codil.or.kr/filebank/original/RK/OTKCRK181109/OTKCRK181109.pdf?stream=T|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국방대학교|490|이전한 교직원 2017년|국토부 보도자료|https://m.korea.kr/briefing/pressReleaseView.do?newsId=156227888|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+국가과학기술연구회|190|2026.11 재직|THE VC|https://thevc.kr/nst|||||
+건강보험분쟁조정위원회 사무국|16|강원 이전 18곳 정원 합계 2,247명에서 나머지를 뺀 값|강원신문|https://www.gwnews.org/news/articleView.html?idxno=273911|||||소속 부처 예산에 들어 있어 따로 나온 값이 없습니다
+사립학교교직원연금공단|||||6712300|기금 총지출 2026|개혁연구원, 열린재정|https://reforminst.org/topics/pension/report|
+선박안전기술공단|||||||||지금은 한국해양교통안전공단입니다. 2차 목록에 있는 값을 두 번 세지 않으려고 비웠습니다
+한국광물자원공사|||||||||2021년 한국광해관리공단과 합쳐 한국광해광업공단이 되었습니다. 한국광해관리공단에 더했습니다

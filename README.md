@@ -7,7 +7,7 @@
 | 폴더 | 내용 |
 |---|---|
 | [co2-globe/](co2-globe/) | 나라별 CO₂ 지구본: 1850~2025년 220곳의 그해 배출·1인당·누적을 굴뚝(부피가 값에 정비례)·색으로 재생하고 점 하나를 배출 10억톤으로 쌓아 보여 줌, 연기 넓이는 그해 배출량에 비례 (자료: Our World in Data, Global Carbon Budget 2026). `scripts/`에서 `npm i` → `node build.mjs <owid-co2-data.csv>`(누적 합계 검사 포함) → 문구를 바꾸면 `python3 fonts.py`(부분 글꼴) |
-| [relocation-map/](relocation-map/) | 공공기관 지방이전 지도: 1차 153곳·2차 176곳을 인원·예산에 비례하는 원으로 표시 (이전 과정 슬라이더, 수도권 확대 시 2차 174곳의 현재 본사 위치, 확대·이동, 지역·분야·이름·초성 검색, 분야 집적도, 인원×예산 비교, 잔류 기준). 원자료는 `data/source.txt`(명단)·`data/size_staff.txt`(ALIO 정원)·`data/size_budget.txt`(ALIO 지출합계)·`data/hq.txt`(현재 본사 주소, 동 단위 좌표), `python3 scripts/build.py <시도경계.geo.json> <행정동경계.geojson>`(housing-map의 `data/provinces.geo.json`, vuski/admdongkor `ver20261001`)으로 합계 검사 후 데이터 생성 |
+| [relocation-map/](relocation-map/) | 공공기관 지방이전 지도: 1차 153곳·2차 176곳을 인원·예산에 비례하는 원으로 표시 (이전 과정 슬라이더, 수도권 확대 시 2차 174곳의 현재 본사 위치, 확대·이동, 지역·분야·이름·초성 검색, 분야 집적도, 인원×예산 비교, 잔류 기준). 원자료는 `data/source.txt`(명단)·`data/size_staff.txt`(ALIO 정원)·`data/size_budget.txt`(ALIO 지출합계)·`data/size_web.txt`(ALIO에 없는 기관을 웹에서 찾은 인원·예산, 기준과 출처 주소 포함)·`data/hq.txt`(현재 본사 주소, 동 단위 좌표), `python3 scripts/build.py <시도경계.geo.json> <행정동경계.geojson>`(housing-map의 `data/provinces.geo.json`, vuski/admdongkor `ver20261001`)으로 합계 검사 후 데이터 생성 |
 | [youth-employment/](youth-employment/) | 청년 고용 히스토리컬 통계 (CSV 데이터셋, 검사 스크립트, Chart.js 뷰어) |
 | [IMF30/](IMF30/) | IMF 외환위기 30주년 기획보도 페이지 (위기 연표, 외환보유액·환율, 30대 그룹 생존지도, 금융기관 퇴출 점그래프, 사회 지표, 나의 1997 계산기). 데이터는 `IMF30/data/imf30.json` |
 | [budget-2027/](budget-2027/) | 2027년 예산 정부안 대비 국회 확정안 비교 (열린재정 세부사업 10,702행, 버블 지도·이관 흐름·감액 구성·검색 표). `scripts/build.py` → `scripts/layout.js` 순으로 데이터 생성 |
