@@ -15,13 +15,11 @@ h3{font-size:18px;line-height:1.45;margin:0;font-weight:700;letter-spacing:-.01e
 p{margin:0 0 14px;max-width:690px;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}
 header{padding:clamp(40px,7vw,76px) 0 0}header>p{font-size:18px;color:var(--sub)}
 section{padding-top:clamp(68px,9vw,108px)}
-.ans{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin:34px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
-.ans li{padding:18px 0 0}.ans b{display:block;font-size:clamp(32px,3.9vw,42px);line-height:1.15;font-weight:800;letter-spacing:-.035em}.ans strong{display:block;margin:6px 0 4px}.ans span{font-size:15.5px;line-height:1.6;color:var(--sub);display:block}
+.led{list-style:none;margin:30px 0 0;padding:0;border-top:2px solid var(--ink)}.led li{display:grid;grid-template-columns:minmax(0,1.25fr) 104px minmax(0,1fr);gap:0 24px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.led strong{display:block;font-size:18px;line-height:1.4;letter-spacing:-.01em}.led span{display:block;font-size:14.5px;line-height:1.5;color:var(--sub)}.vl{text-align:right;font-variant-numeric:tabular-nums}.vl b{display:block;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.03em}.br{position:relative;height:26px}.br i{position:absolute;top:0;bottom:0;border-radius:3px}.led .tot{border-bottom:0;border-top:1.5px solid var(--ink);margin-top:-1px}@media(max-width:700px){.led li{grid-template-columns:minmax(0,1fr) 88px;gap:8px 14px}.br{grid-column:1/-1;height:14px}}
 .fig{margin:30px 0 0}.dek{font-size:15px;line-height:1.55;color:var(--sub);margin:3px 0 12px}.src{font-size:14px;line-height:1.6;color:var(--sub);margin:10px 0 0}
 .play{background:var(--soft);border-radius:18px;padding:clamp(20px,3vw,34px)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
-@media(max-width:960px){.ans{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.ans,.two{grid-template-columns:1fr}.ans li{padding:16px 0;border-bottom:1px solid var(--line)}.play{margin-left:-20px;margin-right:-20px;border-radius:0}}
+@media(max-width:760px){.two{grid-template-columns:1fr}.play{margin-left:-20px;margin-right:-20px;border-radius:0}}
 svg{display:block;width:100%;overflow:visible;touch-action:pan-y}svg text{font:500 13px var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}svg .t{fill:var(--sub)}svg .b{font-weight:700}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 12px}
 button{font:600 15px var(--sans);color:var(--ink);cursor:pointer;min-height:44px;border:1px solid var(--line);background:#fff;padding:6px 15px;border-radius:10px}
@@ -45,11 +43,14 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 0 50px;font
 <header><h1>출산율 반등, 에코붐 덕분일까 정책 덕분일까</h1>
 <p>출생아는 2023년 23만 명에서 2025년 25만 4천 명으로 늘었습니다. 베이비붐이 에코붐을 낳고, 그 에코붐이 다시 자녀를 낳는 <b>제2차 에코붐</b>의 영향인지, 정책의 결과인지를 나누어 계산했습니다.</p>
 <p style="color:var(--ink)">계산 결과 세대의 메아리는 실제로 있었고, 최근 출생아 증가분의 약 30%에 해당합니다. 이 메아리가 잦아드는 2030년대에는 출생아가 빠르게 줄어들 가능성이 큽니다. 합계출산율이 오른 것은 메아리로 설명되지 않습니다. 가장 큰 후보는 코로나로 미뤘던 결혼이 돌아온 효과입니다.</p>
-<ul class="ans"><li><b style="color:var(--pop)">약 +29%</b><strong>에코붐 메아리의 몫 (17~37%)</strong><span>에코붐 세대가 앞뒤 세대보다 많아서 더 태어난 몫입니다. 다만 다른 세대의 인구 감소가 같은 크기로 지워, 인구구조 전체의 순기여는 약 0%입니다.</span></li>
-<li><b style="color:var(--cov)">약 45%</b><strong>코로나로 미룬 결혼의 몫 (25~58%)</strong><span>2020~2023년에 밀린 결혼이 2024년부터 몰렸고, 그 부부들이 1~2년 안에 아이를 낳은 몫입니다. 결혼이 비었던 연차의 감소는 뺐습니다.</span></li>
-<li><b style="color:var(--pol)">약 20%</b><strong>정책 몫의 어림값 (10~40%)</strong><span>한국은행 추정 계수에 지출과 휴직 증가를 가정해 넣은 값입니다. 측정된 효과가 아닙니다.</span></li>
-<li><b style="color:var(--act)">약 35%</b><strong>아직 원인을 못 가른 출산 행동 변화</strong><span>결혼한 지 오래된 부부의 출산 증가, 인식, 주거와 경기, 계수로 잡지 못한 정책이 섞여 있습니다.</span></li></ul>
-<p class="src" style="margin-top:18px">2023~2025년 출생아 증가분 기준입니다. 메아리 +29%와 다른 세대의 감소 −29%가 서로 지워지고, 나머지 세 몫을 더하면 100%가 됩니다. 미룬 결혼이 돌아오는 데 정책이 도움을 줬을 수 있어 두 몫은 일부 겹칠 수 있습니다.</p></header>
+<ol class="led" aria-label="2023~2025년 출생아 증가분의 구성">
+<li><div class="nm"><strong>에코붐 메아리</strong><span>에코붐 세대가 앞뒤 세대보다 많아서 더 태어난 몫 (범위 17~37%)</span></div><div class="vl"><b>+29%</b><span>+6,900명</span></div><div class="br" aria-hidden="true"><i style="left:0%;width:29%;background:var(--pop)"></i></div></li>
+<li><div class="nm"><strong>다른 세대의 인구 감소</strong><span>에코붐 앞뒤의 세대가 작아 덜 태어난 몫. 메아리를 거의 그대로 지웁니다</span></div><div class="vl"><b>−29%</b><span>−7,100명</span></div><div class="br" aria-hidden="true"><i style="left:0%;width:29%;background:var(--mute)"></i></div></li>
+<li><div class="nm"><strong>코로나로 미룬 결혼</strong><span>밀린 결혼이 2024년부터 몰려 1~2년 안에 출산으로 이어진 몫 (범위 25~58%)</span></div><div class="vl"><b>+45%</b><span>+11,000명</span></div><div class="br" aria-hidden="true"><i style="left:0%;width:45%;background:var(--cov)"></i></div></li>
+<li><div class="nm"><strong>정책</strong><span>한국은행 계수에 지출과 휴직 증가를 가정해 넣은 어림값. 측정된 효과가 아닙니다 (범위 10~40%)</span></div><div class="vl"><b>+18%</b><span>+4,500명</span></div><div class="br" aria-hidden="true"><i style="left:45%;width:18%;background:var(--pol)"></i></div></li>
+<li><div class="nm"><strong>아직 원인을 못 가른 몫</strong><span>위 항목을 모두 뺀 나머지. 결혼한 지 오래된 부부의 출산, 인식, 주거와 경기, 계수로 잡지 못한 정책</span></div><div class="vl"><b>+37%</b><span>+9,000명</span></div><div class="br" aria-hidden="true"><i style="left:63%;width:37%;background:var(--act)"></i></div></li>
+<li class="tot"><div class="nm"><strong>합계</strong><span>2023년 23만 명에서 2025년 25만 4천 명으로 늘어난 출생아</span></div><div class="vl"><b>100%</b><span>+24,300명</span></div><div class="br" aria-hidden="true"><i style="left:0;width:100%;background:var(--ink)"></i></div></li></ol>
+<p class="src">위에서 아래로 더하면 100%입니다. 인구구조에 해당하는 위 두 줄은 서로 지워져 순기여가 0에 가깝습니다. 비율은 가운데 추정값이고, 미룬 결혼이 돌아오는 데 정책이 도움을 줬다면 두 몫은 일부 겹칠 수 있습니다.</p></header>
 
 <section id="echo"><h2>베이비붐의 메아리가 한 번 더 돌아왔습니다</h2>
 <p>인구구조로 반등을 설명하는 쪽의 핵심 주장은 세대의 메아리입니다. 베이비붐 세대가 자녀를 낳아 에코붐이 생겼고, 이제 에코붐 세대가 자녀를 낳으면서 제2차 에코붐이 왔다는 것입니다. 출생 기록에서 엄마의 태어난 해를 따라가 보면 이 연결은 실제로 확인됩니다.</p>
@@ -147,7 +148,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 0 50px;font
 <li>보건사회연구원의 <a href="https://www.unipress.co.kr/news/articleView.html?idxno=14759">2026년 6월 분석</a>은 2025년 30~34세 인구구조 효과를 +2,281명으로 추정했습니다. 이 페이지의 값은 +2,591명입니다.</li>
 <li>분해는 회계적 계산입니다. 어느 요인이 원인인지는 보여 주지 못합니다. 세대가 커서 결혼 시장이나 주거 경쟁이 달라지는 간접 효과도 잡히지 않습니다.</li>
 <li>미룬 결혼의 몫은 여성 연령구조를 고정한 혼인율의 추세로 ‘코로나가 없었을 때’를 만들고, 추세를 넘은 결혼이 밀린 결혼을 먼저 메운다고 놓아 계산했습니다. 추세를 넘은 결혼에는 정책이나 인식 변화로 늘어난 결혼도 섞여 있을 수 있습니다.</li>
-<li>정책 몫 20%와 범위 10~40%는 가정에 따라 달라지는 개인 계산입니다. 나머지 35%는 100%에서 미룬 결혼과 정책의 몫을 뺀 값이라 두 추정이 달라지면 함께 바뀝니다.</li>
+<li>정책 몫 18%와 범위 10~40%는 가정에 따라 달라지는 개인 계산입니다. 나머지 37%는 100%에서 다른 항목을 뺀 값이라 두 추정이 달라지면 함께 바뀝니다.</li>
 <li>장래인구추계의 출생아 수는 인구동향의 연간 수치와 기준이 달라 바로 이어지지 않습니다. 2025년 값이 인구동향은 25만 4천 명, 추계는 28만 명입니다. 추계는 7월부터 다음 해 6월까지이고 외국인을 포함한 값으로 보입니다.</li>
 <li>2026년 출생아 28만 9천 명은 10월까지의 실적에 11~12월 증가율을 10월과 같은 11%로 놓은 어림값입니다.</li></ul>
 <p style="margin-top:22px">자료: 국가데이터처 KOSIS 인구동향조사(출생·혼인, 2026년 10월까지), <a href="https://www.fnnews.com/news/202612101124287124">장래인구추계 2025~2075년</a>(2026.12.10). 정책 계수는 <a href="https://www.imaeil.com/page/view/2023122914191300933">한국은행 분석 보도</a>, 육아휴직급여는 <a href="https://biz.heraldcorp.com/article/10845508">결산 검토보고서 보도</a>를 인용했습니다.</p>
