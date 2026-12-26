@@ -1,13 +1,11 @@
-import sys;sys.argv=['x','DT_1B8000G']
-import runpy,pathlib
-src=(pathlib.Path(__file__).parent/'fetch.py').read_text().split("for t in sys.argv[1:]")[0]
-exec(src.replace("__file__",repr(str(pathlib.Path(__file__).parent/'fetch.py'))))
-seen={}
-for q in ['모의 연령별 출산율','합계출산율','출산순위별 출생','결혼생활기간별 출생','동거기간별 출생','월.분기.연간 인구동향','인구동향','출생','혼인']:
-    d=req('statisticsSearch.do',method='getList',searchNm=q,orgId='101',resultCount='200')
-    if not isinstance(d,list):print(q,d);continue
-    for x in d:
-        t=x.get('TBL_ID')
-        if t in seen:continue
-        seen[t]=1
-        if '2026' in str(x.get('END_PRD_DE','')) or any(w in x.get('TBL_NM','') for w in('월','분기')):print(t,x.get('TBL_NM'),x.get('STRT_PRD_DE'),x.get('END_PRD_DE'))
+import pathlib
+P=pathlib.Path(__file__).parent/'fetch.py'
+exec(P.read_text().split("for t in sys.argv[1:]")[0].replace("__file__",repr(str(P))))
+for t in ['DT_1SSFA056R','DT_1SSFA196R']:
+    meta(t)
+    for y in ('2018','2020','2022','2024','2026'):
+        for n in (2,1,3):
+            d=req('Param/statisticsParameterData.do',method='getList',orgId='101',tblId=t,prdSe='F',startPrdDe=y,endPrdDe=y,itmId='ALL',**{f'objL{i+1}':'ALL' for i in range(n)})
+            if isinstance(d,list):break
+        if not isinstance(d,list):print('KK',t,y,d);continue
+        for x in d[:18]:print('KK',t,y,x.get('C1_NM'),x.get('C2_NM'),x.get('ITM_NM'),x.get('DT'))
