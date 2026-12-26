@@ -129,9 +129,10 @@ def delay6(a0,slow=1.0):
     return ((L(C,2026)-L(T,2026))-(L(C,2023)-L(T,2023)))/inc6*100
 c6=[delay6(a) for a in(2012,2013,2014,2015,2016,2010)]+[delay6(2012,.5),delay6(2012,0.0)]
 tri=lambda x:[round(sorted(x)[1],1),round(float(np.median(x)),1),round(sorted(x)[-2],1)]   # 양 끝 하나씩 뺀 범위와 가운데 값
-dt6=float(tf[2025]*by[2026]/by[2025]/((RP.loc[15:49,2026]*fr(2025)).sum()/(RP.loc[15:49,2025]*fr(2025)).sum())-tf[2023]);pol6=lambda g,l:(.055/.8*g+.096/51.1*l)/dt6*100
+dt6=float(tf[2025]*by[2026]/by[2025]/((RP.loc[15:49,2026]*fr(2025)).sum()/(RP.loc[15:49,2025]*fr(2025)).sum())-tf[2023]);# 재정지원·육아휴직(한국은행 계수) + 청약 신생아 물량 h만 가구 × 보유 여부별 3년 출산 차이 8.2%p
+pol6=lambda g,l,h:(.055/.8*g+.096/51.1*l)/dt6*100+h*1e4*.082/3*10/12/inc6*100
 y26=dict(b=[int(by[2023]),int(by[2026])],inc=int(inc6),g=round((by[2026]/by[2023]-1)*100,1),netp=round(float(net6/inc6*100),1),echo=tri(e6),echos=[round(x,1) for x in e6],elv=round(elv),cov=tri(c6),covs=[round(x,1) for x in c6],
- pol=[round(pol6(*x),2) for x in((.08,2),(.15,4),(.3,8))],cplp=round(cpl/inc6*100,1),dt=round(dt6,4),w3034=[round(float(RP.loc[30:34,y].sum())) for y in(2022,2023,2025,2026)],w3539=[round(float(RP.loc[35:39,y].sum())) for y in(2022,2023,2025,2026)],echoB=[round(float(sum(B.loc[y-c,y] for c in range(1991,1996)))) for y in(2023,2025)])
+ pol=[round(pol6(*x),2) for x in((.08,2,1.7),(.15,4,2.7),(.3,8,9))],cplp=round(cpl/inc6*100,1),dt=round(dt6,4),w3034=[round(float(RP.loc[30:34,y].sum())) for y in(2022,2023,2025,2026)],w3539=[round(float(RP.loc[35:39,y].sum())) for y in(2022,2023,2025,2026)],echoB=[round(float(sum(B.loc[y-c,y] for c in range(1991,1996)))) for y in(2023,2025)])
 t=rd('DT_1BPA101');v=rd('DT_1BPA004');v=v[v.c2=='20']
 pj={k:dict(t=[float(x) for x in t[(t.c1==k)&(t.prd>='2025')].sort_values('prd').value],b=[float(x)*1000 for x in v[v.c1==k].sort_values('prd').value]) for k in '123'}
 coh=lambda y:float(sum(B.loc[y-c,y] for c in range(1991,1996)))
