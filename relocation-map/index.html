@@ -6,7 +6,7 @@
 <link rel="icon" href="assets/favicon.svg"><meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="assets/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1226c"></head><body>
+<link rel="stylesheet" href="style.css?v=1226d"></head><body>
 <header class="stage" id="stage">
 <canvas id="cv" aria-hidden="true"></canvas>
 <div class="labels" id="labels" role="group" aria-label="도시"></div>
@@ -30,13 +30,9 @@
 <ol class="list" id="pl"></ol></div></section>
 </header>
 <main class="wrap">
-<section class="sec"><div><h2 id="h-fl"></h2><p class="dek" id="d-fl"></p><div class="seg" id="fm" role="group" aria-label="띠 굵기 기준"><button data-v="n">기관 수</button><button data-v="h">인원</button></div></div><div><div class="fl" id="fl" role="group" aria-label="지금 있는 곳과 옮겨 갈 시도"></div><div class="fd" id="fd" aria-live="polite"></div></div></section>
 <section class="sec"><div><h2 id="h-heat"></h2><p class="dek">칸의 숫자는 기관 수입니다. 분야는 이름과 업무를 보고 나눈 개인 분류입니다. 칸을 누르면 지도에서 보여 줍니다.</p><div class="seg" id="hp" role="group" aria-label="단계"><button data-v="1">1차</button><button data-v="2">2차</button><button data-v="0">합계</button></div></div><div class="scroll" tabindex="0" role="region" aria-label="지역별 분야 표"><table id="heat"></table></div></section>
 <section class="sec"><div><h2 id="h-rb"></h2><p class="dek" id="d-rb"></p><div class="seg" id="rm" role="group" aria-label="비교 기준"><button data-v="h">인원</button><button data-v="b">예산</button><button data-v="n">기관 수</button></div></div><div><p class="key"><span><i class="d p2"></i>2차</span><span><i class="d p1"></i>1차</span></p><div class="bars" id="rb"></div></div></section>
 <section class="sec"><div><h2>2차에서 예산은 예금보험공사, 인원은 한국도로공사서비스가 가장 큽니다</h2><p class="dek">인원과 예산이 모두 확인된 127곳입니다. 위로 갈수록 예산이, 오른쪽으로 갈수록 인원이 많습니다. 세로 눈금은 한 칸에 열 배입니다. 점을 누르면 지도에서 보여 줍니다.</p></div><div id="sc"></div></section>
-<section class="sec"><div><h2>기관은 늘었는데 옮기는 사람은 줄었습니다</h2><p class="dek">2차의 지역별 이동 인원은 공개되지 않았습니다. 정부는 기관별로 수도권에 남을 부서를 심사해야 한다는 이유를 들었습니다.</p>
-<table class="nums"><thead><tr><td></td><th scope="col">1차</th><th scope="col">2차</th></tr></thead><tbody><tr><th scope="row">기관</th><td>153곳</td><td>174곳</td></tr><tr><th scope="row">종사자</th><td>51,700명</td><td>약 35,000명</td></tr><tr><th scope="row">기관당 평균</th><td>338명</td><td>약 200명</td></tr></tbody></table></div>
-<div><h3>1차 이전 인원</h3><p class="dek">혁신도시·세종·개별이전별, 명</p><div class="bars" id="pb"></div></div></section>
 <section class="sec"><div><h2>수도권 340곳 가운데 166곳은 남습니다</h2><p class="dek">108곳은 여섯 가지 잔류 기준에 해당했고, 58곳은 법령상 이전 대상이 아니었습니다.</p></div><div><div class="dots" id="dots" role="img" aria-label="수도권 340곳 가운데 174곳은 옮기고 166곳은 남습니다"></div><div class="two" id="sb"></div></div></section>
 </main>
 <section class="note" aria-label="주의할 점과 출처"><div class="wrap"><h2>읽을 때 주의할 점</h2><ul>
@@ -66,10 +62,10 @@
 <li>현재 본사 주소: 174곳 가운데 121곳은 <a href="https://www.alioplus.go.kr/organization/organByRegionList.do">알리오플러스 지역별 기관정보</a>의 본점 주소, 52곳은 Google 지도와 웹 검색으로 확인, 1곳은 후신 기관 주소입니다. 2026년 12월 25일 조회</li>
 <li>수도권 시군구 경계: <a href="https://github.com/vuski/admdongkor">vuski/admdongkor</a>(통계청 행정동 경계, 2026년 10월판)</li>
 <li>잔류 기준과 기관 수: <a href="https://view.asiae.co.kr/article/2026122308212580842">아시아경제</a>, <a href="https://www.kado.net/news/articleView.html?idxno=2093396">강원도민일보</a></li>
-<li>2차 인원과 지역별 비공개 사유: <a href="https://m.sedaily.com/article/20130458">서울경제</a></li>
-<li>1차 인원: <a href="https://www.bizhankook.com/bk/article/29783">비즈한국</a>, 1차 명단: <a href="https://infornote17.riona10004.com/2026/12/first-public-institution-relocation-153-list.html">개인 블로그 정리</a>(지역별 합계만 대조)</li>
+<li>2차 이동 인원: <a href="https://m.sedaily.com/article/20130458">서울경제</a></li>
+<li>1차 명단: <a href="https://infornote17.riona10004.com/2026/12/first-public-institution-relocation-153-list.html">개인 블로그 정리</a>(지역별 합계만 대조)</li>
 <li>지도로 보는 발상: <a href="https://vuski.github.io/pub-inst/">vuski 공공기관 지방이전 지도</a>. 자료 정리와 화면은 따로 만들었습니다.</li></ul>
 <p><a href="data/agencies.csv" download>기관 329건 CSV 내려받기</a></p>
 <footer><a href="https://github.com/lloydknam"><img src="assets/lockup-light.svg" alt="LLOYD'S BALCONY LAB* · with claude · GitHub(@lloydknam)"></a><p>*아직 실험 중</p></footer></div></section>
 <div id="tip" aria-hidden="true"></div>
-<script src="data/data.js?v=1226c"></script><script src="app.js?v=1226c"></script></body></html>
+<script src="data/data.js?v=1226d"></script><script src="app.js?v=1226d"></script></body></html>
