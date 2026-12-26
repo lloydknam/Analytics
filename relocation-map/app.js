@@ -21,10 +21,11 @@ const isCho=q=>q&&[...q].every(c=>CHO.includes(c)),fits=(a,s=S)=>(!s.f||a.f===s.
 const cv=$('#cv'),cx=cv.getContext('2d'),stage=$('#stage'),land=D.land.map(l=>({p:new Path2D(l.d),q:Q[l.s]})),stay=D.layout.n.stay,N=A.length,M=N+stay.length,P=7,HQ=D.hq,ZL=D.zl,GU=D.gun.map(g=>({...g,p:new Path2D(g.d),at:null,w:0})),GN=g=>g.n.split(' ').pop();
 // 원마다 출발 x,y · 도착 x,y · 반지름 · 진하기 · 출발 때 반지름을 용수철로 움직인다
 const X=new Float32Array(M*P),V=new Float32Array(M*P),T=new Float32Array(M*P),CX=new Float32Array(M),CY=new Float32Array(M),CR=new Float32Array(M),PR=new Float32Array(N);
-const seed=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)},delay=A.map((a,i)=>seed(i)*.48);
+const seed=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)},delay=A.map((a,i)=>seed(i)*.4);
 const nodes={},cities=Object.keys(D.layout.h.nodes);cities.forEach(k=>nodes[k]={x:[0,0],y:[0,0],r:[0,0]});
 const view={x:[0,0],y:[0,0],k:[0,0]},goal={x:0,y:0,k:0};let zk=0,C={},box={},w=0,h=0,home=1,dpr=1,t=0,run=0,last=0,hover=-1,settled=false,tw=null;
 const spring=(s,to,om,dt)=>{const d=s[0]-to,c=s[1]+om*d,e=Math.exp(-om*dt);s[0]=to+(d+c*dt)*e;s[1]=(s[1]-om*c*dt)*e;return Math.abs(s[0]-to)+Math.abs(s[1])*.05};
+const soft=x=>x*x*x*(x*(6*x-15)+10);// 처음과 끝이 모두 부드럽다
 const inout=x=>x<.5?4*x*x*x:1-(2-2*x)**3/2;
 function colors(){const g=getComputedStyle(document.documentElement);for(const k of['ink','sub'])C[k]=g.getPropertyValue('--'+k).trim()}
 /* 수도권: 확대할수록 원을 줄여 본사 위치에 가깝게 놓는다. 배율 1·2·4·8·16의 배치를 미리 계산해 두고 사이를 잇는다 */
@@ -38,18 +39,20 @@ function target(snap){const L=D.layout[S.m],n=S.m==='n',hot=S.f||S.q||S.s;
  retarget();if(snap||RM.matches){X.set(T);V.fill(0)}
  for(const k of cities){const v=L.nodes[k],q=nodes[k];q.to=v;if(snap||RM.matches)for(const z of'xyr')q[z]=[v[z],0]}
  wake()}
-const prog=i=>A[i].p===2?clamp((t-delay[i])/.52,0,1):1;
+const prog=i=>A[i].p===2?clamp((t-delay[i])/.6,0,1):1;
 function path(i,p){const o=i*P,ax=X[o],ay=X[o+1],bx=X[o+2],by=X[o+3];if(p>=1)return[bx,by];if(p<=0)return[ax,ay];
  const dx=bx-ax,dy=by-ay,mx=(ax+bx)/2+dy*.2,my=(ay+by)/2-dx*.2,u=1-p;return[u*u*ax+2*u*p*mx+p*p*bx,u*u*ay+2*u*p*my+p*p*by]}
 const sx=x=>(x-view.x[0])*view.k[0]+box.cx,sy=y=>(y-view.y[0])*view.k[0]+box.cy,wx=x=>(x-box.cx)/view.k[0]+view.x[0],wy=y=>(y-box.cy)/view.k[0]+view.y[0];
 // 재생 중에 확대가 바뀌면 이름 자리를 한 번 다시 잡는다
 let pk=0;function wake(){settled=false;if(!run){last=0;run=requestAnimationFrame(frame)}}
 function frame(now){const dt=last?Math.min((now-last)/1000,.04):.016;last=now;let e=0;
- if(tw){const u=now-(tw.at??=now),p=clamp(u/tw.ms,0,1),q=tw.q;setT(tw.from+(tw.to-tw.from)*p);if(p>=1&&!(q?.length&&tw.to&&u<tw.ms+700)){tw=q?.length?{...q[0],q:q.slice(1)}:null;if(!tw)icon()}}
+ if(drag?.moved)cam=0;wf=clamp(wf+(mv?-dt/.25:dt/.45),0,1);if(!mv&&wf<1)e+=.1;
+ if(tw){const u=now-(tw.at??=now),p=clamp(u/tw.ms,0,1),q=tw.q,[a,b]=tw.ts||[0,1],e=clamp((p-a)/(b-a),0,1);setT(tw.from+(tw.to-tw.from)*(tw.to||!tw.ts?e:soft(e)));if(tw.cs)camera(p);
+  if(p>=1&&!(q?.length&&u<tw.ms+(tw.hold||0))){tw=q?.length?{...q[0],q:q.slice(1)}:null;if(!tw){moving(false);cam=0;zoomed();icon()}}}
  {const q=drag?view.k[0]:goal.k;if(Math.abs(q-zk)>zk*.004){zk=q;retarget()}}
  for(let j=0;j<M*P;j++){const d=X[j]-T[j];if(d===0&&V[j]===0)continue;const om=11,c=V[j]+om*d,x=Math.exp(-om*dt);X[j]=T[j]+(d+c*dt)*x;V[j]=(V[j]-om*c*dt)*x;const a=Math.abs(X[j]-T[j]);if(a<.02&&Math.abs(V[j])<.1){X[j]=T[j];V[j]=0}else e+=a+.01}
  for(const k of cities){const q=nodes[k];for(const z of'xyr')if(spring(q[z],q.to[z],11,dt)>.03)e+=.1}
- if(!drag){const u=Math.log(view.k[0]),kk=[u,view.k[1]];const a=spring(kk,Math.log(goal.k),13,dt);view.k[0]=Math.exp(kk[0]);view.k[1]=kk[1];const b=(spring(view.x,goal.x,13,dt)+spring(view.y,goal.y,13,dt))*view.k[0];if(a>.0008||b>.12)e+=.1;else{view.k=[goal.k,0];view.x=[goal.x,0];view.y=[goal.y,0];if(tw&&pk!==goal.k){pk=goal.k;place();write();legend()}}}
+ if(!drag){const u=Math.log(view.k[0]),kk=[u,view.k[1]];const a=spring(kk,Math.log(goal.k),13,dt);view.k[0]=Math.exp(kk[0]);view.k[1]=kk[1];const b=(spring(view.x,goal.x,13,dt)+spring(view.y,goal.y,13,dt))*view.k[0];if(a>.0008||b>.12)e+=.1;else{view.k=[goal.k,0];view.x=[goal.x,0];view.y=[goal.y,0];if(tw&&!mv&&pk!==goal.k){pk=goal.k;place();write();legend()}}}
  paint();const busy=e>.02||tw||drag;if(busy)run=requestAnimationFrame(frame);else{run=0;settled=true;pk=goal.k;place();write();paint();legend()}}
 function paint(){const k=view.k[0];cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#fff';cx.fillRect(0,0,w,h);{const g=glow();cx.imageSmoothingEnabled=true;cx.globalAlpha=1-.85*fade(.4,2);cx.drawImage(g,sx(-60),sy(-60),g.width/g.z*k,g.height/g.z*k);cx.globalAlpha=1}
  cx.setTransform(dpr*k,0,0,dpr*k,dpr*(box.cx-view.x[0]*k),dpr*(box.cy-view.y[0]*k));cx.lineJoin='round';cx.lineWidth=1/k;
@@ -63,7 +66,7 @@ function paint(){const k=view.k[0];cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle
  if(zl>1.4&&t<1)pins(k);
  cx.lineCap='round';if(hotSel()){for(let i=0;i<N;i++){const a=A[i];if(a.p!==2||!(S.a>=0?i===S.a:a.c===S.c&&fits(a)))continue;cx.strokeStyle=a.col.c;cx.globalAlpha=S.a>=0?.95:.4;cx.lineWidth=S.a>=0?2.4:1.2;cx.beginPath();for(let j=0;j<=20;j++){const q=path(i,j/20);cx[j?'lineTo':'moveTo'](sx(q[0]),sy(q[1]))}cx.stroke()}}
  const n=S.m==='n';
- for(let i=0;i<M;i++){const o=i*P,p=i<N?PR[i]=inout(prog(i)):inout(t),q=i<N?path(i,p):[X[o]+(X[o+2]-X[o])*p,X[o+1]+(X[o+3]-X[o+1])*p],r=(X[o+6]+(X[o+4]-X[o+6])*p)*k,x=CX[i]=sx(q[0]),y=CY[i]=sy(q[1]);CR[i]=r;if(r<.3||X[o+5]<.02||x<-r||y<-r||x>w+r||y>h+r)continue;
+ for(let i=0;i<M;i++){const o=i*P,p=i<N?PR[i]=soft(prog(i)):soft(t),q=i<N?path(i,p):[X[o]+(X[o+2]-X[o])*p,X[o+1]+(X[o+3]-X[o+1])*p],r=(X[o+6]+(X[o+4]-X[o+6])*p)*k,x=CX[i]=sx(q[0]),y=CY[i]=sy(q[1]);CR[i]=r;if(r<.3||X[o+5]<.02||x<-r||y<-r||x>w+r||y>h+r)continue;
   const a=A[i],col=a?a.p===1?a.col.e:a.col.c:RC[CAP],fill=a?a.p===1?a.col.t:a.col.c:RC[CAP];cx.globalAlpha=X[o+5];
   if(p>0&&p<1&&a){const b=path(i,Math.max(0,p-.07));cx.strokeStyle=col;cx.globalAlpha=.3*X[o+5];cx.lineWidth=Math.max(1.2,r*1.2);cx.beginPath();cx.moveTo(sx(b[0]),sy(b[1]));cx.lineTo(x,y);cx.stroke();cx.globalAlpha=X[o+5]}
   cx.beginPath();cx.arc(x,y,r,0,7);if(a&&!n&&!a[S.m]){cx.fillStyle='#fff';cx.fill();cx.lineWidth=Math.min(2.4,Math.max(1.3,r*.3));cx.strokeStyle=col;cx.stroke()}else{cx.fillStyle=fill;cx.fill();if(a&&a.p===1){cx.lineWidth=r>12?1.4:.9;cx.strokeStyle=col;cx.stroke()}else{cx.lineWidth=r>12?1.6:r>4?1.1:.8;cx.strokeStyle=a?a.col.d:Q[CAP].d;cx.stroke()}}
@@ -89,7 +92,7 @@ function write(){tags=[];for(const g of GU)g.at=null;if(zl<1.6)return;const k=vi
  if(t>.05)return;
  // 기관 이름: 큰 원부터
  const fs=sm?10.5:11.5;cx.font=`600 ${fs}px ${fam}`;const sel=S.a;for(const c of cir.filter(c=>A[c.i].gu&&fits(A[c.i])&&c.r<=21).sort((a,b)=>(b.i===sel)-(a.i===sel)||b.r-a.r)){const s=A[c.i].n,b=cx.measureText(s).width+4;if(b>(sm?104:170)&&c.i!==sel)continue;for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=c.x+u*(c.r+3+b/2)-b/2,y=c.y+v*(c.r+9)-7;if(!hit(x,y,b,14,c.i)){put.push([x,y,b,14]);tags.push({i:c.i,s,u,v,b});break}}}}
-function words(){const fam=getFam(),sm=w<700,f=fade(1.4,2);if(!f)return;cx.textBaseline='middle';cx.textAlign='center';cx.globalAlpha=f;cx.font=`700 ${sm?11.5:13}px ${fam}`;for(const g of GU)if(g.at){let x=sx(g.at[0]),y=sy(g.at[1]);if(g.o2){cx.strokeStyle=GI;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+=g.o2[0],y+=g.o2[1]);cx.stroke()}TX(g.s,x,y,GI,4)}
+function words(){const fam=getFam(),sm=w<700,f=fade(1.4,2)*wf;if(!f)return;cx.textBaseline='middle';cx.textAlign='center';cx.globalAlpha=f;cx.font=`700 ${sm?11.5:13}px ${fam}`;for(const g of GU)if(g.at){let x=sx(g.at[0]),y=sy(g.at[1]);if(g.o2){cx.strokeStyle=GI;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+=g.o2[0],y+=g.o2[1]);cx.stroke()}TX(g.s,x,y,GI,4)}
  cx.font=`600 ${sm?10.5:11.5}px ${fam}`;for(const q of tags){if(PR[q.i]>0)continue;TX(q.s,CX[q.i]+q.u*(CR[q.i]+3+q.b/2),CY[q.i]+q.v*(CR[q.i]+9),INK)}cx.globalAlpha=1}
 // 시도 색이 바깥으로 번지는 바탕. 한 번만 그려 두고 확대·이동에 맞춰 늘린다
 let gw;function glow(){if(gw)return gw;const z=1.4,c=document.createElement('canvas'),g=c.getContext('2d'),F=4000;c.z=z;c.width=560*z;c.height=830*z;for(const l of land){g.save();g.shadowColor=l.q.o+'b0';g.shadowBlur=34*z;g.shadowOffsetX=F;g.setTransform(z,0,0,z,60*z-F,60*z);g.fillStyle='#000';g.fill(l.p);g.restore()}return gw=c}
@@ -142,14 +145,20 @@ function resize(){const r=stage.getBoundingClientRect();w=r.width;h=r.height;dpr
  box=n?{l:6,r:w-6,t:lead+(w<900?-6:-60),b:d-4}:{l:344,r:w-416,t:18,b:h-18};box.cx=(box.l+box.r)/2;box.cy=(box.t+box.b)/2;
  const was=home;home=Math.min((box.r-box.l)/W0.w,(box.b-box.t)/W0.h);return was}
 const homeGoal=()=>({x:W0.x+W0.w/2,y:W0.y+W0.h/2,k:home}),limits=()=>[home*.92,home*16];
-function fly(g,snap){Object.assign(goal,g);goal.k=clamp(goal.k,...limits());if(snap||RM.matches){view.x=[goal.x,0];view.y=[goal.y,0];view.k=[goal.k,0]}zoomed();wake()}
-function zoomed(){const z=goal.k>home*1.05;cv.classList.toggle('z',z);const off=Math.hypot(goal.x-W0.x-W0.w/2,goal.y-W0.y-W0.h/2)>20;$('#zh').hidden=!(z||off);$('#zi').disabled=goal.k>=limits()[1]*.99}
+function fly(g,snap){cam=0;moving(false);Object.assign(goal,g);goal.k=clamp(goal.k,...limits());if(snap||RM.matches){view.x=[goal.x,0];view.y=[goal.y,0];view.k=[goal.k,0]}zoomed();wake()}
+function zoomed(){const z=!cam&&goal.k>home*1.05;cv.classList.toggle('z',z);const off=!cam&&Math.hypot(goal.x-W0.x-W0.w/2,goal.y-W0.y-W0.h/2)>20;$('#zh').hidden=!(z||off);$('#zi').disabled=goal.k>=limits()[1]*.99}
 // 주어진 영역이 시트에 가리지 않게 보이는 자리로 옮긴다
 function fitTo(x0,y0,x1,y1,fill,top=7){const vis=NARROW.matches&&sheet.open?{l:box.l,r:box.r,t:box.t+22,b:Math.max(box.t+190,innerHeight*.46-8-Math.max(0,stage.getBoundingClientRect().top))}:{l:box.l,r:box.r,t:NARROW.matches?box.t:40,b:NARROW.matches?box.b:h-40},k=clamp(Math.min((vis.r-vis.l)/(x1-x0),(vis.b-vis.t)/(y1-y0))*fill,home*(sheet.open&&NARROW.matches?.55:1),home*top);
- const cxv=(vis.l+vis.r)/2,cyv=(vis.t+vis.b)/2;goal.x=(x0+x1)/2-(cxv-box.cx)/k;goal.y=(y0+y1)/2-(cyv-box.cy)/k;goal.k=k;if(RM.matches){view.x=[goal.x,0];view.y=[goal.y,0];view.k=[k,0]}zoomed();wake()}
+ const cxv=(vis.l+vis.r)/2,cyv=(vis.t+vis.b)/2;goal.x=(x0+x1)/2-(cxv-box.cx)/k;goal.y=(y0+y1)/2-(cyv-box.cy)/k;goal.k=k;cam=0;moving(false);if(RM.matches){view.x=[goal.x,0];view.y=[goal.y,0];view.k=[k,0]}zoomed();wake()}
 const fitNodes=l=>{const q=l.map(c=>D.layout[S.m].nodes[c]);fitTo(Math.min(...q.map(n=>n.x-n.r)),Math.min(...q.map(n=>n.y-n.r)),Math.max(...q.map(n=>n.x+n.r)),Math.max(...q.map(n=>n.y+n.r)),l.length>1?.8:.62)};
 const CB=(()=>{const q=HQ.filter((v,i)=>v&&/^서울|^경기 (성남|과천|안양|의왕)/.test(A[i].gu));return[Math.min(...q.map(v=>v[0]))-3,Math.min(...q.map(v=>v[1]))-3,Math.max(...q.map(v=>v[0]))+3,Math.max(...q.map(v=>v[1]))+3]})();
 function reveal(){if(S.a>=0&&here()&&HQ[S.a]){const q=HQ[S.a];fitTo(q[0]-13,q[1]-13,q[0]+13,q[1]+13,1,14)}else if(S.a>=0){const o=S.a*P,a=A[S.a],r=Math.max(T[o+4],4);if(a.p===2)fitTo(Math.min(T[o],T[o+2])-r-26,Math.min(T[o+1],T[o+3])-r-18,Math.max(T[o],T[o+2])+r+26,Math.max(T[o+1],T[o+3])+r+18,.92);else fitNodes([a.c])}else if(S.c===CAP)fitTo(...CB,.97,14);else if(S.c)fitNodes([S.c]);else if(S.s)fitNodes(cities.filter(c=>D.sido[c]===S.s));else fly(homeGoal())}
+/* 재생 중의 시점: 본사 위치와 전국 사이를 한 점을 붙든 채 천천히 오간다. 사용자가 지도를 움직이면 손을 뗀다 */
+let cam=0,mv=false,wf=1,capG=null,g0=null;
+function moving(v){if(mv===v)return;mv=v;$('#labels').classList.toggle('mv',v)}
+function camera(p){if(!cam)return;const[a,b]=tw.cs,e=soft(clamp((p-a)/(b-a),0,1));if(!tw.g)tw.g=[{x:view.x[0],y:view.y[0],k:view.k[0]},tw.to?homeGoal():capG];
+ const[A0,B0]=tw.g,k=A0.k*(B0.k/A0.k)**e,q=Math.abs(A0.k-B0.k)<.001?e:(1/k-1/A0.k)/(1/B0.k-1/A0.k);Object.assign(goal,{k,x:A0.x+(B0.x-A0.x)*q,y:A0.y+(B0.y-A0.y)*q});view.k=[k,0];view.x=[goal.x,0];view.y=[goal.y,0];
+ moving(e>.002&&e<.998);$('#cap').setAttribute('aria-pressed',k>home*3)}
 /* 이전 과정 */
 const range=$('#t');function setT(v){t=v;range.value=Math.round(v*1000);range.style.setProperty('--t',v);range.setAttribute('aria-valuetext',v<=0?'지금':v>=1?'이전 뒤':`${Math.round(v*100)}% 이동`)}
 function icon(){capb();$('#pi').setAttribute('d',tw?'M5 4h3.6v12H5zM11.4 4H15v12h-3.6z':t>=1?'M10 3.2a6.8 6.8 0 1 0 6.6 5.1l-2.1.6A4.6 4.6 0 1 1 10 5.4v2.4l4.2-3.5L10 .8z':'M6 3.5v13l10.5-6.5z');$('#play').setAttribute('aria-label',tw?'멈추기':t>=1?'처음부터 다시 재생':'이전 과정 재생')}
@@ -158,10 +167,15 @@ const leave=()=>{if(S.c===CAP){S.c='';S.a=-1;closeSheet();sync()}},capb=()=>$('#
 function capital(){auto=0;if(S.c===CAP&&t<.05){clear();return}Object.assign(S,{a:-1,s:'',c:CAP});closeSheet();toT(0,t?1000:0);sync()}
 $('#cap').onclick=capital;
 range.oninput=()=>{auto=0;if(range.value>50)leave();tw=null;setT(range.value/1000);icon();wake()};
-$('#play').onclick=()=>{auto=0;if(tw){tw=null;icon();wake();return}leave();play()};document.querySelectorAll('.ends button').forEach(b=>b.onclick=()=>{auto=0;if(+b.dataset.t)leave();toT(+b.dataset.t,1500)});
+$('#play').onclick=()=>{auto=0;if(tw){tw=null;moving(false);cam=0;zoomed();icon();wake();return}leave();play()};document.querySelectorAll('.ends button').forEach(b=>b.onclick=()=>{auto=0;if(+b.dataset.t)leave();toT(+b.dataset.t,1500)});
 $('#rt').onclick=()=>{S.r^=1;rtb();wake()};const rtb=()=>$('#rt').setAttribute('aria-pressed',!!S.r);
-// 재생은 네 번 이어서 보여 준다. 끝에서 잠깐 멈췄다가 빠르게 되감는다. 다른 것을 고르면 보던 회차에서 끝낸다
-const LOOP=4,play=()=>{if(t>=1)setT(0);toT(1);if(tw)tw.q=Array(LOOP-1).fill([{from:1,to:0,ms:450},{from:0,to:1,ms:2600}]).flat()},once=()=>{if(tw?.q)tw.q=tw.to?[]:tw.q.slice(0,1)};
+// 재생은 네 번. 회차마다 본사 위치에서 출발해 전국으로 넓어지고, 끝나면 본사 위치로 되돌아간다. 다른 것을 고르면 보던 회차에서 끝낸다
+const LOOP=4,GO={from:0,to:1,ms:6800,ts:[.1,1],cs:[0,.62],hold:1100},BACK={from:1,to:0,ms:3000,ts:[0,.8],cs:[.15,1],hold:900};
+function play(){if(RM.matches){fly(homeGoal());setT(0);toT(1);return}
+ const g={...goal};fitTo(...CB,.97,14);capG={...goal};Object.assign(goal,g);cam=1;zoomed();
+ const at=t<=0&&Math.abs(view.k[0]/capG.k-1)<.05,mid=t>0&&t<1,q=Array(LOOP-1).fill([BACK,GO]).flat();
+ tw=at?{...GO,q}:mid?{...GO,from:t,ms:GO.ms*Math.max(.35,1-t),ts:[0,1],cs:[0,.6],q}:{...BACK,from:t,ms:t?BACK.ms:1800,q:[GO,...q]};icon();wake()}
+const once=()=>{if(tw?.q)tw.q=tw.to?[]:tw.q.slice(0,1)};
 $('#reset').onclick=()=>{auto=0;tw=null;Object.assign(S,{r:1,m:'h',ph:'2'});rtb();if(RM.matches||t===0)setT(0);else toT(0,700);clear();fly(homeGoal());icon()};
 /* 손과 마우스 */
 let drag=null;const pts=new Map(),pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -253,6 +267,6 @@ rtb();mode();resize();setT(auto||S.c===CAP?0:1);mode();target(true);fly(homeGoal
 let rz,ow=innerWidth;new ResizeObserver(()=>{const wide=Math.abs(innerWidth-ow)>1,was=resize(),z=goal.k/was;ow=innerWidth;mode();if(sheet.open)slide(snaps().half);if(z<1.05&&!S.c&&!S.s&&S.a<0)fly(homeGoal(),true);else{goal.k=view.k[0]=home*z;wake()}paint();wake();if(wide){clearTimeout(rz);rz=setTimeout(scat,120)}}).observe(stage);
 document.fonts?.ready.then(()=>{cities.forEach(c=>L[c].t='');wake()});
 // 열면 지금 본사 위치를 1.5초 보여 주고, 거기서 이전 과정을 시작한다. 그 사이 손대면 시작하지 않는다
-if(auto){fitTo(...CB,.97,14);fly({},true);target(true);paint();legend();$('#cap').setAttribute('aria-pressed',true);requestAnimationFrame(()=>setTimeout(()=>{if(auto){fly(homeGoal());play()}},1500))}
+if(auto){fitTo(...CB,.97,14);fly({},true);target(true);cam=1;zoomed();paint();legend();$('#cap').setAttribute('aria-pressed',true);requestAnimationFrame(()=>setTimeout(()=>{if(auto)play()},1500))}
 window.__map={get zl(){return zl},tags:()=>tags.length,gu:()=>GU.filter(g=>g.at).map(g=>g.s),S,view,goal,get t(){return t},home:()=>home,at:i=>[CX[i],CY[i],CR[i]],get settled(){return settled},sheet};
 })();
