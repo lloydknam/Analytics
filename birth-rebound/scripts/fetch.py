@@ -11,18 +11,19 @@ def req(path,**p):
             return d
         except Exception as x:e=type(x).__name__;time.sleep(3)
     return {'err':e}
-def grab(t,prd,spans,objs,name=None):
+def grab(t,prd,spans,objs,keep=None):
     rows=[]
     for a,b in spans:
         d=req('Param/statisticsParameterData.do',method='getList',orgId='101',tblId=t,prdSe=prd,startPrdDe=a,endPrdDe=b,itmId='ALL',**{f'objL{i+1}':o for i,o in enumerate(objs)})
         if not isinstance(d,list):print('!!',t,a,b,d);continue
         for x in d:
-            n=len(objs);rows.append([x['PRD_DE']]+[x.get(f'C{i+1}') for i in range(n)]+[x.get(f'C{i+1}_NM') for i in range(n)]+[x.get('ITM_NM'),x.get('DT')])
+            n=len(objs);rows.append([x['PRD_DE']]+[x.get(f'C{i+1}') for i in range(n)]+[(x.get(f'C{i+1}_NM') or '').split(' 추계(')[0] for i in range(n)]+[x.get('ITM_NM'),x.get('DT')])
+    if keep:rows=[r for r in rows if keep(r) and ' - ' not in r[6]]
     if rows:
         n=len(objs)
-        with open(OUT/f'{name or t}.csv','w',newline='') as f:
+        with open(OUT/f'{t}.csv','w',newline='') as f:
             w=csv.writer(f);w.writerow(['prd']+[f'c{i+1}' for i in range(n)]+[f'n{i+1}' for i in range(n)]+['item','value']);w.writerows(rows)
-    print(name or t,len(rows),rows[:1],rows[-1:])
+    print(t,len(rows),rows[:1],rows[-1:])
 def meta(t):
     d=req('statisticsData.do',method='getMeta',type='ITM',orgId='101',tblId=t);g={}
     if not isinstance(d,list):print(t,d);return
@@ -31,7 +32,7 @@ def meta(t):
     for k,v in g.items():print('  ',k,len(v),v[:40])
 for t in sys.argv[1:] or ['DT_1BPA102','DT_1BPA004','DT_1B81A22','DT_1B80A01','DT_1B81A08','DT_1B83A06','DT_1B83A02']:meta(t)
 dec=lambda a,b,s:[(y,min(y+s-1,b)) for y in range(a,b+1,s)]
-for v in '123':grab('DT_1BPA001','Y',dec(1960,2075,29),[v,'ALL','ALL'],'DT_1BPA001_'+v)
+grab('DT_1BPA001','Y',dec(1960,2075,29),['1','ALL','ALL'],keep=lambda r:r[2]!='0' and (r[6].endswith('세') or r[3]=='440'))
 grab('DT_1BPA101','Y',[(1970,2075)],['ALL'])
 grab('DT_1BPA102','Y',dec(2025,2075,17),['ALL','ALL'])
 grab('DT_1BPA004','Y',dec(2025,2075,17),['ALL','ALL'])
@@ -41,4 +42,4 @@ grab('DT_1B81A22','Y',dec(1993,2025,11),['ALL'])
 grab('DT_1B80A01','Y',dec(1981,2025,5),['0','ALL','ALL'])
 grab('DT_1B81A08','Y',dec(1993,2025,8),['00','ALL','ALL'])
 grab('DT_1B83A06','Y',dec(1990,2025,9),['00','ALL'])
-grab('DT_1B83A02','Y',dec(1990,2025,6),['ALL','ALL'])
+grab('DT_1B83A02','Y',dec(1990,2025,6),['000','ALL'])
