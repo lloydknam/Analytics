@@ -6,10 +6,12 @@ mb.onclick=()=>{try{localStorage.setItem('mo',R.classList.contains('mo')?'0':'1'
 if(!window.gsap)R.classList.remove('mo');lbl();const MO=R.classList.contains('mo');
 /* ── 3D 지형 ── */
 const c2w=$('#c2'),box=$('#land'),vb=$('#vw'),gl=(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch{return false}})();let L3=null,mode=0;
-const view=m=>{mode=m;c2w.classList.toggle('off',!!m);box.classList.toggle('off',!m);all('button',vb).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===m));$('#dk5').textContent=m?'여성 인구를 나이와 연도로 쌓은 지형. 노란 면이 고른 해다. 좌우로 끌면 돌아간다':'왼쪽은 남자, 오른쪽은 여자';if(m&&!L3){L3=1;import('./land.js').then(k=>{L3=k.land(box,D.pyr.f,()=>+$('#y2').value,{th:-.66,still:!MO})}).catch(()=>{vb.hidden=true;view(0)})}};
+const view=m=>{mode=m;c2w.classList.toggle('off',!!m);box.classList.toggle('off',!m);all('button',vb).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===m));$('#dk5').textContent=m?'여성 인구를 나이와 연도로 쌓은 지형. x축은 나이, y축은 연도, z축은 여성 인구다. 노란 면이 지금 보는 해이고, 좌우로 끌면 돌아간다':'왼쪽은 남자, 오른쪽은 여자';if(m&&!L3){L3=1;import('./land.js').then(k=>{L3=k.land(box,D.pyr.f,()=>+$('#y2').value,{th:-.66,still:!MO})}).catch(()=>{vb.hidden=true;view(0)})}};
 if(gl){vb.onclick=e=>{const b=e.target.closest('button');b&&view(+b.dataset.v)};box.style.height=c2w.clientHeight+'px';addEventListener('resize',()=>{box.style.height=c2w.scrollHeight+'px'});
  if(MO)new IntersectionObserver((q,o)=>{if(q[0].isIntersecting){o.disconnect();view(1)}},{rootMargin:'70% 0px'}).observe(c2w);else view(0)}else vb.hidden=true;
 if(!MO)return;
+/* 그림 4 자동 반복: 화면에 들어오면 돌고 벗어나면 쉰다. 멈춤이나 연도 막대를 만지면 다시 켜지 않는다 */
+if($('#p2').auto)new IntersectionObserver(q=>$('#p2').auto(q[0].isIntersecting),{threshold:.35}).observe($('#lw'));
 gsap.registerPlugin(ScrollTrigger,SplitText);gsap.defaults({ease:'power3.out',overwrite:'auto'});
 /* ── 첫 화면 ── */
 const h1=$('.hero h1'),sp=SplitText.create(h1,{type:'words,chars',mask:'chars'}),midOf=()=>{const b=$('#wv .bars rect[data-y="1960"]');return +b.getAttribute('y')+b.getAttribute('height')/2};
