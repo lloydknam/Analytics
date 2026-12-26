@@ -133,10 +133,46 @@ dt6=float(tf[2025]*by[2026]/by[2025]/((RP.loc[15:49,2026]*fr(2025)).sum()/(RP.lo
 pol6=lambda g,l,h:(.055/.8*g+.096/51.1*l)/dt6*100+h*1e4*.082/3*10/12/inc6*100
 y26=dict(b=[int(by[2023]),int(by[2026])],inc=int(inc6),g=round((by[2026]/by[2023]-1)*100,1),netp=round(float(net6/inc6*100),1),echo=tri(e6),echos=[round(x,1) for x in e6],elv=round(elv),cov=tri(c6),covs=[round(x,1) for x in c6],
  pol=[round(pol6(*x),2) for x in((.08,2,1.7),(.15,4,2.7),(.3,8,9))],cplp=round(cpl/inc6*100,1),dt=round(dt6,4),w3034=[round(float(RP.loc[30:34,y].sum())) for y in(2022,2023,2025,2026)],w3539=[round(float(RP.loc[35:39,y].sum())) for y in(2022,2023,2025,2026)],echoB=[round(float(sum(B.loc[y-c,y] for c in range(1991,1996)))) for y in(2023,2025)])
+# 9) 겹침을 나눈 연도별 기여도: 에코붐이 없었던 세상에서 미룬 결혼을 한 번 더 계산해, 겹친 몫을 두 요인에 절반씩 나눈다(두 요인의 섀플리 값)
+YS=[2023,2024,2025,2026]
+for y in YS:
+    sc[y]=by[y]/float((RP.loc[15:49,y]*fr(y)).sum());rt[y]=Rt[min(y,2025)].values*by[y]/float((expo10(KP,y)*Rt[min(y,2025)].values).sum())
+def ratio(lo,hi):   # 에코붐의 볼록한 부분을 깎은 인구로 다시 셈한 혼인 규모의 비율
+    q={}
+    for y in range(2008,2027):
+        X=W[y].copy()
+        for c in range((lo or 1987)+1,hi if lo else hi+1):
+            if 15<=y-c<=59:X[y-c]=W.loc[y-lo,y]*(W.loc[y-hi,y]/W.loc[y-lo,y])**((c-lo)/(hi-lo)) if lo else W.loc[y-c,y]*min(1,np.exp(np.polyval(kt,c))/bi[c])
+        z=r[min(y,2025)];q[y]=sum(z[k]*X.loc[v].sum() for k,v in ag.items())/sum(z[k]*W.loc[v,y].sum() for k,v in ag.items())
+    return q
+def dl(a0,slow,q):
+    pf=np.polyfit(range(a0,2020),np.log([sd[y] for y in range(a0,2020)]),1);c0=np.polyval(pf,2019) if slow==1 else np.log(sd[2019]);d=0;C={};T={}
+    for y in range(2020,2027):
+        t=T[y]=SZ[y]*q[y]*np.exp(c0+pf[0]*slow*(y-2019));z=AN[y]*q[y]-t
+        if z<0:d-=z;C[y]=t+z
+        else:u=min(z,d);d-=u;C[y]=t+u
+    L=lambda P_,y:float((expo10(np.array([v*(P_[int(k[:4])]/AN[int(k[:4])] if int(k[:4]) in P_ else 1) for k,v in zip(KS,KP)]),y)*rt[y]).sum())
+    return {y:L(C,y)-L(T,y) for y in YS}
+CS=[(a,1) for a in(2012,2013,2014,2015,2016,2010)]+[(2012,.5),(2012,0.)];one={y:1 for y in range(2008,2027)}
+Ec=[{y:gen(y,*v) for y in YS} for v in GV];C0=[dl(*c,one) for c in CS];C1=[[dl(*c,ratio(*v)) for v in GV] for c in CS]
+def step(a,b):
+    n=by[b]-by[a];f=lambda d:(d[b]-d[a])/n*100
+    cm=np.array([[(f(C0[i])+f(C1[i][j]))/2 for j in range(10)] for i in range(8)]);em=np.array([[f(Ec[j])-(f(C0[i])-f(C1[i][j]))/2 for j in range(10)] for i in range(8)])
+    return dict(n=int(n),cov=tri(np.median(cm,1)),echo=tri(np.median(em,0)))
+stp={f'{a}-{b}':step(a,b) for a,b in((2023,2026),(2025,2026),(2023,2024),(2024,2025))}
+assert abs(np.median([(d[2026]-d[2023])/inc6*100 for d in C0])-y26['cov'][1])<.1
+ovl=round(float(np.median([[(C0[i][2026]-C0[i][2023]-C1[i][j][2026]+C1[i][j][2023])/inc6*100 for j in range(10)] for i in range(8)])),1)
+# 10) 누가 더 낳나: 나이별 출산율, 출산 순위, 세대별 누적 출산율
+asf={n:[round(float(B.loc[a:c,y].sum()/P.loc[a:c,y].sum()*1000),1) for y in range(2015,2026)] for n,a,c in(('25~29세',25,29),('30~34세',30,34),('35~39세',35,39),('40~44세',40,44))}
+o=rd('DT_1B81A12');o=o[(o['item']=='계')&(o.c2=='00')].assign(v=lambda d:num(d.value),y=lambda d:d.prd.astype(int),k=lambda d:d.c3.map(lambda c:{'01':'1','02':'2','00':'T','99':'x'}.get(c,'3')))
+OR=o.groupby(['k','y']).v.sum().unstack();assert abs(OR.loc[['1','2','3','x'],2025].sum()-OR.loc['T',2025])<1
+orq={k:[int(OR.loc[k,y]) for y in range(2015,2026)] for k in '123'}
+cf={c:[round(float(sum(F.loc[a,c+a] for a in range(15,A_+1)))/1000,3) for A_ in range(24,min(45,2025-c)+1)] for c in(1980,1985,1988,1990,1992,1994)}
+new=dict(step=stp,ovl=ovl,asf=asf,ord=orq,cf=cf)
 t=rd('DT_1BPA101');v=rd('DT_1BPA004');v=v[v.c2=='20']
 pj={k:dict(t=[float(x) for x in t[(t.c1==k)&(t.prd>='2025')].sort_values('prd').value],b=[float(x)*1000 for x in v[v.c1==k].sort_values('prd').value]) for k in '123'}
 coh=lambda y:float(sum(B.loc[y-c,y] for c in range(1991,1996)))
-O=dict(y26=y26,cv=cv,age=age,hy=hy,births=[bi[y] for y in range(1970,2026)],tfr=[tf[y] for y in range(1970,2026)],proj=pj,
+O=dict(y26=y26,**new,cv=cv,age=age,hy=hy,births=[bi[y] for y in range(1970,2026)],tfr=[tf[y] for y in range(1970,2026)],proj=pj,
  pyr=dict(m=[[round(np.nan_to_num(N['1'].loc[a,y])/1000) for a in range(101)] for y in Y],f=[[round(np.nan_to_num(N['2'].loc[a,y])/1000) for a in range(101)] for y in Y]),
  dec=dec,couple=cp,back=round(back,3),cum=[round(cum[y],3) for y in range(2008,2026)],std=[round(std[y]/std[2019]*100,1) for y in range(2008,2026)],
  marr=dict(s=round(ms),r=round(mr)),ec=ec,const=[round(const[y]) for y in range(2015,2051)],w30=[round(W.loc[30:34,y].sum()) for y in range(2015,2051)],
