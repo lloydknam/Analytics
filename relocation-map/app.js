@@ -44,7 +44,7 @@ function path(i,p){const o=i*P,ax=X[o],ay=X[o+1],bx=X[o+2],by=X[o+3];if(p>=1)ret
 const sx=x=>(x-view.x[0])*view.k[0]+box.cx,sy=y=>(y-view.y[0])*view.k[0]+box.cy,wx=x=>(x-box.cx)/view.k[0]+view.x[0],wy=y=>(y-box.cy)/view.k[0]+view.y[0];
 function wake(){settled=false;if(!run){last=0;run=requestAnimationFrame(frame)}}
 function frame(now){const dt=last?Math.min((now-last)/1000,.04):.016;last=now;let e=0;
- if(tw){const p=clamp((now-(tw.at??=now))/tw.ms,0,1);setT(tw.from+(tw.to-tw.from)*p);if(p>=1){tw=null;icon()}}
+ if(tw){const u=now-(tw.at??=now),p=clamp(u/tw.ms,0,1),q=tw.q;setT(tw.from+(tw.to-tw.from)*p);if(p>=1&&!(q?.length&&tw.to&&u<tw.ms+700)){tw=q?.length?{...q[0],q:q.slice(1)}:null;if(!tw)icon()}}
  {const q=drag?view.k[0]:goal.k;if(Math.abs(q-zk)>zk*.004){zk=q;retarget()}}
  for(let j=0;j<M*P;j++){const d=X[j]-T[j];if(d===0&&V[j]===0)continue;const om=11,c=V[j]+om*d,x=Math.exp(-om*dt);X[j]=T[j]+(d+c*dt)*x;V[j]=(V[j]-om*c*dt)*x;const a=Math.abs(X[j]-T[j]);if(a<.02&&Math.abs(V[j])<.1){X[j]=T[j];V[j]=0}else e+=a+.01}
  for(const k of cities){const q=nodes[k];for(const z of'xyr')if(spring(q[z],q.to[z],11,dt)>.03)e+=.1}
@@ -157,8 +157,11 @@ const leave=()=>{if(S.c===CAP){S.c='';S.a=-1;closeSheet();sync()}},capb=()=>$('#
 function capital(){auto=0;if(S.c===CAP&&t<.05){clear();return}Object.assign(S,{a:-1,s:'',c:CAP});closeSheet();toT(0,t?1000:0);sync()}
 $('#cap').onclick=capital;
 range.oninput=()=>{auto=0;if(range.value>50)leave();tw=null;setT(range.value/1000);icon();wake()};
-$('#play').onclick=()=>{auto=0;if(tw){tw=null;icon();wake();return}if(t>=1)setT(0);leave();toT(1)};document.querySelectorAll('.ends button').forEach(b=>b.onclick=()=>{auto=0;if(+b.dataset.t)leave();toT(+b.dataset.t,1500)});
+$('#play').onclick=()=>{auto=0;if(tw){tw=null;icon();wake();return}leave();play()};document.querySelectorAll('.ends button').forEach(b=>b.onclick=()=>{auto=0;if(+b.dataset.t)leave();toT(+b.dataset.t,1500)});
 $('#rt').onclick=()=>{S.r^=1;rtb();wake()};const rtb=()=>$('#rt').setAttribute('aria-pressed',!!S.r);
+// 재생은 세 번 이어서 보여 준다. 끝에서 잠깐 멈췄다가 빠르게 되감는다. 다른 것을 고르면 보던 회차에서 끝낸다
+const LOOP=3,play=()=>{if(t>=1)setT(0);toT(1);if(tw)tw.q=Array(LOOP-1).fill([{from:1,to:0,ms:450},{from:0,to:1,ms:2600}]).flat()},once=()=>{if(tw?.q)tw.q=tw.to?[]:tw.q.slice(0,1)};
+$('#reset').onclick=()=>{auto=0;tw=null;Object.assign(S,{r:1,m:'h',ph:'2'});rtb();if(RM.matches||t===0)setT(0);else toT(0,700);clear();fly(homeGoal());icon()};
 /* 손과 마우스 */
 let drag=null;const pts=new Map(),pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 const near=(x,y,slop)=>{let b=-1,d=slop;for(let i=0;i<N;i++){if(CR[i]<.3||X[i*P+5]<.5)continue;const q=Math.hypot(CX[i]-x,CY[i]-y)-CR[i];if(q<d)d=q,b=i}return b};
@@ -211,7 +214,7 @@ function list(){press($('#fc'),S.f);press($('#md'),S.m);const l=A.filter(a=>fits
  const shown=ph==='0'?l:p[ph],k=S.m==='b'?'b':'h',o=k==='h'?'b':'h',hn=shown.filter(a=>a.h).length,bn=shown.filter(a=>a.b).length;
  $('#ps').textContent=shown.length?(hn?`인원 ${ppl(sum(shown,'h'))}(${hn}곳), 예산 ${bn?won(sum(shown,'b'))+'원':'값 없음'}${bn?`(${bn}곳)`:''}입니다.${shown.some(a=>a.hs||a.bs)?` 이 가운데 웹에서 찾은 값은 인원 ${shown.filter(a=>a.hs).length}곳, 예산 ${shown.filter(a=>a.bs).length}곳입니다.`:''}`:'인원과 예산을 찾지 못한 기관입니다.')+(S.c===CAP?top3(shown):''):'맞는 기관이 없습니다. 이름을 줄이거나 초성으로 찾아 보세요.';
  $('#pl').innerHTML=[...shown].sort((a,b)=>(b[k]||0)-(a[k]||0)||a.n.localeCompare(b.n)).map(a=>`<li><button type="button" data-i="${a.i}" aria-pressed="${a.i===S.a}"><span class="n">${a.n}</span><span class="v">${a[k]?(a[k+'s']?'<em>웹</em>':'')+big[k](a[k]):'값 없음'}</span><small><i class="d${a.p===1?' t':''}" style="--c:${a.p===1?a.col.o:a.col.c}"></i>${S.c===CAP&&a.gu?`${a.gu}에서 ${a.c}${ro(a.c)}`:`${a.p}차, ${a.c}, ${a.f}`}</small><span class="w">${a[o]?(a[o+'s']?'<em>웹</em>':'')+big[o](a[o]):''}</span></button></li>`).join('')}
-function sync(o={}){capb();card();list();target();if(!o.keep)$('#body').scrollTop=0;if(o.move!==false)reveal();if(settled){place();write();wake()}
+function sync(o={}){if(!o.keep)once();capb();card();list();target();if(!o.keep)$('#body').scrollTop=0;if(o.move!==false)reveal();if(settled){place();write();wake()}
  const u=new URLSearchParams();if(S.m!=='h')u.set('m',S.m);for(const k of['c','s','f'])if(S[k])u.set(k,S[k]);if(S.a>=0)u.set('a',A[S.a].p+A[S.a].n);history.replaceState(null,'',u.size?'#'+u:location.pathname+location.search)}
 function pick(i,move=true){auto=0;const now=here()&&A[i].p===2;S.a=i;if(now)S.c=CAP;else if(A[i].p===2&&t<1)toT(1,1500);openSheet();sync({move});if(now&&!move)wake()}
 function pickCity(c,only){auto=0;const off=S.c===c&&S.a<0&&!only;S.a=-1;S.s='';if(S.q)S.q=$('#q').value='';S.c=off?'':c;if(c===CAP&&!off&&t>0)toT(0,1000);if(off)closeSheet();else openSheet();sync()}
@@ -248,7 +251,7 @@ let auto=1;colors();{const u=new URLSearchParams(location.hash.slice(1));if('hbn
 rtb();mode();resize();setT(auto||S.c===CAP?0:1);mode();target(true);fly(homeGoal(),true);card();list();icon();paint();place();moveLabels();legend();scat();if(!auto){if(S.c||S.a>=0||S.s)openSheet();sync()}
 let rz,ow=innerWidth;new ResizeObserver(()=>{const wide=Math.abs(innerWidth-ow)>1,was=resize(),z=goal.k/was;ow=innerWidth;mode();if(sheet.open)slide(snaps().half);if(z<1.05&&!S.c&&!S.s&&S.a<0)fly(homeGoal(),true);else{goal.k=view.k[0]=home*z;wake()}paint();wake();if(wide){clearTimeout(rz);rz=setTimeout(scat,120)}}).observe(stage);
 document.fonts?.ready.then(()=>{cities.forEach(c=>L[c].t='');wake()});
-// 처음 한 번 이전 과정을 보여 준다. 먼저 손대면 멈춘다
-if(auto)setTimeout(()=>{if(auto&&t===0)toT(1)},2200);
+// 열자마자 이전 과정을 보여 준다
+if(auto)play();
 window.__map={get zl(){return zl},tags:()=>tags.length,gu:()=>GU.filter(g=>g.at).map(g=>g.s),S,view,goal,get t(){return t},home:()=>home,at:i=>[CX[i],CY[i],CR[i]],get settled(){return settled},sheet};
 })();
