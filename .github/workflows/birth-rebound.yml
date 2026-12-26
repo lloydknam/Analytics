@@ -2,9 +2,6 @@ name: Birth rebound KOSIS data
 
 on:
   workflow_dispatch:
-  push:
-    branches: [birth-rebound]
-    paths: ["birth-rebound/scripts/fetch.py"]
 
 permissions:
   contents: write
