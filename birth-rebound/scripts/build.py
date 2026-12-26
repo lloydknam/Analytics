@@ -75,7 +75,7 @@ def echo(lo,hi,y):  # lo·hi년생 사이 세대의 크기를 매끄럽게 이�
 EV=[(1990,2002),(1990,1999),(1990,2001),(1987,2004),(1989,2003)];inc=B[2025].sum()-B[2023].sum()
 def mo(y0,y1,a,b):
     q=[(y-k,B.loc[k,y]) for y in range(y0,y1+1) for k in B.index];return round(sum(v for c,v in q if a<=c<=b)/sum(v for _,v in q)*100)
-ec=dict(wave=[round(wave[y],2) for y in range(1982,2051)],gain=[round(echo(1990,2002,y)) for y in range(2017,2046)],add=round(echo(1990,2002,2025)-echo(1990,2002,2023)),
+ec=dict(wave=[round(wave[y],2) for y in range(1982,2051)],gain=[round(echo(1987,2004,y)) for y in range(2017,2046)],add=round(echo(1990,2002,2025)-echo(1990,2002,2023)),
  pct=[round((echo(a,b,2025)-echo(a,b,2023))/inc*100,1) for a,b in EV],lvl=[round(echo(a,b,2025)) for a,b in EV],mo=[mo(1981,1983,1955,1963),mo(1991,1995,1964,1974),mo(2024,2025,1991,1995)])
 # 5-1) 평균 출산연령 진입 가설: 각 세 분해, 평균 출산연령의 여성 수와 합계출산율
 AG=list(range(27,43));age={}
@@ -98,35 +98,40 @@ ex=[(k,int(v-bm['2023'+k[4:]])) for k,v in bm['202401':].items()]
 tot2=sum(v for k,v in ex if k<'202601');tm={c:sum(v for k,v in ex if k<=c)/tot2 for c in('202409','202503','202509')}
 z=rd('DT_1B8000F');ser=lambda c:{int(k):float(v) for k,v in zip(z[z.c1==c].prd,z[z.c1==c].value)}
 bi,tf=ser('11'),ser('30')
-# 8) 올해(2026년 1~10월) 대 작년 같은 기간
-J=lambda x,y:x[f'{y}01':f'{y}10'].sum()
-b5,b6=J(bm,2025),J(bm,2026);inc6=b6-b5;sh=b5/bm['202501':'202512'].sum();k6=(b6/b5)/(const[2026]/const[2025]);adj=(1+k6)/2*sh   # 2026년 각세 출산율은 미공표 → 모든 나이가 같은 비율로 올랐다고 놓는다
-net6=s26*adj
-def ech(lo,hi,y):
-    A,Z=W.loc[y-lo,y],W.loc[y-hi,y];return sum((W.loc[y-c,y]-A*(Z/A)**((c-lo)/(hi-lo)))*f25[y-c] for c in range(lo+1,hi) if 15<=y-c<=49)
-e6=[(ech(a,b,2026)-ech(a,b,2025))*adj/inc6*100 for a,b in EV]
-KS=list(mm.index)
-def expo10(MM,y,i):
-    s=0
-    for mo in range(1,11):
-        a=ix[f'{y}{mo:02d}']-12*i;s+=(MM[a]+MM[a-12])/2+MM[a-11:a].sum()
-    return s/10
-KP=keep.astype(float);R5=Rt[2025].values;dE=np.array([expo10(KP,2026,i)-expo10(KP,2025,i) for i in range(10)])
-cq=float((dE*R5).sum()*sh);kc=(b6/b5)/(1+cq/b5);cpl=cq*(1+kc)/2
-AN={**{y:MY[y] for y in range(2020,2026)},2026:MY[2025]*J(mm,2026)/J(mm,2025)};PP26=pd.Series({q:W.loc[v,2026].sum() for q,v in ag.items()})
-SZ={y:MY[y]/std[y] for y in range(2020,2026)};SZ[2026]=SZ[2025]*(r[2025]*PP26).sum()/(r[2025]*PP[2025]).sum()
+# 8) 올해 1~10월 대 바닥이던 2023년 1~10월. 세 가설을 같은 잣대(그 요인이 없었다면 증가분이 얼마나 작았을까)로 잰다
+J=lambda x,y:float(x[f'{y}01':f'{y}10'].sum())
+by={y:J(bm,y) for y in range(2019,2027)};inc6=by[2026]-by[2023]
+q=rd('DT_1B04006');q=q[q.age.str.match(r'^\d+세$')].assign(a=lambda d:d.age.str[:-1].astype(int),v=lambda d:num(d.value),y=lambda d:d.prd.str[:4].astype(int),m=lambda d:d.prd.str[4:].astype(int))
+RP=q[q.m<=10].groupby(['a','y']).v.mean().unstack();fr=lambda y:F[min(y,2025)]/1000   # 2026년 각세 출산율은 미공표 → 2025년 모양을 유지하고 총수에 맞춘다
+ebar={y:float((RP.loc[15:49,y]*fr(y)).sum()) for y in(2023,2025,2026)};sc={y:by[y]/ebar[y] for y in ebar}
+g25=float((RP.loc[15:49,2026]*fr(2025)).sum()/(RP.loc[15:49,2023]*fr(2025)).sum());net6=by[2023]*(g25-1)*(1+by[2026]/by[2023]/g25)/2
+kt=np.polyfit(range(1971,1988),[np.log(bi[y]) for y in range(1971,1988)],1)   # 1971~1987년 출생 감소 추세
+def gen(y,lo,hi):
+    if lo:A,Z=RP.loc[y-lo,y],RP.loc[y-hi,y];w=lambda c:RP.loc[y-c,y]-A*(Z/A)**((c-lo)/(hi-lo))
+    else:w=lambda c:RP.loc[y-c,y]*(1-min(1,np.exp(np.polyval(kt,c))/bi[c]))
+    return float(sum(w(c)*fr(y)[y-c] for c in range((lo or 1987)+1,hi if lo else hi+1) if 15<=y-c<=49))*sc[y]
+GV=[(1990,2002),(1990,2001),(1987,2004),(1989,2003),(1986,2004),(1985,2005),(1984,2005),(1983,2005),(0,1995),(0,2001)]
+e6=[(gen(2026,*v)-gen(2023,*v))/inc6*100 for v in GV];elv=float(np.median([gen(2026,*v) for v in GV]))
+KS=list(mm.index);KP=keep.astype(float)
+def expo10(MM,y):
+    I=[ix[f'{y}{mo:02d}'] for mo in range(1,11)];return np.array([sum((MM[a-12*i]+MM[a-12*i-12])/2+MM[a-12*i-11:a-12*i].sum() for a in I)/10 for i in range(10)])
+rt={y:Rt[min(y,2025)].values*by[y]/float((expo10(KP,y)*Rt[min(y,2025)].values).sum()) for y in(2023,2026)}
+cpl=float(((expo10(KP,2026)-expo10(KP,2023))*(rt[2023]+rt[2026])/2).sum())
+AN={**{y:float(MY[y]) for y in range(2000,2026)},2026:float(MY[2025]*J(mm,2026)/J(mm,2025))};PP26=pd.Series({k:W.loc[v,2026].sum() for k,v in ag.items()})
+SZ={y:AN[y]/std[y] for y in range(2008,2026)};SZ[2026]=SZ[2025]*(r[2025]*PP26).sum()/(r[2025]*PP[2025]).sum();sd={y:AN[y]/SZ[y] for y in SZ}
 def delay6(a0,slow=1.0):
-    pf=np.polyfit(range(a0,2020),np.log(std.loc[a0:2019]),1);c0=np.polyval(pf,2019) if slow==1 else np.log(std[2019]);d=0;C={};T={}
-    for y in AN:
-        t=T[y]=SZ[y]*np.exp(c0+pf[0]*slow*(y-2019));q=AN[y]-t
-        if q<0:d-=q;C[y]=AN[y]
-        else:u=min(q,d);d-=u;C[y]=t+u
-    ex=lambda P:(lambda MM:np.array([expo10(MM,2026,i)-expo10(MM,2025,i) for i in range(10)]))(np.array([v*(P[int(q[:4])]/AN[int(q[:4])] if int(q[:4]) in P else 1) for q,v in zip(KS,KP)]))
-    return float(((ex(C)-ex(T))*R5).sum()*sh*(1+kc)/2/inc6*100)
+    pf=np.polyfit(range(a0,2020),np.log([sd[y] for y in range(a0,2020)]),1);c0=np.polyval(pf,2019) if slow==1 else np.log(sd[2019]);d=0;C={};T={}
+    for y in range(2020,2027):
+        t=T[y]=SZ[y]*np.exp(c0+pf[0]*slow*(y-2019));z=AN[y]-t
+        if z<0:d-=z;C[y]=AN[y]
+        else:u=min(z,d);d-=u;C[y]=t+u
+    L=lambda P,y:float((expo10(np.array([v*(P[int(k[:4])]/AN[int(k[:4])] if int(k[:4]) in P else 1) for k,v in zip(KS,KP)]),y)*rt[y]).sum())
+    return ((L(C,2026)-L(T,2026))-(L(C,2023)-L(T,2023)))/inc6*100
 c6=[delay6(a) for a in(2012,2013,2014,2015,2016,2010)]+[delay6(2012,.5),delay6(2012,0.0)]
-dt6=float((k6-1)*tf[2025]);pol6=lambda g,l:(.055/.8*g+.096/51.1*l)/dt6*(inc6-net6)/inc6*100   # 한국은행 계수
-y26=dict(b=[int(b5),int(b6)],inc=int(inc6),g=round((b6/b5-1)*100,1),net=round(net6),netp=round(net6/inc6*100,1),echo=[round(x,1) for x in(min(e6),e6[0],max(e6))],cov=[round(x,1) for x in(min(c6),float(np.median(c6)),max(c6))],covs=[round(x,1) for x in c6],
- pol=[round(pol6(*x),2) for x in((.03,2),(.06,4),(.12,8))],cpl=round(cpl),cplp=round(cpl/inc6*100,1),kc=round((kc-1)*100,1),dt=round(dt6,4),m=[int(J(mm,2025)),int(J(mm,2026))],w33=[round(W.loc[33,y]) for y in(2025,2026)],w3034=[round(W.loc[30:34,y].sum()) for y in(2025,2026)])
+tri=lambda x:[round(sorted(x)[1],1),round(float(np.median(x)),1),round(sorted(x)[-2],1)]   # 양 끝 하나씩 뺀 범위와 가운데 값
+dt6=float(tf[2025]*by[2026]/by[2025]/((RP.loc[15:49,2026]*fr(2025)).sum()/(RP.loc[15:49,2025]*fr(2025)).sum())-tf[2023]);pol6=lambda g,l:(.055/.8*g+.096/51.1*l)/dt6*100
+y26=dict(b=[int(by[2023]),int(by[2026])],inc=int(inc6),g=round((by[2026]/by[2023]-1)*100,1),netp=round(float(net6/inc6*100),1),echo=tri(e6),echos=[round(x,1) for x in e6],elv=round(elv),cov=tri(c6),covs=[round(x,1) for x in c6],
+ pol=[round(pol6(*x),2) for x in((.08,2),(.15,4),(.3,8))],cplp=round(cpl/inc6*100,1),dt=round(dt6,4),w3034=[round(float(RP.loc[30:34,y].sum())) for y in(2022,2023,2025,2026)],w3539=[round(float(RP.loc[35:39,y].sum())) for y in(2022,2023,2025,2026)],echoB=[round(float(sum(B.loc[y-c,y] for c in range(1991,1996)))) for y in(2023,2025)])
 t=rd('DT_1BPA101');v=rd('DT_1BPA004');v=v[v.c2=='20']
 pj={k:dict(t=[float(x) for x in t[(t.c1==k)&(t.prd>='2025')].sort_values('prd').value],b=[float(x)*1000 for x in v[v.c1==k].sort_values('prd').value]) for k in '123'}
 coh=lambda y:float(sum(B.loc[y-c,y] for c in range(1991,1996)))

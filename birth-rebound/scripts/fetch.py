@@ -43,3 +43,13 @@ grab('DT_1B80A01','Y',dec(1981,2025,5),['0','ALL','ALL'])
 grab('DT_1B81A08','Y',dec(1993,2025,8),['00','ALL','ALL'])
 grab('DT_1B83A06','Y',dec(1990,2025,9),['00','ALL'])
 grab('DT_1B83A02','Y',dec(1990,2025,6),['000','ALL'])
+
+# 주민등록 여성 인구(한 살 단위, 매월)
+rows=[]
+for y in range(2022,2027):
+    for a in(1,4,7,10):
+        d=req('Param/statisticsParameterData.do',method='getList',orgId='101',tblId='DT_1B04006',prdSe='M',startPrdDe=f'{y}{a:02d}',endPrdDe=f'{y}{a+2:02d}',itmId='T4',objL1='00',objL2='ALL')
+        if isinstance(d,list):rows+=[[x['PRD_DE'],x.get('C2_NM'),x.get('ITM_NM'),x.get('DT')] for x in d]
+if rows:
+    with open(OUT/'DT_1B04006.csv','w',newline='') as f:w=csv.writer(f);w.writerow(['prd','age','item','value']);w.writerows(rows)
+print('DT_1B04006',len(rows))
