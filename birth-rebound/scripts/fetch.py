@@ -41,6 +41,7 @@ grab('DT_1B8000G','M',[(f'{y}01',f'{min(y+9,2026)}12') for y in range(1981,2027,
 grab('DT_1B81A22','Y',dec(1993,2025,11),['ALL'])
 grab('DT_1B80A01','Y',dec(1981,2025,5),['0','ALL','ALL'])
 grab('DT_1B81A08','Y',dec(1993,2025,8),['00','ALL','ALL'])
+grab('DT_1B81A12','Y',dec(1993,2025,4),['00','ALL','ALL'])
 grab('DT_1B83A06','Y',dec(1990,2025,9),['00','ALL'])
 grab('DT_1B83A02','Y',dec(1990,2025,6),['000','ALL'])
 
