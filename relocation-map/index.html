@@ -6,7 +6,8 @@
 <link rel="icon" href="assets/favicon.svg"><meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="assets/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1226d"></head><body>
+<link rel="stylesheet" href="style.css?v=1226e"></head><body>
+<aside class="nt" aria-label="주의"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3L18 17H2z"/><path d="M10 8.2v4M10 14.6v.1"/></svg><p>보도자료, 알리오 통계 등을 활용한 AI&nbsp;분석이며 정부 공식 자료가 아닙니다.</p></aside>
 <header class="stage" id="stage">
 <canvas id="cv" aria-hidden="true"></canvas>
 <div class="labels" id="labels" role="group" aria-label="도시"></div>
@@ -30,7 +31,7 @@
 <ol class="list" id="pl"></ol></div></section>
 </header>
 <main class="wrap">
-<section class="sec"><div><h2 id="h-heat"></h2><p class="dek">칸의 숫자는 기관 수입니다. 분야는 이름과 업무를 보고 나눈 개인 분류입니다. 칸을 누르면 지도에서 보여 줍니다.</p><div class="seg" id="hp" role="group" aria-label="단계"><button data-v="1">1차</button><button data-v="2">2차</button><button data-v="0">합계</button></div></div><div class="scroll" tabindex="0" role="region" aria-label="지역별 분야 표"><table id="heat"></table></div></section>
+<section class="sec"><div><h2 id="h-heat"></h2><p class="dek">칸의 숫자는 기관 수입니다. 분야는 이름과 업무를 보고 AI가 나눈 분류입니다. 칸을 누르면 지도에서 보여 줍니다.</p><div class="seg" id="hp" role="group" aria-label="단계"><button data-v="1">1차</button><button data-v="2">2차</button><button data-v="0">합계</button></div></div><div class="scroll" tabindex="0" role="region" aria-label="지역별 분야 표"><table id="heat"></table></div></section>
 <section class="sec"><div><h2 id="h-rb"></h2><p class="dek" id="d-rb"></p><div class="seg" id="rm" role="group" aria-label="비교 기준"><button data-v="h">인원</button><button data-v="b">예산</button><button data-v="n">기관 수</button></div></div><div><p class="key"><span><i class="d p2"></i>2차</span><span><i class="d p1"></i>1차</span></p><div class="bars" id="rb"></div></div></section>
 <section class="sec"><div><h2>2차에서 예산은 예금보험공사, 인원은 한국도로공사서비스가 가장 큽니다</h2><p class="dek">인원과 예산이 모두 확인된 127곳입니다. 위로 갈수록 예산이, 오른쪽으로 갈수록 인원이 많습니다. 세로 눈금은 한 칸에 열 배입니다. 점을 누르면 지도에서 보여 줍니다.</p></div><div id="sc"></div></section>
 <section class="sec"><div><h2>수도권 340곳 가운데 166곳은 남습니다</h2><p class="dek">108곳은 여섯 가지 잔류 기준에 해당했고, 58곳은 법령상 이전 대상이 아니었습니다.</p></div><div><div class="dots" id="dots" role="img" aria-label="수도권 340곳 가운데 174곳은 옮기고 166곳은 남습니다"></div><div class="two" id="sb"></div></div></section>
@@ -39,7 +40,7 @@
 <li>인원은 전국 지사와 현장 인력을 포함한 기관 전체의 정원입니다. 실제로 옮기는 사람 수가 아닙니다. 정부가 밝힌 2차 이동 인원은 모두 합쳐 약 3만 5천 명인데, 정원은 확인된 128곳만 더해도 4만 9천 명입니다.</li>
 <li>예산은 2026년 지출합계입니다. 보험급여, 연금, 대출, 부채 상환처럼 거쳐 가는 돈이 들어 있어 지역에서 쓰는 돈과 다릅니다. 기금계정은 빠져 있어 공무원연금공단처럼 작게 나오는 곳이 있습니다.</li>
 <li>2차 기관의 도시는 발표에 청주·천안·계룡·영천으로 적힌 곳만 그대로 쓰고, 나머지는 해당 시도의 혁신도시나 예정지에 놓았습니다. 실제 입지는 이전계획에서 달라질 수 있습니다.</li>
-<li>공개 자료를 모은 개인 분석이며 정부의 공식 입장이나 자료가 아닙니다.</li></ul>
+<li>보도자료, 알리오 통계 등을 활용한 AI&nbsp;분석이며 정부 공식 자료가 아닙니다.</li></ul>
 <details><summary>기관 명단과 이름</summary><ul>
 <li>2차 배치는 176곳입니다. 수도권 174곳에 세종에서 부산으로 가는 2곳(한국해양교통안전공단, 한국항로표지기술원)을 더한 수입니다.</li>
 <li>한국해양교통안전공단은 1차 때 선박안전기술공단이라는 이름으로 세종에 갔습니다. 누계에서는 세종과 부산에 한 번씩 들어갑니다.</li>
@@ -68,4 +69,4 @@
 <p><a href="data/agencies.csv" download>기관 329건 CSV 내려받기</a></p>
 <footer><a href="https://github.com/lloydknam"><img src="assets/lockup-light.svg" alt="LLOYD'S BALCONY LAB* · with claude · GitHub(@lloydknam)"></a><p>*아직 실험 중</p></footer></div></section>
 <div id="tip" aria-hidden="true"></div>
-<script src="data/data.js?v=1226d"></script><script src="app.js?v=1226d"></script></body></html>
+<script src="data/data.js?v=1226e"></script><script src="app.js?v=1226e"></script></body></html>
