@@ -45,11 +45,17 @@ ag={f'{a}세':[a] for a in range(15,40)};ag.update({f'{a} - {a+4}세':list(range
 PP=pd.DataFrame({k:W.loc[v].sum() for k,v in ag.items()}).T;r=H.loc[list(ag)]/PP[H.columns]
 ms=((PP[2025]-PP[2022])*(r[2022]+r[2025])/2).sum();mr=((r[2025]-r[2022])*(PP[2022]+PP[2025])/2).sum()
 std=r.mul(PP[2019],axis=0).sum()
-# 5) 에코붐 '볼록한 부분'만 앞뒤 세대 크기로 깎았을 때
-def bump(lo,hi):
-    z={c:W.loc[2025-c,2025] for c in range(1985,2002)};k={c:(z[lo]+(z[hi]-z[lo])*(c-lo)/(hi-lo))/z[c] for c in range(1991,1996)}
-    x={y:sum(B.loc[y-c,y]*(1-k[c]) for c in k) for y in(2023,2025)};return round(x[2025]-x[2023])
-bp=[bump(1990,1996),bump(1989,1999)]
+# 5) 세대 메아리: (가) 출산율을 묶고 여성 수만 움직인 연쇄지수, (나) 1991~2001년생의 볼록한 부분이 없었을 때
+W5=W.loc[15:49];rr={y:B[min(y,2025)]/W5[min(y,2025)] for y in range(1981,2051)};wave={}
+for y in range(1982,2051):
+    m=(rr[y]+rr[y-1])/2;wave[y]=float(((W5[y]*m).sum()/(W5[y-1]*m).sum()-1)*100)
+def echo(lo,hi,y):  # lo·hi년생 사이 세대의 크기를 매끄럽게 이어(로그 보간) 실제와 비교
+    A,Z=W.loc[y-lo,y],W.loc[y-hi,y];return sum((W.loc[y-c,y]-A*(Z/A)**((c-lo)/(hi-lo)))*rr[y][y-c] for c in range(lo+1,hi) if 15<=y-c<=49)
+EV=[(1990,2002),(1990,1999),(1990,2001),(1987,2004),(1989,2003)];inc=B[2025].sum()-B[2023].sum()
+def mo(y0,y1,a,b):
+    q=[(y-k,B.loc[k,y]) for y in range(y0,y1+1) for k in B.index];return round(sum(v for c,v in q if a<=c<=b)/sum(v for _,v in q)*100)
+ec=dict(wave=[round(wave[y],2) for y in range(1982,2051)],gain=[round(echo(1990,2002,y)) for y in range(2017,2046)],add=round(echo(1990,2002,2025)-echo(1990,2002,2023)),
+ pct=[round((echo(a,b,2025)-echo(a,b,2023))/inc*100,1) for a,b in EV],lvl=[round(echo(a,b,2025)) for a,b in EV],mo=[mo(1981,1983,1955,1963),mo(1991,1995,1964,1974),mo(2024,2025,1991,1995)])
 # 5-1) 평균 출산연령 진입 가설: 각 세 분해, 평균 출산연령의 여성 수와 합계출산율
 AG=list(range(27,43));age={}
 for y0,y1 in((2023,2025),(2023,2024),(2024,2025)):
@@ -77,7 +83,7 @@ coh=lambda y:float(sum(B.loc[y-c,y] for c in range(1991,1996)))
 O=dict(age=age,hy=hy,births=[bi[y] for y in range(1970,2026)],tfr=[tf[y] for y in range(1970,2026)],proj=pj,
  pyr=dict(m=[[round(np.nan_to_num(N['1'].loc[a,y])/1000) for a in range(101)] for y in Y],f=[[round(np.nan_to_num(N['2'].loc[a,y])/1000) for a in range(101)] for y in Y]),
  dec=dec,couple=cp,back=round(back,3),cum=[round(cum[y],3) for y in range(2008,2026)],std=[round(std[y]/std[2019]*100,1) for y in range(2008,2026)],
- marr=dict(s=round(ms),r=round(mr)),bump=bp,const=[round(const[y]) for y in range(2015,2051)],w30=[round(W.loc[30:34,y].sum()) for y in range(2015,2051)],
+ marr=dict(s=round(ms),r=round(mr)),ec=ec,const=[round(const[y]) for y in range(2015,2051)],w30=[round(W.loc[30:34,y].sum()) for y in range(2015,2051)],
  b26=round(b26),s26=round(s26),ex=ex,tm={k:round(x,3) for k,x in tm.items()},coh=[coh(2023),coh(2025)],w3034=[round(P.loc[30:34,y].sum()) for y in(2023,2025)])
 (R/'data/data.json').write_text(json.dumps(O,ensure_ascii=False,separators=(',',':')))
 with open(R/'data/birth_rebound.csv','w',newline='',encoding='utf-8-sig') as fo:
