@@ -50,6 +50,18 @@ def bump(lo,hi):
     z={c:W.loc[2025-c,2025] for c in range(1985,2002)};k={c:(z[lo]+(z[hi]-z[lo])*(c-lo)/(hi-lo))/z[c] for c in range(1991,1996)}
     x={y:sum(B.loc[y-c,y]*(1-k[c]) for c in k) for y in(2023,2025)};return round(x[2025]-x[2023])
 bp=[bump(1990,1996),bump(1989,1999)]
+# 5-1) 평균 출산연령 진입 가설: 각 세 분해, 평균 출산연령의 여성 수와 합계출산율
+AG=list(range(27,43));age={}
+for y0,y1 in((2023,2025),(2023,2024),(2024,2025)):
+    s,q=kit(P,y0,y1);age[f'{y0}-{y1}']=dict(s=[round(s[a]) for a in AG],r=[round(q[a]) for a in AG])
+s,q=kit(P,2023,2025);TT=s.sum()+q.sum()
+hy=dict(size=round(s.loc[32:34].sum()),sizep=round(s.loc[32:34].sum()/TT*100,1),rate=round(q.loc[32:34].sum()),old=round(q.loc[35:].sum()),oldp=round(q.loc[35:].sum()/TT*100,1),s33=round(s[33]),r33=round(q[33]),f33=[float(F.loc[33,y]) for y in(2023,2025)],p33=[round(P.loc[33,y]) for y in(2023,2024,2025)],
+ cum33={c:round(sum(F.loc[a,c+a] for a in range(15,34))/1000,3) for c in(1988,1990,1992)})
+TF=F.sum()/1000;mean=(F.T@(F.index+.5))/F.sum();mb=(B.T@(B.index+.5))/B.sum()
+def atm(y):
+    x=mean[y]-.5;k=int(x);return W.loc[k,y]*(k+1-x)+W.loc[k+1,y]*(x-k)
+zs=pd.Series({y:atm(y) for y in range(1993,2026)});dz=(zs.pct_change()*100).loc[1994:];dt=(TF.pct_change()*100).loc[1994:]
+hy.update(mean=round(mb[2025],1),r=round(float(np.corrcoef(dz,dt)[0,1]),2),sc=[[y,round(dz[y],1),round(dt[y],1)] for y in dz.index],w33=[round(W.loc[33,y]) for y in range(2005,2046)])
 # 6) 2025년 출산율 고정, 2050년까지
 f25=B[2025]/W.loc[15:49,2025];const={y:float((W.loc[15:49,y]*f25).sum()) for y in range(2015,2051)}
 # 7) 2026년: 10개월 실적 + 11·12월 가정(전년비 +11%, 10월 증가율)
@@ -62,7 +74,7 @@ bi,tf=ser('11'),ser('30')
 t=rd('DT_1BPA101');v=rd('DT_1BPA004');v=v[v.c2=='20']
 pj={k:dict(t=[float(x) for x in t[(t.c1==k)&(t.prd>='2025')].sort_values('prd').value],b=[float(x)*1000 for x in v[v.c1==k].sort_values('prd').value]) for k in '123'}
 coh=lambda y:float(sum(B.loc[y-c,y] for c in range(1991,1996)))
-O=dict(births=[bi[y] for y in range(1970,2026)],tfr=[tf[y] for y in range(1970,2026)],proj=pj,
+O=dict(age=age,hy=hy,births=[bi[y] for y in range(1970,2026)],tfr=[tf[y] for y in range(1970,2026)],proj=pj,
  pyr=dict(m=[[round(np.nan_to_num(N['1'].loc[a,y])/1000) for a in range(101)] for y in Y],f=[[round(np.nan_to_num(N['2'].loc[a,y])/1000) for a in range(101)] for y in Y]),
  dec=dec,couple=cp,back=round(back,3),cum=[round(cum[y],3) for y in range(2008,2026)],std=[round(std[y]/std[2019]*100,1) for y in range(2008,2026)],
  marr=dict(s=round(ms),r=round(mr)),bump=bp,const=[round(const[y]) for y in range(2015,2051)],w30=[round(W.loc[30:34,y].sum()) for y in range(2015,2051)],
