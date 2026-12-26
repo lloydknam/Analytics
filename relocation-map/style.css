@@ -149,3 +149,5 @@ details{max-width:760px;border-top:1px solid var(--line)}details:last-of-type{bo
 @media(max-width:560px){:root{--nb:calc(49px + env(safe-area-inset-top))}.nt{font-size:11px;line-height:14.3px;padding-left:10px;padding-right:10px;gap:6px}.nt p{text-wrap:wrap;letter-spacing:-.02em}.nt p span{display:inline}.nt svg{width:14px;height:14px}}
 @media(min-width:460px) and (max-width:560px){:root{--nb:calc(35px + env(safe-area-inset-top))}}
 @media(max-width:335px){:root{--nb:calc(63px + env(safe-area-inset-top))}}
+/* 시점이 움직이는 동안에는 도시 이름을 잠시 감춘다 */
+.labels{transition:opacity .4s}.labels.mv{opacity:0}.labels.mv button{pointer-events:none}
