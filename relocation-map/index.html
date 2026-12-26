@@ -6,7 +6,7 @@
 <link rel="icon" href="assets/favicon.svg"><meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="assets/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1226f"></head><body>
+<link rel="stylesheet" href="style.css?v=1226g"></head><body>
 <aside class="nt" aria-label="주의"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3L18 17H2z"/><path d="M10 8.2v4M10 14.6v.1"/></svg><p>보도자료, 알리오 통계 등을 활용한 AI&nbsp;분석이며 정부 공식 자료가 아닙니다.</p></aside>
 <header class="stage" id="stage">
 <canvas id="cv" aria-hidden="true"></canvas>
@@ -33,12 +33,14 @@
 <main class="wrap">
 <section class="sec"><div><h2 id="h-heat"></h2><p class="dek">칸의 숫자는 기관 수입니다. 분야는 이름과 업무를 보고 AI가 나눈 분류입니다. 칸을 누르면 지도에서 보여 줍니다.</p><div class="seg" id="hp" role="group" aria-label="단계"><button data-v="1">1차</button><button data-v="2">2차</button><button data-v="0">합계</button></div></div><div class="scroll" tabindex="0" role="region" aria-label="지역별 분야 표"><table id="heat"></table></div></section>
 <section class="sec"><div><h2 id="h-rb"></h2><p class="dek" id="d-rb"></p><div class="seg" id="rm" role="group" aria-label="비교 기준"><button data-v="h">인원</button><button data-v="b">예산</button><button data-v="n">기관 수</button></div></div><div><p class="key"><span><i class="d p2"></i>2차</span><span><i class="d p1"></i>1차</span></p><div class="bars" id="rb"></div></div></section>
-<section class="sec"><div><h2>2차에서 예산은 예금보험공사, 인원은 한국도로공사서비스가 가장 큽니다</h2><p class="dek">인원과 예산이 모두 확인된 127곳입니다. 위로 갈수록 예산이, 오른쪽으로 갈수록 인원이 많습니다. 세로 눈금은 한 칸에 열 배입니다. 점을 누르면 지도에서 보여 줍니다.</p></div><div id="sc"></div></section>
+<section class="sec"><div><h2>2차에서 예산은 예금보험공사, 인원은 한국도로공사서비스가 가장 큽니다</h2><p class="dek">인원과 예산이 모두 있는 162곳입니다. 이 가운데 35곳의 예산은 웹에서 찾은 값입니다. 위로 갈수록 예산이, 오른쪽으로 갈수록 인원이 많습니다. 세로 눈금은 한 칸에 열 배입니다. 점을 누르면 지도에서 보여 줍니다.</p></div><div id="sc"></div></section>
 <section class="sec"><div><h2>수도권 340곳 가운데 166곳은 남습니다</h2><p class="dek">108곳은 여섯 가지 잔류 기준에 해당했고, 58곳은 법령상 이전 대상이 아니었습니다.</p></div><div><div class="dots" id="dots" role="img" aria-label="수도권 340곳 가운데 174곳은 옮기고 166곳은 남습니다"></div><div class="two" id="sb"></div></div></section>
 </main>
 <section class="note" aria-label="주의할 점과 출처"><div class="wrap"><h2>읽을 때 주의할 점</h2><ul>
-<li>인원은 전국 지사와 현장 인력을 포함한 기관 전체의 정원입니다. 실제로 옮기는 사람 수가 아닙니다. 정부가 밝힌 2차 이동 인원은 모두 합쳐 약 3만 5천 명인데, 정원은 확인된 128곳만 더해도 4만 9천 명입니다.</li>
-<li>예산은 2026년 지출합계입니다. 보험급여, 연금, 대출, 부채 상환처럼 거쳐 가는 돈이 들어 있어 지역에서 쓰는 돈과 다릅니다. 기금계정은 빠져 있어 공무원연금공단처럼 작게 나오는 곳이 있습니다.</li>
+<li>인원은 전국 지사와 현장 인력을 포함한 기관 전체 규모입니다. 실제로 옮기는 사람 수가 아닙니다. 정부가 밝힌 2차 이동 인원은 모두 합쳐 약 3만 5천 명인데, 176곳의 기관 전체 인원은 7만 2천 명입니다.</li>
+<li>예산은 2026년 지출합계입니다. 보험급여, 연금, 대출, 부채 상환처럼 거쳐 가는 돈이 들어 있어 지역에서 쓰는 돈과 다릅니다. ALIO 값에는 기금계정이 빠져 있어 공무원연금공단처럼 작게 나오는 곳이 있습니다. 사립학교교직원연금공단은 ALIO에 값이 없어 기금 총지출을 넣었습니다.</li>
+<li>ALIO에 없는 값은 웹에서 찾아 채우고 '웹' 표시와 출처를 붙였습니다. 2차에서는 인원 48곳(2만 3천 명)과 예산 35곳(52조원)입니다. ALIO 값만 더하면 2차 인원은 4만 9천 명, 예산은 60조원으로 작게 나옵니다.</li>
+<li>웹에서 찾은 2차 예산 52조원은 거의 다 매출, 수익, 비용, 모금액입니다. 한국은행, 농협중앙회, 새마을금고중앙회, 공제회처럼 지출 예산을 찾지 못한 곳에 대신 넣었습니다. 다른 기관의 지출과 뜻이 달라 규모를 견주는 정도로만 봐 주세요.</li>
 <li>2차 기관의 도시는 발표에 청주·천안·계룡·영천으로 적힌 곳만 그대로 쓰고, 나머지는 해당 시도의 혁신도시나 예정지에 놓았습니다. 실제 입지는 이전계획에서 달라질 수 있습니다.</li>
 <li>보도자료, 알리오 통계 등을 활용한 AI&nbsp;분석이며 정부 공식 자료가 아닙니다.</li></ul>
 <details><summary>기관 명단과 이름</summary><ul>
@@ -55,11 +57,14 @@
 <li>화살표는 수도권에서 시도별로 2차 기관이 가장 많이 가는 도시를 가리키고, 굵을수록 그 시도로 가는 2차 기관이 많습니다.</li>
 <li>이전 과정을 움직여 볼 때 기관이 나가는 순서는 임의로 정했습니다. 실제 이전 순서나 시기와 관계가 없습니다.</li></ul></details>
 <details><summary>원 크기</summary><ul>
-<li>속이 빈 원은 ALIO에 값이 없는 기관입니다. 한국은행, 농협중앙회, 여러 공제회, 정부 소속기관이 여기에 들어갑니다. 크기에는 뜻이 없습니다.</li>
+<li>속이 빈 원은 값을 찾지 못한 기관입니다. 예산에서는 부처 예산에 묶여 따로 나오지 않는 1차 정부 소속기관이 대부분입니다. 크기에는 뜻이 없습니다.</li>
 <li>아주 작은 기관은 보이도록 최소 크기로 그렸습니다. 수도권에 남는 166곳은 전체 명단이 공개되지 않아 기관 수 보기에서만 표시합니다.</li></ul></details>
+<details><summary>웹에서 찾은 값과 출처</summary>
+<p>인원은 언론과 지방정부가 밝힌 값, 기관 공시, 채용 사이트의 재직 인원입니다. 1차 정부 소속기관은 국토부가 이전계획에서 승인한 인원이라 지금 정원과 다를 수 있습니다. 농촌진흥청처럼 소속기관이 따로 있는 곳은 예산을 본청에 한 번만 넣었습니다.</p>
+<div id="wb"></div></details>
 <h2 class="src">출처</h2><ul>
 <li>2차 명단: 국토교통부 배치표, <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148978617">정책브리핑</a>(2026.12.23). 176곳의 이름과 지역을 모두 대조했습니다.</li>
-<li>인원과 예산: <a href="https://www.alio.go.kr/statisticsSearch/singleStatisticsSearch.do">ALIO 통계분석</a>의 임직원 총계(2026년 9월 말 정원)와 지출합계(2026년), 2026년 12월 25일 조회</li>
+<li>인원과 예산: <a href="https://www.alio.go.kr/statisticsSearch/singleStatisticsSearch.do">ALIO 통계분석</a>의 임직원 총계(2026년 9월 말 정원)와 지출합계(2026년), 2026년 12월 25일 조회. ALIO에 없는 기관은 위 '웹에서 찾은 값과 출처'에 하나씩 적었습니다.</li>
 <li>현재 본사 주소: 174곳 가운데 121곳은 <a href="https://www.alioplus.go.kr/organization/organByRegionList.do">알리오플러스 지역별 기관정보</a>의 본점 주소, 52곳은 Google 지도와 웹 검색으로 확인, 1곳은 후신 기관 주소입니다. 2026년 12월 25일 조회</li>
 <li>수도권 시군구 경계: <a href="https://github.com/vuski/admdongkor">vuski/admdongkor</a>(통계청 행정동 경계, 2026년 10월판)</li>
 <li>잔류 기준과 기관 수: <a href="https://view.asiae.co.kr/article/2026122308212580842">아시아경제</a>, <a href="https://www.kado.net/news/articleView.html?idxno=2093396">강원도민일보</a></li>
@@ -69,4 +74,4 @@
 <p><a href="data/agencies.csv" download>기관 329건 CSV 내려받기</a></p>
 <footer><a href="https://github.com/lloydknam"><img src="assets/lockup-light.svg" alt="LLOYD'S BALCONY LAB* · with claude · GitHub(@lloydknam)"></a><p>*아직 실험 중</p></footer></div></section>
 <div id="tip" aria-hidden="true"></div>
-<script src="data/data.js?v=1226f"></script><script src="app.js?v=1226f"></script></body></html>
+<script src="data/data.js?v=1226g"></script><script src="app.js?v=1226g"></script></body></html>
