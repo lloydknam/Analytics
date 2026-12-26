@@ -98,10 +98,39 @@ ex=[(k,int(v-bm['2023'+k[4:]])) for k,v in bm['202401':].items()]
 tot2=sum(v for k,v in ex if k<'202601');tm={c:sum(v for k,v in ex if k<=c)/tot2 for c in('202409','202503','202509')}
 z=rd('DT_1B8000F');ser=lambda c:{int(k):float(v) for k,v in zip(z[z.c1==c].prd,z[z.c1==c].value)}
 bi,tf=ser('11'),ser('30')
+# 8) 올해(2026년 1~10월) 대 작년 같은 기간
+J=lambda x,y:x[f'{y}01':f'{y}10'].sum()
+b5,b6=J(bm,2025),J(bm,2026);inc6=b6-b5;sh=b5/bm['202501':'202512'].sum();k6=(b6/b5)/(const[2026]/const[2025]);adj=(1+k6)/2*sh   # 2026년 각세 출산율은 미공표 → 모든 나이가 같은 비율로 올랐다고 놓는다
+net6=s26*adj
+def ech(lo,hi,y):
+    A,Z=W.loc[y-lo,y],W.loc[y-hi,y];return sum((W.loc[y-c,y]-A*(Z/A)**((c-lo)/(hi-lo)))*f25[y-c] for c in range(lo+1,hi) if 15<=y-c<=49)
+e6=[(ech(a,b,2026)-ech(a,b,2025))*adj/inc6*100 for a,b in EV]
+KS=list(mm.index)
+def expo10(MM,y,i):
+    s=0
+    for mo in range(1,11):
+        a=ix[f'{y}{mo:02d}']-12*i;s+=(MM[a]+MM[a-12])/2+MM[a-11:a].sum()
+    return s/10
+KP=keep.astype(float);R5=Rt[2025].values;dE=np.array([expo10(KP,2026,i)-expo10(KP,2025,i) for i in range(10)])
+cq=float((dE*R5).sum()*sh);kc=(b6/b5)/(1+cq/b5);cpl=cq*(1+kc)/2
+AN={**{y:MY[y] for y in range(2020,2026)},2026:MY[2025]*J(mm,2026)/J(mm,2025)};PP26=pd.Series({q:W.loc[v,2026].sum() for q,v in ag.items()})
+SZ={y:MY[y]/std[y] for y in range(2020,2026)};SZ[2026]=SZ[2025]*(r[2025]*PP26).sum()/(r[2025]*PP[2025]).sum()
+def delay6(a0,slow=1.0):
+    pf=np.polyfit(range(a0,2020),np.log(std.loc[a0:2019]),1);c0=np.polyval(pf,2019) if slow==1 else np.log(std[2019]);d=0;C={};T={}
+    for y in AN:
+        t=T[y]=SZ[y]*np.exp(c0+pf[0]*slow*(y-2019));q=AN[y]-t
+        if q<0:d-=q;C[y]=AN[y]
+        else:u=min(q,d);d-=u;C[y]=t+u
+    ex=lambda P:(lambda MM:np.array([expo10(MM,2026,i)-expo10(MM,2025,i) for i in range(10)]))(np.array([v*(P[int(q[:4])]/AN[int(q[:4])] if int(q[:4]) in P else 1) for q,v in zip(KS,KP)]))
+    return float(((ex(C)-ex(T))*R5).sum()*sh*(1+kc)/2/inc6*100)
+c6=[delay6(a) for a in(2012,2013,2014,2015,2016,2010)]+[delay6(2012,.5),delay6(2012,0.0)]
+dt6=float((k6-1)*tf[2025]);pol6=lambda g,l:(.055/.8*g+.096/51.1*l)/dt6*(inc6-net6)/inc6*100   # 한국은행 계수
+y26=dict(b=[int(b5),int(b6)],inc=int(inc6),g=round((b6/b5-1)*100,1),net=round(net6),netp=round(net6/inc6*100,1),echo=[round(x,1) for x in(min(e6),e6[0],max(e6))],cov=[round(x,1) for x in(min(c6),float(np.median(c6)),max(c6))],covs=[round(x,1) for x in c6],
+ pol=[round(pol6(*x),2) for x in((.03,2),(.06,4),(.12,8))],cpl=round(cpl),cplp=round(cpl/inc6*100,1),kc=round((kc-1)*100,1),dt=round(dt6,4),m=[int(J(mm,2025)),int(J(mm,2026))],w33=[round(W.loc[33,y]) for y in(2025,2026)],w3034=[round(W.loc[30:34,y].sum()) for y in(2025,2026)])
 t=rd('DT_1BPA101');v=rd('DT_1BPA004');v=v[v.c2=='20']
 pj={k:dict(t=[float(x) for x in t[(t.c1==k)&(t.prd>='2025')].sort_values('prd').value],b=[float(x)*1000 for x in v[v.c1==k].sort_values('prd').value]) for k in '123'}
 coh=lambda y:float(sum(B.loc[y-c,y] for c in range(1991,1996)))
-O=dict(cv=cv,age=age,hy=hy,births=[bi[y] for y in range(1970,2026)],tfr=[tf[y] for y in range(1970,2026)],proj=pj,
+O=dict(y26=y26,cv=cv,age=age,hy=hy,births=[bi[y] for y in range(1970,2026)],tfr=[tf[y] for y in range(1970,2026)],proj=pj,
  pyr=dict(m=[[round(np.nan_to_num(N['1'].loc[a,y])/1000) for a in range(101)] for y in Y],f=[[round(np.nan_to_num(N['2'].loc[a,y])/1000) for a in range(101)] for y in Y]),
  dec=dec,couple=cp,back=round(back,3),cum=[round(cum[y],3) for y in range(2008,2026)],std=[round(std[y]/std[2019]*100,1) for y in range(2008,2026)],
  marr=dict(s=round(ms),r=round(mr)),ec=ec,const=[round(const[y]) for y in range(2015,2051)],w30=[round(W.loc[30:34,y].sum()) for y in range(2015,2051)],
